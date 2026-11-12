@@ -26,7 +26,7 @@ export function AssuranceStrip() {
         tone="dark"
         eyebrow="What you can rely on"
         id="assurance-heading"
-        heading="Four things that do not move."
+        heading="Four things you can hold us to."
       />
       <IconList
         className="mt-10"
@@ -34,29 +34,29 @@ export function AssuranceStrip() {
         entries={[
           {
             icon: BadgeCheck,
-            title: "The offer we make is the offer we pay",
-            detail: "No revised number on the driveway.",
+            title: "One final offer",
+            detail: "It only changes if the car is not as described.",
           },
           {
             icon: Clock,
             title: (
               <>
-                A firm offer within{" "}
+                A reply within{" "}
                 <span className="font-mono">{PROMISES.offerWithinHours}</span>{" "}
-                hours
+                hours during opening hours
               </>
             ),
-            detail: "From a person who knows the model.",
+            detail: "From a person, not an algorithm.",
           },
           {
             icon: Truck,
             title: PROMISES.collection,
-            detail: "At a time that suits you.",
+            detail: `Booked within ${PROMISES.collectionWithinHours} hours of you accepting.`
           },
           {
             icon: Wallet,
             title: PROMISES.payment,
-            detail: "You watch it arrive first.",
+            detail: "We only take the car once the money has landed."
           },
         ]}
       />

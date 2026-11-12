@@ -1,105 +1,150 @@
 import type { Metadata } from "next";
 import { LegalArticle } from "@/components/ui/LegalArticle";
-import { AwaitingInfo } from "@/components/ui/AwaitingInfo";
-import { SITE } from "@/config/site";
+import {
+  COMPANY,
+  CONTACT,
+  DOCUMENTS,
+  OFFER_CHANGE_REASONS,
+  PROMISES,
+  REGISTERED_OFFICE_LINE,
+  SITE,
+  showCompanyIdentity,
+} from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Terms of service",
   description:
-    "The terms on which we make offers, collect cars and pay sellers — including the seven-day offer validity and the no-deductions commitment.",
+    "The terms on which we make offers, collect cars and pay sellers: one final offer, valid seven days, the reasons it can change, and no fees.",
   alternates: { canonical: "/terms" },
 };
 
+/**
+ * Rewritten 12 November 2026 from the owner's description of how a
+ * purchase runs (config/site.ts HOW_WE_BUY, OFFER_CHANGE_REASONS,
+ * DOCUMENTS). The lists render from that config, so these terms and
+ * the how-it-works page cannot describe different processes.
+ *
+ * NOT REVIEWED BY A SOLICITOR (PENDING-INFO.md).
+ */
 export default function TermsPage() {
+  const identity = showCompanyIdentity();
   return (
     <LegalArticle
       title="Terms of service"
-      updated="2026-08-29"
+      updated="2026-11-12"
       path="/terms"
       labelledBy="terms-heading"
     >
       <h2>Who we are</h2>
+      {identity ? (
+        <p>
+          These terms cover selling your car to {COMPANY.tradingName}, a
+          trading name of {COMPANY.registeredName}, registered in{" "}
+          {COMPANY.jurisdiction}, company no.{" "}
+          <span className="font-mono">{COMPANY.companyNumber}</span>,
+          registered office {REGISTERED_OFFICE_LINE}.
+        </p>
+      ) : (
+        <p>These terms cover selling your car to {SITE.name}.</p>
+      )}
       <p>
-        These terms cover selling your car to {SITE.name}. They are written
-        to be read, not skimmed past — they say what we promise and what we
-        ask of you.
-      </p>
-      <p className="flex flex-wrap gap-2">
-        <AwaitingInfo label="Registered company name" />
-        <AwaitingInfo label="Company registration number" />
-        <AwaitingInfo label="Registered office address" />
+        You can reach us at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
       </p>
 
       <h2>The offer</h2>
+      <p>
+        We review what you send us — the registration, mileage, a description
+        of the condition and your photos — and reply with one final offer. It
+        is not a provisional figure.
+      </p>
+      <p>
+        The offer stands for {PROMISES.offerValidDays} days from the date we
+        send it, as long as the mileage and condition stay as you described
+        them.
+      </p>
+
+      <h2>When the offer can change</h2>
+      <p>Only at collection, and only for one of these reasons:</p>
+      <ul>
+        {OFFER_CHANGE_REASONS.map((reason) => (
+          <li key={reason}>{reason}.</li>
+        ))}
+      </ul>
+      <p>
+        If one of them applies, we may make a revised offer or decline to buy.
+        You are free to refuse a revised offer, and it costs you nothing to do
+        so.
+      </p>
+
+      <h2>Fees</h2>
+      <p>
+        There are none. No admin fee, no collection fee and no transfer fee.
+      </p>
+
+      <h2>Collection</h2>
+      <p>
+        When you accept the offer, we book free collection within{" "}
+        {PROMISES.collectionWithinHours} hours. We collect anywhere in{" "}
+        {PROMISES.collectionArea}; for now that does not include{" "}
+        {PROMISES.collectionExclusions}.
+      </p>
+      <p>
+        At collection we look the car over, check the documents and run an HPI
+        check. Please have these ready:
+      </p>
+      <ul>
+        {DOCUMENTS.map((doc) => (
+          <li key={doc.item}>
+            {doc.item}
+            {doc.detail ? ` — ${doc.detail.charAt(0).toLowerCase()}${doc.detail.slice(1)}` : ""}
+          </li>
+        ))}
+      </ul>
+
+      <h2>Payment</h2>
       <ul>
         <li>
-          Our offer is a firm amount, not an estimate. It is the amount we
-          pay on collection.
+          We pay by Faster Payments bank transfer, in full, and only to an
+          account in the name of the keeper on the V5C. We never pay in cash.
         </li>
+        <li>We take the car only once the money has landed in your account.</li>
         <li>
-          The offer stands for <span className="font-mono">7</span> days
-          from the date we send it, provided the mileage has not materially
-          increased and the car&apos;s condition is as you described it.
+          If there is finance outstanding, we pay the lender directly using
+          your settlement letter and pay the balance to you. If the finance is
+          more than our offer, you pay the shortfall before collection, or the
+          sale does not go ahead.
         </li>
+        <li>Ownership of the car passes to us when payment is made.</li>
         <li>
-          We do not reduce the offer at collection. If the car matches what
-          you told us and we misjudged something, we absorb the difference.
-        </li>
-        <li>
-          If the car is materially different from how it was described —
-          significantly higher mileage, or damage or faults we were not told
-          about — we may make a revised offer or decline to buy. You are
-          free to refuse a revised offer at no cost.
+          We notify the DVLA together with you on the spot, and you receive the
+          DVLA&apos;s confirmation email.
         </li>
       </ul>
 
       <h2>What we ask of you</h2>
       <ul>
         <li>
-          That the information you give us about the car is accurate and
-          honest, to the best of your knowledge.
+          That what you tell us about the car is accurate and honest, to the
+          best of your knowledge.
         </li>
         <li>
-          That you own the car, or are authorised to sell it, and that you
-          tell us about any outstanding finance.
+          That you own the car, or are authorised to sell it, and that you tell
+          us about any outstanding finance.
         </li>
-        <li>
-          That at handover you can provide the V5C logbook in your name, the
-          keys, and the service records you told us about.
-        </li>
-      </ul>
-
-      <h2>Collection and payment</h2>
-      <ul>
-        <li>
-          We collect the car free of charge anywhere in mainland UK, at a
-          time agreed with you.
-        </li>
-        <li>
-          Payment is made by bank transfer, in full, before the car leaves
-          with the transporter.
-        </li>
-        <li>
-          If the car has outstanding finance, we pay the settlement amount
-          directly to your finance company and the balance to you. If the
-          settlement exceeds our offer, the difference is payable by you
-          before collection.
-        </li>
-        <li>Ownership of the car passes to us when payment is made.</li>
       </ul>
 
       <h2>Changing your mind</h2>
       <p>
-        Nothing is binding on you until handover. You can decline the offer
-        or withdraw at any point before the car is collected, without charge.
+        You can cancel at any point before we pay you, free of charge. Once the
+        payment has landed in your account, the sale is final.
       </p>
 
       <h2>Liability and law</h2>
       <p>
-        Nothing in these terms limits any right you have under law that
-        cannot be limited. These terms are governed by the law of England
-        and Wales, and any dispute is subject to the jurisdiction of the
-        courts of England and Wales.
+        Nothing in these terms limits any right you have under law that cannot
+        be limited. These terms are governed by the law of England and Wales,
+        and any dispute is subject to the jurisdiction of the courts of England
+        and Wales.
       </p>
     </LegalArticle>
   );

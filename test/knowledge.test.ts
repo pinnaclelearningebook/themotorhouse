@@ -34,29 +34,38 @@ describe("knowledge base", () => {
   });
 
   it("quotes only promises that are published", () => {
-    // The no-deductions line is the largest type on /how-it-works; the
-    // seven-day validity carries its proviso there too. If either is
-    // reworded on the page, this fails and the knowledge page must follow.
+    // The fees line is the largest type on /how-it-works, and the
+    // seven-day validity and the change reasons are on the same page.
+    // If any is reworded there, this fails and the knowledge page must
+    // follow. (Until 12 November 2026 this checked "No deductions",
+    // which the owner replaced with a written list of change reasons.)
     const howItWorks = read("app/(site)/how-it-works/page.tsx");
-    expect(howItWorks).toContain("No deductions");
-    expect(howItWorks).toContain("stands for seven days");
+    expect(howItWorks).toContain("No fees of any kind.");
+    expect(howItWorks).toContain("OFFER_CHANGE_REASONS");
+    expect(knowledgeAsText()).toContain("No fees of any kind");
+    expect(knowledgeAsText()).toMatch(/stands for 7 days/);
   });
 
-  it("says any car of any age, as the site does", () => {
-    // The phrase moved from the header's disclosure to the section that
-    // leads on it, when the header became a mega-menu. The knowledge
-    // base has to keep agreeing with whichever page carries it.
+  it("says any make, as the site does", () => {
+    // "Any car, any age" went on 12 November 2026, when the owner set a
+    // guide of age, mileage and value. The knowledge base has to agree
+    // with the section that leads on it, and with the header.
     const section = read("components/sections/WhatWeBuy.tsx");
-    expect(section).toContain("Any make, any age");
+    expect(section).toContain("Any make.");
     const header = read("components/ui/Header.tsx");
     expect(header).toContain("Any other car");
-    expect(knowledgeAsText()).toMatch(/cars of any age/i);
+    expect(knowledgeAsText()).toMatch(/buys any make/i);
+    expect(knowledgeAsText()).not.toMatch(/any age/i);
   });
 
   it("never promises a provenance report, which is unpublished", () => {
     // The intent is in CLAUDE.md section 4 but reached no page, so it is
-    // not ours to offer. See the prompt's published-promises list.
-    expect(knowledgeAsText()).not.toMatch(/\b(HPI|provenance)\b/i);
+    // not ours to offer. An HPI check *at collection* is published (it is
+    // one of the reasons an offer can change), so the word may appear —
+    // what may not is a report, summary or certificate for the seller.
+    expect(knowledgeAsText()).not.toMatch(
+      /\b(HPI|provenance)\s+(report|summary|certificate)\b/i,
+    );
   });
 
   it("passes its own guards", () => {

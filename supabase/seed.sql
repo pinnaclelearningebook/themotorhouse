@@ -44,11 +44,13 @@ insert into settings (key, value, updated_by) values
   -- on 19 October 2026 because it existed only in the production
   -- settings table, typed into /admin/settings and present in no file
   -- — so a new environment came up without it and the decision engine
-  -- there would have matched nothing. The value is exactly
-  -- production's, copied rather than decided: whether the Evoque and
-  -- the Velar belong in it is a commercial question, not a seeding
-  -- one.
+  -- there would have matched nothing. Evoque and Velar added on
+  -- 12 November 2026 on Alex's decision. The matcher is a substring
+  -- match (lib/decision/score.ts), so "Range Rover" already caught both;
+  -- naming them makes the intent explicit rather than incidental.
+  -- `on conflict do nothing` means an existing environment keeps its
+  -- own row: production and staging are changed through /admin/settings.
   ('target_models',
-   '["Range Rover","Defender","Discovery Sport","Lexus","Mercedes GLE"]'::jsonb,
+   '["Range Rover","Range Rover Evoque","Range Rover Velar","Defender","Discovery Sport","Lexus","Mercedes GLE"]'::jsonb,
    'seed')
 on conflict (key) do nothing;

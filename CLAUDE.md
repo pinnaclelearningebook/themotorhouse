@@ -8,7 +8,7 @@ Version 2 — 5 October 2026. Supersedes the v1 milestone list. Everything built
 
 ## 1. What this is
 
-**The Motor House** is a UK car buying service. Sellers submit their car, we come back with a firm offer, we collect and pay. Any car, any age.
+**The Motor House** is a UK car buying service. Sellers submit their car, we come back with one final offer, we collect and pay. Any make — cars, vans and motorbikes — collected free anywhere in mainland Great Britain. The operating facts (company, hours, the eight-step process, the reasons an offer can change, documents, what we buy) live in `config/site.ts` and were supplied by Alex on 12 November 2026; read them before writing any copy.
 
 Behind the site are two channels the seller never needs to understand:
 
@@ -65,7 +65,7 @@ Read before writing any page, any form step, or any line of the virtual employee
 
 **Eight levers:**
 
-1. **Certainty over optimism.** The offer does not change. This is the primary message everywhere. Never "up to". Never hedge it.
+1. **Certainty over optimism.** One final offer, not a provisional figure. This is the primary message everywhere. Never "up to". Never imply it is negotiable. The offer can change at collection only for the five reasons in `config/site.ts` `OFFER_CHANGE_REASONS` (owner's decision, 12 November 2026) — state that list plainly where the question arises, and never claim the offer can *never* change. The two-hour reply is always "during opening hours"; `test/promises.test.ts` fails the build otherwise.
 2. **Loss framing, gently.** An unsold car costs money every month. Say it once, factually. Never countdowns, scarcity, or "prices drop soon".
 3. **Reciprocity.** Free valuation, free collection, a free provenance summary shared with the seller whether or not they sell.
 4. **Effort escalation.** One field first — the registration. Everything else comes after the site has shown it knows their car. Never front-load.

@@ -57,9 +57,10 @@ export function Hero() {
             className="rise-in-solid mt-6 max-w-xl text-lg leading-relaxed text-paper/85"
             style={{ animationDelay: "220ms" }}
           >
-            Tell us the registration. A firm number within{" "}
-            {PROMISES.offerWithinHours} hours, free collection anywhere in
-            mainland UK, and payment before the transporter leaves.
+            Tell us the registration. One final offer{" "}
+            {PROMISES.offerWindow}, free collection anywhere in{" "}
+            {PROMISES.collectionArea}, and paid by bank transfer before we
+            take the car.
           </p>
           <div className="rise-in-solid mt-9" style={{ animationDelay: "340ms" }}>
             <PlateForm id="hero-reg" />

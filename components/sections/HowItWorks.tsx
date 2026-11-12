@@ -3,27 +3,28 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StepTimeline } from "@/components/sections/StepTimeline";
 import { TextLink } from "@/components/ui/TextLink";
+import { PROMISES } from "@/config/site";
 
 const STEPS = [
   {
     icon: ClipboardList,
     title: "Tell us about the car",
-    body: "Registration, mileage, and how to reach you. It takes about a minute.",
+    body: "Registration, mileage, an honest description and some photos.",
   },
   {
     icon: PhoneCall,
-    title: "A firm offer within two hours",
-    body: "A person who knows your model calls with a number that doesn't move.",
+    title: `One final offer ${PROMISES.offerWindow}`,
+    body: `Not a provisional figure. It stands for ${PROMISES.offerValidDays} days if the mileage and condition stay as described.`,
   },
   {
     icon: Truck,
     title: "We collect, free",
-    body: "Anywhere in mainland UK, at a time that suits you. No dropping the car at a retail park.",
+    body: `Booked within ${PROMISES.collectionWithinHours} hours of you accepting, anywhere in ${PROMISES.collectionArea}.`,
   },
   {
     icon: Banknote,
-    title: "Paid before the car leaves",
-    body: "The money is in your account before the transporter pulls away.",
+    title: "Paid before we take the car",
+    body: "By Faster Payments, to an account in the V5C keeper's name. The car only goes once the money has landed.",
   },
 ];
 
@@ -34,7 +35,7 @@ export function HowItWorks() {
         eyebrow="Start to finish"
         id="how-heading"
         heading="How it works"
-        intro="Four steps, about a minute of typing, and a person on the phone."
+        intro="Four steps, and a person at the other end of every one."
       />
       <StepTimeline steps={STEPS} ground="paper" />
       {/*
@@ -45,7 +46,7 @@ export function HowItWorks() {
         */}
       <p className="mt-10">
         <TextLink href="/how-it-works">
-          The whole process, including the no-deductions policy
+          The whole process, and when an offer can change
         </TextLink>
       </p>
     </Section>

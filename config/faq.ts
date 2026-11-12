@@ -13,6 +13,29 @@
  * because FAQPage has no notion of a section and inventing one would
  * be a change to what we publish rather than to how it is arranged.
  */
+import {
+  DOCUMENTS,
+  OFFER_CHANGE_REASONS,
+  OPENING_HOURS_LINE,
+  PROMISES,
+  WHAT_WE_BUY,
+} from "@/config/site";
+
+/** The reasons an offer can change, as one clause, from config/site.ts. */
+function offerChangeSentence(): string {
+  const parts = OFFER_CHANGE_REASONS.map(
+    (reason) => reason.charAt(0).toLowerCase() + reason.slice(1),
+  );
+  return `for one of these reasons: ${parts.slice(0, -1).join("; ")}; or ${parts[parts.length - 1]}`;
+}
+
+/** The documents list as one sentence, from config/site.ts DOCUMENTS. */
+function documentsSentence(): string {
+  const phrases = DOCUMENTS.map((doc) => doc.phrase);
+  const sentence = `${phrases.slice(0, -1).join(", ")} and ${phrases[phrases.length - 1]}.`;
+  return sentence.charAt(0).toUpperCase() + sentence.slice(1);
+}
+
 export type FaqGroup =
   | "The offer"
   | "Your car"
@@ -39,19 +62,19 @@ export const FAQ: FaqEntry[] = [
     question: "How quickly will I get my offer?",
     group: "The offer",
     answer:
-      "Within two hours of your enquiry, from a person, not an algorithm. If you enquire late in the evening, you will hear from us first thing the next morning.",
+      `Within ${PROMISES.offerWithinHours} hours during opening hours, from a person, not an algorithm. We are open ${OPENING_HOURS_LINE}; if you enquire outside those hours, you hear from us when we next open.`,
   },
   {
     question: "Is the offer really firm, or will it change when you arrive?",
     group: "The offer",
     answer:
-      "It is firm. The number we give you is the number we pay. We do not inspect the car at collection and start finding deductions — if something about the car surprises us and you told us what you knew, that is our problem, not yours.",
+      `It is final. We send one offer, not a provisional figure to be revisited later. It can only change at collection, and only ${offerChangeSentence()}.`,
   },
   {
     question: "How long does my offer stand?",
     group: "The offer",
     answer:
-      "Seven days from the date we send it, provided the mileage has not materially increased and the car's condition is as you described it. If seven days is not long enough, tell us and we will look at it again.",
+      `${PROMISES.offerValidDays} days from the date we send it, as long as the mileage and the car\'s condition stay as you described them.`,
   },
   {
     question: "How is the offer calculated?",
@@ -63,31 +86,31 @@ export const FAQ: FaqEntry[] = [
     question: "My car has outstanding finance. Can you still buy it?",
     group: "Your car",
     answer:
-      "Yes, this is routine. You request a settlement figure from your finance company, we pay the lender directly and pay the balance to you. If the settlement is higher than our offer, you pay us the difference before the car is collected.",
+      "Yes. Send us the settlement letter from your finance company; we pay the lender directly and pay the balance to you. If the finance is more than our offer, you pay the shortfall before collection, or the sale does not go ahead.",
   },
   {
     question: "Do you take a car in part-exchange?",
     group: "Collection and payment",
-    answer: null,
-    pendingLabel: "Part-exchange policy decision",
+    answer:
+      "No. We buy your car outright; we do not offer part-exchange.",
   },
   {
     question: "Where do you collect, and what does it cost?",
     group: "Collection and payment",
     answer:
-      "We collect free anywhere in mainland UK, at a time you agree with us. You do not drive the car anywhere or pay anything for collection.",
+      `Collection is free, anywhere in ${PROMISES.collectionArea}. For now, collection does not cover ${PROMISES.collectionExclusions}. Once you accept the offer, we book collection within ${PROMISES.collectionWithinHours} hours.`,
   },
   {
     question: "When and how do I get paid?",
     group: "Collection and payment",
     answer:
-      "By bank transfer, in full, before the transporter leaves with your car. You watch the money arrive before the car goes anywhere.",
+      "By Faster Payments bank transfer, in full, and only to an account in the name of the keeper on the V5C — never cash. We take the car only once the money has landed in your account.",
   },
   {
     question: "My car has damage or warning lights. Will you still buy it?",
     group: "Your car",
     answer:
-      "Usually, yes. Tell us honestly when you enquire and it is priced into the offer before we make it — not deducted after. Honest detail up front is what lets the number stand.",
+      "Usually, yes. Describe it honestly and show it in your photos, and it is priced into the offer before we make it. Damage, warning lights or faults that were not shown or declared are among the few reasons an offer can change at collection.",
   },
   {
     question: "What if I do not have full service history?",
@@ -98,32 +121,32 @@ export const FAQ: FaqEntry[] = [
   {
     question: "Do you buy non-runners?",
     group: "Your car",
-    answer: null,
-    pendingLabel: "Non-runner policy decision",
+    answer:
+      "Case by case. We price a non-runner to reflect its condition, so tell us as much as you can about what is wrong.",
   },
   {
     question: "Do you buy Category N or Category S write-offs?",
     group: "Your car",
-    answer: null,
-    pendingLabel: "Category N/S policy decision",
+    answer:
+      "Category N, yes. Category S, no. Category N means the car was written off for non-structural damage; Category S means the damage was structural.",
   },
   {
     question: "What documents do I need to sell my car?",
     group: "Collection and payment",
     answer:
-      "The V5C logbook in your name, both sets of keys, whatever service records you have, and a finance settlement letter if there is outstanding finance. If something is missing, tell us — most gaps can be worked around.",
+      `${documentsSentence()} If something is missing, tell us before the offer rather than after.`,
   },
   {
     question: "Can the offer change after you have seen the car?",
     group: "The offer",
     answer:
-      "No — that is the point of the service. The only exception is a car that is materially different from how it was described: significantly more mileage, or damage we were not told about. Describe the car honestly and the number does not move.",
+      `Only at collection, and only ${offerChangeSentence()}. If none of those applies, the offer stands.`,
   },
   {
     question: "Do I need to be there when you collect the car?",
     group: "Collection and payment",
     answer:
-      "You, or an adult you authorise, needs to be there to hand over the keys and documents and confirm payment has arrived. Collection itself usually takes under half an hour.",
+      "Yes, the keeper named on the V5C needs to be there. We check the V5C against your photo ID, pay you, and notify the DVLA with you on the spot.",
   },
   {
     question: "What happens to my car after you buy it?",
@@ -135,7 +158,52 @@ export const FAQ: FaqEntry[] = [
     question: "What if I change my mind?",
     group: "After the sale",
     answer:
-      "Nothing is binding until you accept the offer and we collect the car. Decline the offer, ignore it, or come back within the seven days — there is no fee and no obligation at any point before handover.",
+      "You can cancel at any point before we pay you, free. Once the payment has landed in your account, the sale is final. There are no fees at any stage.",
+  },
+  {
+    question: "Are there any fees?",
+    group: "The offer",
+    answer:
+      "No. No admin fee, no collection fee and no transfer fee. The amount we agree is the amount that lands in your account.",
+  },
+  {
+    question: "What are your opening hours?",
+    group: "The offer",
+    answer: `${OPENING_HOURS_LINE}.`,
+  },
+  {
+    question: "What cars do you buy?",
+    group: "Your car",
+    answer: `Any make. As a guide, cars up to ${WHAT_WE_BUY.guide.maxAgeYears} years old, with under ${WHAT_WE_BUY.guide.maxMileage.toLocaleString("en-GB")} miles and worth more than £${WHAT_WE_BUY.guide.minValuePounds.toLocaleString("en-GB")} suit us best — but that is a guide, not a rule, so tell us about yours whatever it is. Range Rovers and other Jaguar Land Rover models are especially welcome.`,
+  },
+  {
+    question: "Do you buy vans and motorbikes?",
+    group: "Your car",
+    answer: "Yes, both.",
+  },
+  {
+    question: "Can I sell my car without the V5C?",
+    group: "Your car",
+    answer:
+      "No. We need the V5C logbook in your name, matching your photo ID.",
+  },
+  {
+    question: "Do you buy imported or modified cars, or cars without an MOT?",
+    group: "Your car",
+    answer:
+      "Case by case. Tell us what you have, including what has been changed and when the MOT ran out, and we will look at it.",
+  },
+  {
+    question: "What happens at collection?",
+    group: "Collection and payment",
+    answer:
+      "A quick look over the car, a check of your documents and an HPI check. Then we pay you, and we take the car only once the money has landed.",
+  },
+  {
+    question: "Do you tell the DVLA?",
+    group: "After the sale",
+    answer:
+      "Yes. We notify the DVLA together on the spot at collection, and you get the DVLA's confirmation email.",
   },
 ];
 

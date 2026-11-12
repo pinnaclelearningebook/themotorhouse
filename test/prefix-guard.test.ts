@@ -153,8 +153,9 @@ describe("reassembly across delta boundaries", () => {
 
 describe("a qualification that arrives one sentence late", () => {
   /**
-   * The published response time is two sentences: the promise, then the
-   * evening clause that qualifies it. Prefix-guarding fired on the first
+   * The promise and its qualifier can arrive in separate sentences
+   * (until 12 November 2026 the qualifier was an evening clause; it is
+   * now "during opening hours"). Prefix-guarding fired on the first
    * before the second existed and blocked her for saying exactly the
    * right thing — twice, in a live voice turn.
    *
@@ -162,7 +163,7 @@ describe("a qualification that arrives one sentence late", () => {
    * turn. Everything else stays prefix-checked.
    */
   const TURN =
-    "I'm not the one who sets the number. A firm offer within two hours. If you enquire late in the evening, you will hear from us first thing the next morning.";
+    "I'm not the one who sets the number. You'll get one final offer within two hours. That's during our opening hours.";
 
   it("fails the prefix but passes the whole turn", () => {
     const parts = sentences(TURN);

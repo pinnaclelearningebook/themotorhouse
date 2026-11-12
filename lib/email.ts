@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { SITE, PROMISES } from "@/config/site";
+import { OPENING_HOURS_LINE, PROMISES, SITE } from "@/config/site";
 import type { ContactMethod } from "@/lib/validation";
 /**
  * Only what the two emails actually print. Typing these to a form step
@@ -165,7 +165,7 @@ export async function sendOperatorAlert(
     submission.name ? `Name: ${submission.name}` : null,
     "",
     `Record: ${submission.id}`,
-    `The seller has been told to expect contact within ${PROMISES.offerWithinHours} hours.`,
+    `The seller has been told to expect contact ${PROMISES.offerWindow}.`,
   ].filter((line): line is string => line !== null);
 
   const resend = new Resend(process.env.RESEND_API_KEY);
@@ -218,9 +218,9 @@ export async function sendSellerConfirmation(
     to: submission.email as string,
     subject: `Offer request received — ${submission.reg}`,
     text: [
-      `Got it. You'll hear from a person within ${PROMISES.offerWithinHours} hours.`,
+      `Got it. You'll hear from a person ${PROMISES.offerWindow} (${OPENING_HOURS_LINE}).`,
       "",
-      `We have your ${submission.reg} down${submission.mileage ? ` at ${submission.mileage.toLocaleString("en-GB")} miles` : ""}. When we call, we'll confirm a firm offer — the number we give is the number we pay.`,
+      `We have your ${submission.reg} down${submission.mileage ? ` at ${submission.mileage.toLocaleString("en-GB")} miles` : ""}. When we get in touch, it will be with one final offer — and there are no fees of any kind.`,
       "",
       "One thing that helps: reply to this email with a few photos of the car. The outside from each corner, the interior, and anything you'd want us to know about. It means the offer we make is one we can stand behind.",
       "",

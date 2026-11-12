@@ -1,137 +1,203 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalArticle } from "@/components/ui/LegalArticle";
-import { AwaitingInfo } from "@/components/ui/AwaitingInfo";
-import { SITE } from "@/config/site";
+import {
+  COMPANY,
+  CONTACT,
+  REGISTERED_OFFICE_LINE,
+  SITE,
+  hasValue,
+  showCompanyIdentity,
+} from "@/config/site";
+import { RETENTION } from "@/config/retention";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
   description:
-    "What we collect when you ask for an offer, why we collect it, how long we keep it, and the rights you have over it.",
+    "What we collect when you ask for an offer, why, who we share it with, how long we keep it, and the rights you have over it.",
   alternates: { canonical: "/privacy" },
 };
 
+/**
+ * Rewritten 12 November 2026 from the owner's facts: the company,
+ * the contact addresses, the retention periods and the list of who we
+ * share data with. Plain English, no clause numbers.
+ *
+ * NOT REVIEWED BY A SOLICITOR (PENDING-INFO.md). Every statement here
+ * is either one of those facts or a description of what this code
+ * actually does; anything that needed a legal judgement — the transfer
+ * safeguard for each provider, chiefly — is listed in CONTENT-PLAN.md
+ * as [NEEDS ALEX] and left off the page rather than guessed.
+ */
 export default function PrivacyPage() {
+  const identity = showCompanyIdentity();
   return (
     <LegalArticle
       title="Privacy policy"
-      updated="2026-08-29"
+      updated="2026-11-12"
       path="/privacy"
       labelledBy="privacy-heading"
     >
       <h2>Who we are</h2>
+      {identity ? (
+        <p>
+          {COMPANY.tradingName} is a trading name of {COMPANY.registeredName},
+          registered in {COMPANY.jurisdiction}, company no.{" "}
+          <span className="font-mono">{COMPANY.companyNumber}</span>,
+          registered office {REGISTERED_OFFICE_LINE}. We are the controller of
+          the personal information described in this policy: we decide why
+          and how it is used.
+        </p>
+      ) : (
+        <p>
+          {SITE.name} buys cars from private sellers. We are the controller of
+          the personal information described in this policy: we decide why
+          and how it is used.
+        </p>
+      )}
+      {hasValue(COMPANY.icoNumber) && (
+        <p>
+          We are registered with the Information Commissioner&apos;s Office,
+          number <span className="font-mono">{COMPANY.icoNumber}</span>.
+        </p>
+      )}
       <p>
-        {SITE.name} buys cars from private sellers across the UK. For the
-        purposes of UK data protection law, we are the controller of the
-        personal information described in this policy.
-      </p>
-      <p className="flex flex-wrap gap-2">
-        <AwaitingInfo label="Registered company name" />
-        <AwaitingInfo label="Company registration number" />
-        <AwaitingInfo label="Registered office address" />
-        <AwaitingInfo label="ICO registration number" />
-        <AwaitingInfo label="Contact email for privacy requests" />
+        For anything about your personal information, email{" "}
+        <a href={`mailto:${CONTACT.privacyEmail}`}>{CONTACT.privacyEmail}</a>.
       </p>
 
       <h2>What we collect</h2>
       <p>When you ask us for an offer, we collect:</p>
       <ul>
         <li>
-          Contact details — your name, phone number, email address and
-          postcode.
+          <strong>About the car</strong> — the registration, mileage, condition,
+          service history, number of keepers, any warning lights, faults or
+          modifications, and the photos you upload.
         </li>
         <li>
-          Vehicle details — registration, mileage, service history, previous
-          keepers, condition notes and anything else you tell us about the
-          car.
+          <strong>About you</strong> — your name, phone number, email address,
+          postcode, how you would like us to contact you (phone, WhatsApp,
+          text or email) and when suits you.
         </li>
         <li>
-          Whether you consented to marketing, and the record of when your
-          enquiry was made.
+          <strong>About the sale</strong> — why you are selling, how soon,
+          whether there is finance outstanding, any price you have in mind if
+          you choose to tell us, and whether anyone else has made you an
+          offer.
         </li>
+        <li>Whether you agreed to hear from us about anything else.</li>
+      </ul>
+      <p>If you go ahead with a sale, we also see at collection:</p>
+      <ul>
+        <li>your V5C logbook and photo ID, so we can check they match;</li>
+        <li>proof of your address;</li>
+        <li>
+          the bank details we pay into, which must be in the name of the keeper
+          on the V5C;
+        </li>
+        <li>a finance settlement letter, if there is finance outstanding.</li>
       </ul>
       <p>
-        Our hosting provider also keeps short-lived technical logs (such as
-        IP addresses) for security and reliability, as almost every website
-        does. We do not run advertising trackers.
+        When you give us a registration, we look the car up in vehicle records
+        and run a history check on it. The companies that host this site keep
+        short-lived technical logs, such as IP addresses, for security. We do
+        not run advertising trackers.
       </p>
 
-      <h2>Why we collect it</h2>
+      <h2>Why we use it</h2>
       <ul>
         <li>
-          To prepare your offer and contact you about it. Legal basis: taking
-          steps at your request before entering a contract.
+          <strong>To make you an offer and buy your car.</strong> This is
+          taking steps you asked for before entering a contract with you, and
+          then performing it.
         </li>
         <li>
-          To follow up on your enquiry at a time you told us suited you.
-          Legal basis: our legitimate interest in responding to people who
-          asked us for an offer.
+          <strong>To check the car and protect both of us from fraud</strong> —
+          the history check, matching the V5C to your ID, and paying only an
+          account in the keeper&apos;s name. This is our legitimate interest
+          in not buying a car from someone who does not own it.
         </li>
         <li>
-          To send occasional market updates, only if you ticked the separate
-          consent box. Legal basis: consent, which you can withdraw at any
-          time by replying to any email or contacting us.
+          <strong>To keep the records the law requires</strong> of the cars we
+          buy. This is a legal obligation.
+        </li>
+        <li>
+          <strong>To follow up</strong> at a time you told us suited you. This
+          is our legitimate interest in replying to people who asked us for an
+          offer.
+        </li>
+        <li>
+          <strong>To send you anything else</strong>, only if you ticked the
+          separate box. This is your consent, and you can withdraw it at any
+          time by replying to any email from us.
         </li>
       </ul>
+      <p>
+        We do not make decisions about you by automated means alone. A person
+        reviews every enquiry and makes every offer.
+      </p>
 
       <h2>Who we share it with</h2>
+      <p>Only what each one needs, and only to buy your car:</p>
+      <ul>
+        <li>
+          vehicle data and history check providers, including Car Analytics;
+        </li>
+        <li>your finance company, to settle any outstanding finance;</li>
+        <li>the transport companies that collect the car;</li>
+        <li>the shipping and logistics partners that move it afterwards;</li>
+        <li>
+          the companies that host and run this site — Vercel (hosting and
+          photo storage), Supabase (the enquiry database) and Resend (email).
+        </li>
+      </ul>
       <p>
-        We use a small number of service providers to run the service, each
-        acting under our instructions: Supabase (enquiry storage), Resend
-        (transactional email), Vercel (website hosting and photo storage),
-        and — only if you choose to use the assistant described below —
-        Anthropic (the assistant&apos;s replies) and ElevenLabs (speech, if
-        you choose to talk rather than type). If your car has outstanding
-        finance, we share what is needed with your finance company to settle
-        it. We do not sell your information, and we do not pass your details
-        to other car buyers or dealers.
-      </p>
-
-      <h2>The assistant</h2>
-      <p>
-        You can choose to use an assistant while you fill in the form. It is
-        software, not a person, and it says so before it says anything else.
-        Using it is optional, it is silent until you ask for it, and the form
-        works exactly the same without it.
+        We do not sell your information, and we do not share it with anyone
+        for their own marketing.
       </p>
       <p>
-        What you type to it is sent to Anthropic to produce a reply, and a
-        written record of the conversation is kept on your enquiry so the
-        person who calls you has the context. The assistant never quotes a
-        price, and what it writes is checked by our own software before you
-        see it.
-      </p>
-      <p>
-        If you choose to talk rather than type, your microphone audio is sent
-        to ElevenLabs to turn speech into text and text into speech. We ask
-        before the microphone opens and nothing is recorded before you agree.
-        We keep the written transcript on your enquiry. We do not keep the
-        audio.{" "}
-        <AwaitingInfo label="Voice consent wording — solicitor review" />
+        Some of these providers process information outside the UK, including
+        in the European Union and the United States.
       </p>
 
       <h2>How long we keep it</h2>
+      <ul>
+        <li>
+          <strong>If you sell us your car:</strong> {RETENTION.soldYears}{" "}
+          years, because HMRC requires us to keep those records.
+        </li>
+        <li>
+          <strong>If you don&apos;t:</strong> we delete your personal details{" "}
+          {RETENTION.unsoldMonths} months after your enquiry. We keep only the
+          make, model, derivative, year, mileage and condition of the car, the
+          offer we made, the date and the postcode area — nothing that
+          identifies you.
+        </li>
+        <li>
+          <strong>Call and voice recordings:</strong> {RETENTION.recordingDays}{" "}
+          days.
+        </li>
+      </ul>
       <p>
-        <AwaitingInfo label="Data retention period policy" />
+        A scheduled job carries out these deletions automatically and keeps a
+        record that it ran.
       </p>
 
       <h2>Your rights</h2>
       <p>
-        You can ask us for a copy of the information we hold about you, ask
-        us to correct it, delete it, restrict how we use it, or object to
-        our use of it. Contact us and we will respond within one month. If
-        you are unhappy with how we handle your information, you can
-        complain to the Information Commissioner&apos;s Office at{" "}
-        <a href="https://ico.org.uk" rel="noopener noreferrer">
-          ico.org.uk
-        </a>
-        .
+        You can ask for a copy of the information we hold about you, ask us to
+        correct it or delete it, ask us to restrict how we use it, or object
+        to our using it. Email{" "}
+        <a href={`mailto:${CONTACT.privacyEmail}`}>{CONTACT.privacyEmail}</a>{" "}
+        and we will reply within one month. If you are unhappy with how we
+        handle your information, you can complain to the Information
+        Commissioner&apos;s Office at <a href="https://ico.org.uk">ico.org.uk</a>.
       </p>
 
       <h2>Cookies</h2>
       <p>
         See our <Link href="/cookies">cookie policy</Link> for what the site
-        stores in your browser and the choice you have over it.
+        stores in your browser.
       </p>
     </LegalArticle>
   );

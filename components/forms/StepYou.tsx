@@ -84,8 +84,8 @@ export function StepYou({
         How would you like us to contact you?
       </h2>
       <p className="mt-3 max-w-prose text-structure">
-        A person gets back to you within {PROMISES.offerWithinHours} hours with
-        a firm number. No automated valuation, and nothing else sent to you.
+        A person gets back to you {PROMISES.offerWindow} with one final
+        offer. No automated valuation, and nothing else sent to you.
       </p>
 
       <div className="mt-10 flex flex-col gap-6">
@@ -219,8 +219,8 @@ export function StepYou({
         </button>
       </div>
       <p className="mt-3 text-caption text-structure">
-        A firm offer within {PROMISES.offerWithinHours} hours. No obligation,
-        and the number doesn&apos;t change.
+        One final offer {PROMISES.offerWindow}. No fees and no
+        obligation.
       </p>
     </form>
   );

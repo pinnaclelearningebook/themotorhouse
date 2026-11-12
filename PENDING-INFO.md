@@ -18,18 +18,19 @@ These block a public launch regardless of what gets built afterwards.
 
 - [ ] **Domain name**
 - [ ] **Business phone number** — the one sellers will actually call
-- [ ] **Business email address**
-- [ ] **Registered company name** (exact, as at Companies House)
-- [ ] **Company registration number**
-- [ ] **Registered office address**
-- [ ] **VAT number** (if VAT registered)
+- [x] ~~Business email address~~ — hello@selltothemotorhouse.co.uk; privacy requests to privacy@selltothemotorhouse.co.uk (12 November 2026, Batch B). In `config/site.ts` CONTACT.
+- [x] ~~Registered company name~~ — GB Vehicle Exports (CYP) Ltd, trading as The Motor House; checked against Companies House (12 November 2026, Batch B). **HOLD:** shown on preview builds only until Alex confirms the company stays — `COMPANY_IDENTITY_CONFIRMED` in `config/site.ts`.
+- [x] ~~Company registration number~~ — 17571894, England and Wales (12 November 2026, Batch B). Same hold as the name.
+- [x] ~~Registered office address~~ — 128 City Road, London EC1V 2NX (12 November 2026, Batch B). A registered office, not a trading address — kept off the AutoDealer schema node for that reason.
+- [x] ~~VAT number~~ — not VAT registered, so nothing to show (12 November 2026, Batch B).
 - [ ] **Trading address** — where cars are handled, if different from registered office
 - [ ] **ICO data protection registration number** — likely required as a data controller
 
 ### Legal sign-off
 
 - [ ] **Solicitor review of the privacy policy, the terms of service, and the outstanding-finance blog post** — all three are drafted and all three make procedural claims. CLAUDE.md v2 section 16 adds the blog post to this list.
-- [ ] **Data retention period** — how long lead data is kept before deletion. **Now also governs voice:** the privacy page says a written transcript is kept on the enquiry and the audio is not, but not for how long, so that sentence is incomplete until this is answered.  The privacy policy has an `AwaitingInfo` slot for it, and it governs photo, transcript and provenance retention from Phase B onward.
+  - **No solicitor has reviewed the rewritten privacy policy, terms of service or cookie policy** (12 November 2026, Batch B). They were rewritten in plain English from Alex's facts and from what the code actually does. Open legal questions are listed in CONTENT-PLAN.md under [NEEDS ALEX]; the biggest is the transfer safeguard for providers outside the UK, which the privacy page states as a location only.
+- [x] ~~Data retention period~~ — bought cars 6 years (HMRC); unsold enquiries lose personal details after 12 months; call and voice recordings 90 days (12 November 2026, Batch B). Enforced by `app/api/cron/retention`, a dry run until `RETENTION_ENFORCE=true`.
 
 ### Deployment
 
@@ -39,9 +40,9 @@ These block a public launch regardless of what gets built afterwards.
 
 ### Decisions that change what gets built
 
-- [ ] **Do we accept part-exchange, or purchase only?** The FAQ and form step 3 both need a definite answer.
-- [ ] **Do we buy non-runners and Category N/S cars?** The FAQ has `AwaitingInfo` slots for both.
-- [ ] **Is the two-hour response promise realistic seven days a week?** **The site states it unconditionally** — `/how-it-works`, the FAQ, the hero and three section components all promise two hours with no carve-out for weekends. Maya is the only place that admits the gap: asked directly about a Saturday she says she does not know and defers to a person, and `agent/guards.ts` blocks any weekend claim either way. That is an honest assistant in front of a promise the site has not qualified, which is the wrong way round. Either the promise holds seven days a week, or the copy needs the carve-out.  Breaking it once undermines the entire positioning.
+- [x] ~~Do we accept part-exchange, or purchase only?~~ — no part-exchange (12 November 2026, Batch B). Published in the FAQ.
+- [x] ~~Do we buy non-runners and Category N/S cars?~~ — non-runners case by case; Category N yes, Category S no (12 November 2026, Batch B). Published in the FAQ.
+- [x] ~~Is the two-hour response promise realistic seven days a week?~~ — qualified by opening hours everywhere: Mon–Fri 8am–8pm, Sat 9am–6pm, Sun and bank holidays 10am–4pm (12 November 2026, Batch B). `test/promises.test.ts` fails the build on an unqualified two-hour promise.
 - [ ] **Photography: two images with a caveat.** All thirteen are AI-generated and logged in SOURCES.md. `guide-market.jpg` reads as a dealer forecourt and must never sit anywhere that could imply our premises. `cta-dusk.jpg` has a warm orange sky, which CLAUDE.md section 5 says to avoid; it sits under a scrim where it reads as dusk rather than as colour. Replace both first when real photography arrives. (`export-coast.jpg` was the third: replaced 12 October 2026 with an image of a car on the left-hand side of the road, which is what the page argues.)
 - [ ] **Do we publish an indicative price range, or only firm offers by phone?** Recommendation remains firm offers only — it protects the no-deductions promise and keeps Maya's price refusal coherent.
 
@@ -64,7 +65,7 @@ Both government APIs are applied for separately and neither is instant. Apply be
 
 ### Decisions
 
-- [ ] **Photo retention and deletion policy** — how long seller photos live in Blob after a lead closes, and who deletes them. Needed for the privacy policy as well as the code.
+- [x] ~~Photo retention and deletion policy~~ — photos follow the enquiry's retention and are deleted from Blob by the retention job (12 November 2026, Batch B).
 - [ ] **Switch all email to the verified domain sender when the domain is live.** Operator alerts currently go from Resend's own `onboarding@resend.dev` via `EMAIL_FROM_OPERATOR`, because Resend refuses to send from the unverified gmail address in `EMAIL_FROM`. That sender will only deliver to the Resend account holder, so `OPERATOR_EMAILS` has been narrowed from two addresses to one for the duration. **The seller auto-reply is still failing on every submission** — it has to go to the seller's own address, which the test sender will not do. When the domain is verified: set `EMAIL_FROM` to the verified sender in all three environments, delete `EMAIL_FROM_OPERATOR`, and restore the second operator address.
 
 ---
@@ -90,7 +91,7 @@ Both government APIs are applied for separately and neither is instant. Apply be
 - [ ] **Recon default and CRA contingency percentage** — same seed, same rule: no invented figures.
 - [ ] **Days-to-sell table** — expected days to sell by model or segment. Drives the domestic channel test.
 - [ ] **SLA hours** — the inbox marks a lead breached past this. Two hours matches the public promise; confirm it is the internal target too.
-- [ ] **Target models list** — currently hardcoded in `config/site.ts` as `TARGET_MODELS`. v2 section 11 puts it in the settings table so Alex can change it without a deploy. Confirm the list before it moves.
+- [x] ~~Target models list~~ — Evoque and Velar added to the seed (12 November 2026, Batch B); production and staging change through /admin/settings.
 
 ---
 
@@ -125,9 +126,9 @@ Both government APIs are applied for separately and neither is instant. Apply be
 - [ ] **Favicon / app icons**
 - [ ] **Real names and photographs** of the people behind the business, for `/about`
 - [ ] **Short founder bio** — 60–100 words, why this business exists
-- [ ] **Collection area** — how far from base we collect free, and whether there is a limit
-- [ ] **Payment method and timing** — confirm the exact promise we can make
-- [ ] **Opening hours**
+- [x] ~~Collection area~~ — free, mainland Great Britain only; not Northern Ireland, the Scottish Highlands or the islands; booked within 48 hours of acceptance (12 November 2026, Batch B).
+- [x] ~~Payment method and timing~~ — Faster Payments to an account in the V5C keeper's name, never cash; the car is taken only once the money has landed (12 November 2026, Batch B).
+- [x] ~~Opening hours~~ — Mon–Fri 8am–8pm, Sat 9am–6pm, Sun and bank holidays 10am–4pm, UK time (12 November 2026, Batch B). `OPENING_HOURS` in `config/site.ts`, also in the schema.
 - [ ] **Hero photography** — one strong daylight shot of a real car we bought. No stock.
 - [ ] **Recently purchased cars** — model, year, mileage, photos. The page 404s and the home section renders nothing until car one.
 - [ ] **Real seller feedback** — only after real transactions. Never write these ourselves.

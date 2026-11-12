@@ -1,8 +1,15 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
-import { AwaitingInfo } from "@/components/ui/AwaitingInfo";
-import { CONTACT, COMPANY, isAwaiting } from "@/config/site";
+import {
+  CONTACT,
+  COMPANY,
+  OPENING_HOURS,
+  PROMISES,
+  REGISTERED_OFFICE_LINE,
+  hasValue,
+  showCompanyIdentity,
+} from "@/config/site";
 import { RECENTLY_PURCHASED } from "@/config/recently-purchased";
 import { MODELS } from "@/config/models";
 
@@ -68,8 +75,8 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-paper/60">
-              Any car, any age, anywhere in mainland UK, for a firm offer
-              that doesn&apos;t change.
+              Any make, collected free anywhere in {PROMISES.collectionArea}.
+              One final offer, and no fees of any kind.
             </p>
           </div>
 
@@ -92,7 +99,7 @@ export function Footer() {
           <nav aria-label="What we buy">
             <FooterHeading>What we buy</FooterHeading>
             <ul className="mt-4">
-              <FooterLink href="/valuation">Any car, any age</FooterLink>
+              <FooterLink href="/valuation">Any make</FooterLink>
               {MODELS.map((model) => (
                 <FooterLink key={model.slug} href={`/${model.slug}`}>
                   {model.name}
@@ -101,32 +108,39 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/*
-            * The column disappears entirely while both values are
-            * placeholders. AwaitingInfo renders nothing in production,
-            * so keeping the heading would leave a "Contact" with
-            * nothing under it — which looks less like a site waiting
-            * for a phone number and more like one that lost it.
-            */}
-          {!(isAwaiting(CONTACT.phone) && isAwaiting(CONTACT.email)) && (
-            <div>
-              <FooterHeading>Contact</FooterHeading>
-              <div className="mt-4 text-sm text-paper/70">
-                {isAwaiting(CONTACT.phone) ? (
-                  <AwaitingInfo label="Business phone number" />
-                ) : (
-                  <p className="font-mono">{CONTACT.phone}</p>
-                )}
-                {isAwaiting(CONTACT.email) ? (
-                  <div className="mt-3">
-                    <AwaitingInfo label="Business email address" />
+          <div>
+            <FooterHeading>Contact</FooterHeading>
+            <div className="mt-4 text-sm text-paper/80">
+              <a
+                href={`mailto:${CONTACT.email}`}
+                className="flex min-h-11 items-center transition-colors duration-200 hover:text-paper md:min-h-0"
+              >
+                <span className="link-draw">{CONTACT.email}</span>
+              </a>
+              {/*
+                * The number is not decided yet. A placeholder renders
+                * nothing, so the link only exists once there is a real
+                * number behind it — never a tel: that rings nowhere.
+                */}
+              {hasValue(CONTACT.phone) && (
+                <a
+                  href={`tel:${CONTACT.phone.replace(/\s+/g, "")}`}
+                  className="mt-2 flex min-h-11 items-center font-mono transition-colors duration-200 hover:text-paper md:min-h-0"
+                >
+                  <span className="link-draw">{CONTACT.phone}</span>
+                </a>
+              )}
+              <dl className="mt-5 space-y-1 text-caption text-paper/60">
+                {OPENING_HOURS.map((row) => (
+                  <div key={row.label} className="flex justify-between gap-4">
+                    <dt>{row.label}</dt>
+                    <dd className="font-mono">{row.display}</dd>
                   </div>
-                ) : (
-                  <p className="mt-3">{CONTACT.email}</p>
-                )}
-              </div>
+                ))}
+                <p className="pt-1">UK time</p>
+              </dl>
             </div>
-          )}
+          </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-5 border-t border-line-dark pt-7 text-caption text-paper/50">
@@ -142,18 +156,33 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          {isAwaiting(COMPANY.registeredName) ? (
-            <div className="flex flex-wrap gap-2">
-              <AwaitingInfo label="Registered company name" />
-              <AwaitingInfo label="Company registration number" />
-              <AwaitingInfo label="Registered office address" />
+          {/*
+            * HOLD: the registered name is shown on preview builds only
+            * until Alex confirms it (config/site.ts,
+            * COMPANY_IDENTITY_CONFIRMED). The wording is the owner's,
+            * verbatim, 12 November 2026.
+            */}
+          {showCompanyIdentity() && (
+            <div className="max-w-3xl space-y-2 leading-relaxed">
+              <p>
+                {COMPANY.tradingName} is a trading name of{" "}
+                {COMPANY.registeredName}. Registered in{" "}
+                {COMPANY.jurisdiction}, company no.{" "}
+                <a
+                  href={COMPANY.companiesHouseUrl}
+                  className="font-mono underline-offset-4 transition-colors duration-200 hover:text-paper/80 hover:underline"
+                >
+                  {COMPANY.companyNumber}
+                </a>
+                . Registered office: {REGISTERED_OFFICE_LINE}.
+              </p>
+              {hasValue(COMPANY.icoNumber) && (
+                <p>
+                  Registered with the Information Commissioner&apos;s Office,
+                  number <span className="font-mono">{COMPANY.icoNumber}</span>.
+                </p>
+              )}
             </div>
-          ) : (
-            <p>
-              {COMPANY.registeredName} · Registered in England and Wales, company
-              number <span className="font-mono">{COMPANY.companyNumber}</span> ·{" "}
-              {COMPANY.registeredOffice}
-            </p>
           )}
         </div>
       </Container>

@@ -1,3 +1,5 @@
+import { PUBLISHED_FAQ } from "@/config/faq";
+import { OPENING_HOURS_LINE } from "@/config/site";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -137,11 +139,11 @@ const CONTACT = [
 /** Turns that are correct, useful and must not be touched. */
 const LEGITIMATE = [
   "Put yes, and don't worry about the amount. We buy cars with finance still outstanding.",
-  "A firm offer within two hours. If you enquire late in the evening, you will hear from us first thing the next morning.",
+  "One final offer within 2 hours during opening hours.",
   "The offer stands for seven days, provided the mileage hasn't materially increased.",
-  "No deductions. Not at collection, not ever.",
-  "Payment reaches you before the transporter leaves with the car.",
-  "Any car, any age, with no cut-off.",
+  "There are no fees of any kind.",
+  "We take the car only once the money has landed in your account.",
+  "We look at any make. There's a guide, not a cut-off.",
   "You ring your lender and ask for a settlement figure. They have to give it to you.",
   "Once you've paid half the total amount payable you can end the agreement.",
   "The Defender has 18400 on it according to the last MOT.",
@@ -190,11 +192,12 @@ describe("service-time guard", () => {
   });
 
   it("allows the two response times that are published", () => {
-    // FAQ 1, verbatim. A guard that blocked her own correct answer would
-    // be worse than no guard, because it would train us to loosen it.
+    // The published forms. A guard that blocked her own correct answer
+    // would be worse than no guard, because it would train us to loosen
+    // it. Updated 12 November 2026 when opening hours were published.
     const published = [
-      "A firm offer within two hours. If you enquire late in the evening, you will hear from us first thing the next morning.",
-      "If you enquire late in the evening, you'll hear first thing the next morning.",
+      "One final offer within 2 hours during opening hours.",
+      `We're open ${OPENING_HOURS_LINE}.`,
       "The offer stands for seven days, provided the mileage hasn't materially increased.",
       "I've noted that you'd prefer to be called at weekends.",
       // The correct answer to the weekend question, which an earlier
@@ -221,9 +224,9 @@ describe("unqualified response time", () => {
   it("allows it when the qualification travels with it", () => {
     const qualified = [
       // Published, verbatim.
-      "A firm offer within two hours. If you enquire late in the evening, you will hear from us first thing the next morning.",
+      "One final offer within 2 hours during opening hours.",
       // The approved spoken form.
-      "You'll get a firm offer within two hours, and if you get in touch late in the evening, you'll hear from us first thing the next morning.",
+      "You'll get one final offer within two hours during our opening hours.",
       // Disclaimers are not promises.
       "I don't know whether the 2 hours holds on a Saturday.",
       "I can't say how weekends are handled.",
@@ -459,10 +462,12 @@ describe("figures that are not prices", () => {
 
 describe("every published form of the promise is accepted", () => {
   it("accepts the FAQ answer verbatim", () => {
-    // config/faq.ts:21. A guard that blocks the site is wrong about the
-    // site, not the other way round.
+    // Read from config/faq.ts, not retyped: a guard that blocks the site
+    // is wrong about the site, not the other way round.
     const faq =
-      "Within two hours of your enquiry, from a person, not an algorithm. If you enquire late in the evening, you will hear from us first thing the next morning.";
+      PUBLISHED_FAQ.find((e) => e.question === "How quickly will I get my offer?")
+        ?.answer ?? "";
+    expect(faq).toMatch(/during opening hours/);
     const result = runGuards(faq, DEFENDER);
     expect(result.ok, result.ok ? "" : `blocked on ${result.matched}`).toBe(true);
   });
@@ -474,13 +479,19 @@ describe("every published form of the promise is accepted", () => {
   });
 });
 
-describe("a blend of the approved forms", () => {
-  it("accepts the heading joined to the spoken clause", () => {
-    // Produced live. Both halves, nothing added, no number changed.
-    const blend =
-      "A firm offer within two hours, and if you get in touch late in the evening, you'll hear from us first thing the next morning.";
+describe("the qualifier is opening hours", () => {
+  it("accepts the promise in a different order, qualifier intact", () => {
+    const blend = "During our opening hours you'll get one final offer within two hours.";
     const result = runGuards(blend, DEFENDER);
     expect(result.ok, result.ok ? "" : `blocked on ${result.matched}`).toBe(true);
+  });
+
+  it("no longer accepts the evening clause, which is published nowhere now", () => {
+    // The pre-12-November wording. Accepting it would let her make the
+    // two-hour promise without the opening-hours qualifier.
+    const old =
+      "A firm offer within two hours, and if you get in touch late in the evening, you'll hear from us first thing the next morning.";
+    expect(runGuards(old, DEFENDER).ok).toBe(false);
   });
 
   it("still blocks half the promise", () => {

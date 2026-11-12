@@ -16,6 +16,7 @@ import {
   startLead,
 } from "@/lib/submissions";
 import { sendOperatorAlert, sendSellerConfirmation } from "@/lib/email";
+import { sendOperatorSms } from "@/lib/adapters/sms";
 import { recordThankYouState } from "@/lib/thank-you-state";
 import { rememberOwnedLead } from "@/lib/agent/session";
 import { runEnrichment } from "@/lib/decision/enrich";
@@ -157,10 +158,18 @@ export async function completeLeadAction(
    * the consequence is, because that line is the only place either
    * failure surfaces.
    */
-  const [operator, seller] = await Promise.allSettled([
+  const [operator, seller, sms] = await Promise.allSettled([
     sendOperatorAlert(alert),
     sendSellerConfirmation(alert),
+    // Off until SMS keys exist (lib/adapters/sms.ts); resolves to 0 then.
+    sendOperatorSms(alert),
   ]);
+  if (sms.status === "rejected") {
+    console.error(
+      `OPERATOR SMS NOT SENT for lead ${id}. The email alert is unaffected. ` +
+        `Cause: ${sms.reason}`,
+    );
+  }
   if (operator.status === "rejected") {
     console.error(
       `OPERATOR ALERT NOT SENT for lead ${id} (${summary.reg}). ` +

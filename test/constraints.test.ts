@@ -690,7 +690,7 @@ describe("the admin voice test path", () => {
       join(ROOT_DIR, "app/(site)/valuation/page.tsx"),
       "utf8",
     );
-    expect(page).toMatch(/agentEnabled=\{mode !== "off"\}/);
+    expect(page).toMatch(/agentEnabled=\{AGENT_LAUNCHER_PUBLIC && mode !== "off"\}/);
   });
 });
 

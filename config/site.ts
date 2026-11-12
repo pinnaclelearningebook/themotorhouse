@@ -69,25 +69,119 @@ export function absoluteUrl(path: string): string {
  */
 export const EXPORT_MARKET = "Cyprus" as const;
 
+/**
+ * How a seller reaches us.
+ *
+ * Supplied 12 November 2026. The phone and WhatsApp numbers are not
+ * yet decided, and a placeholder renders nothing — `hasValue()` is what
+ * every surface checks, so a missing number hides its link rather than
+ * printing a dead one.
+ */
 export const CONTACT = {
+  email: "hello@selltothemotorhouse.co.uk",
+  privacyEmail: "privacy@selltothemotorhouse.co.uk",
   phone: `${AWAITING}: business phone number`,
-  email: `${AWAITING}: business email address`,
-  openingHours: `${AWAITING}: opening hours`,
-} as const;
-
-export const COMPANY = {
-  registeredName: `${AWAITING}: registered company name`,
-  companyNumber: `${AWAITING}: company registration number`,
-  registeredOffice: `${AWAITING}: registered office address`,
-  vatNumber: `${AWAITING}: VAT number, if registered`,
-  icoNumber: `${AWAITING}: ICO registration number`,
+  whatsapp: `${AWAITING}: WhatsApp number`,
 } as const;
 
 /**
- * The commitments the site makes. These are spec copy, not confirmed
- * operational promises — PENDING-INFO.md tracks confirmation of the
- * two-hour response time before launch.
+ * Who the seller is dealing with in law.
+ *
+ * Checked against the Companies House register on 12 November 2026
+ * (SOURCES.md): name, number and registered office all match, status
+ * active, incorporated 10 November 2026, SIC 45112.
+ *
+ * The registered office is a registered office, not a trading address.
+ * It goes in the footer and the legal pages because the Companies Act
+ * requires it; it must not become a Google Business Profile address or
+ * an AutoDealer street address that implies cars are handled there.
  */
+export const COMPANY = {
+  tradingName: "The Motor House",
+  registeredName: "GB Vehicle Exports (CYP) Ltd",
+  companyNumber: "17571894",
+  jurisdiction: "England and Wales",
+  registeredOffice: {
+    streetAddress: "128 City Road",
+    locality: "London",
+    postcode: "EC1V 2NX",
+    country: "GB",
+  },
+  companiesHouseUrl:
+    "https://find-and-update.company-information.service.gov.uk/company/17571894",
+  /** Not VAT registered, so there is no number to show. */
+  vatRegistered: false,
+  icoNumber: `${AWAITING}: ICO registration number`,
+} as const;
+
+export const REGISTERED_OFFICE_LINE = `${COMPANY.registeredOffice.streetAddress}, ${COMPANY.registeredOffice.locality} ${COMPANY.registeredOffice.postcode}`;
+
+/** True once a config value is real rather than a placeholder. */
+export function hasValue(value: string | null | undefined): value is string {
+  return Boolean(value) && !isAwaiting(value as string);
+}
+
+/**
+ * Whether this build may show the registered company name.
+ *
+ * HOLD, 12 November 2026: Alex is deciding whether "GB Vehicle Exports
+ * (CYP) Ltd" stays as the company the site trades through. Until that
+ * is confirmed the name is shown on preview builds and nowhere else.
+ * Flip `COMPANY_IDENTITY_CONFIRMED` to publish it; nothing else needs
+ * to change, and every surface that names the company reads this.
+ *
+ * `VERCEL_ENV` is read at build time, and these pages are statically
+ * generated per deployment, so a preview and production built from the
+ * same commit differ in exactly this and nothing else.
+ */
+export const COMPANY_IDENTITY_CONFIRMED = false;
+
+export function showCompanyIdentity(): boolean {
+  return COMPANY_IDENTITY_CONFIRMED || process.env.VERCEL_ENV !== "production";
+}
+
+/**
+ * When a person is here to answer. UK time throughout.
+ *
+ * One value, read by every page that mentions the two-hour reply, by
+ * the FAQ, and by the openingHoursSpecification in the site schema.
+ * `PublicHolidays` is a schema.org DayOfWeek, which is how "bank
+ * holidays" is expressed there.
+ */
+export const OPENING_HOURS = [
+  {
+    label: "Monday to Friday",
+    short: "Mon–Fri",
+    schemaDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "08:00",
+    closes: "20:00",
+    display: "8am–8pm",
+  },
+  {
+    label: "Saturday",
+    short: "Sat",
+    schemaDays: ["Saturday"],
+    opens: "09:00",
+    closes: "18:00",
+    display: "9am–6pm",
+  },
+  {
+    label: "Sunday and bank holidays",
+    short: "Sun and bank holidays",
+    schemaDays: ["Sunday", "PublicHolidays"],
+    opens: "10:00",
+    closes: "16:00",
+    display: "10am–4pm",
+  },
+] as const;
+
+export const OPENING_HOURS_TIMEZONE = "Europe/London";
+
+/** "Mon–Fri 8am–8pm, Sat 9am–6pm, Sun and bank holidays 10am–4pm (UK time)" */
+export const OPENING_HOURS_LINE = `${OPENING_HOURS.map(
+  (row) => `${row.short} ${row.display}`,
+).join(", ")} (UK time)`;
+
 /**
  * The virtual employee (CLAUDE.md section 10).
  *
@@ -109,10 +203,115 @@ export const AGENT = {
   disclosure: "I'm an assistant, not a person",
 } as const;
 
+/**
+ * What we commit to. Supplied by Alex, 12 November 2026.
+ *
+ * The two-hour reply is qualified by opening hours everywhere it
+ * appears. `offerWindow` is the only phrasing the site uses for it;
+ * test/promises.test.ts fails the build on a two-hour promise that does
+ * not say "opening hours" within the same sentence.
+ */
+/**
+ * Whether the assistant's launcher may appear on any public page.
+ *
+ * Owner's instruction, 12 November 2026: Maya stays off and her
+ * launcher is hidden on every public page until further notice. This
+ * sits above the `agent_enabled` setting and the admin preview: with it
+ * false, no public page offers her to anyone, signed in or not. The
+ * agent endpoints are untouched — they still answer only to the access
+ * rules in lib/agent/access.ts — so admin testing from /admin/review
+ * keeps working.
+ */
+export const AGENT_LAUNCHER_PUBLIC = false;
+
 export const PROMISES = {
   offerWithinHours: 2,
-  collection: "Free collection anywhere in mainland UK",
-  payment: "Payment before the transporter leaves",
+  offerWindow: "within 2 hours during opening hours",
+  offerValidDays: 7,
+  collectionWithinHours: 48,
+  collectionArea: "mainland Great Britain",
+  collectionExclusions: "Northern Ireland, the Scottish Highlands and the islands",
+  collection: "Free collection anywhere in mainland Great Britain",
+  payment: "Paid by bank transfer before we take the car",
+  fees: "No fees of any kind",
+  mileageTolerance: 500,
+} as const;
+
+/**
+ * How a purchase actually runs, in order. The how-it-works page, the
+ * home summary, the FAQ and the terms all draw from this list.
+ */
+export const HOW_WE_BUY = [
+  {
+    title: "Tell us about the car",
+    body: "Your registration, the mileage, an honest description of its condition and some photos.",
+  },
+  {
+    title: `One final offer ${PROMISES.offerWindow}`,
+    body: "A person reviews what you sent and replies with one final offer — not a provisional figure to be revisited later.",
+  },
+  {
+    title: `The offer stands for ${PROMISES.offerValidDays} days`,
+    body: "As long as the mileage and condition stay as you described them.",
+  },
+  {
+    title: "Accept, and we book collection",
+    body: `When you accept, we book free collection within ${PROMISES.collectionWithinHours} hours.`,
+  },
+  {
+    title: "A short check at collection",
+    body: "We look the car over, check the documents and run an HPI check.",
+  },
+  {
+    title: "We pay you",
+    body: "By Faster Payments bank transfer, only to an account in the name of the keeper on the V5C. Never cash.",
+  },
+  {
+    title: "Then we take the car",
+    body: "Only once the money has landed in your account.",
+  },
+  {
+    title: "We tell the DVLA together",
+    body: "We notify the DVLA on the spot with you, and you get the DVLA's confirmation email.",
+  },
+] as const;
+
+/**
+ * The only reasons the offer can change at collection. Shown in full,
+ * as a list, on how-it-works, the terms and the FAQ.
+ */
+export const OFFER_CHANGE_REASONS = [
+  "Damage that was not shown in your photos or described",
+  "Warning lights or mechanical faults that were not declared",
+  `Mileage more than ${PROMISES.mileageTolerance} miles over what you declared`,
+  "Keys, the V5C or service history you declared turn out to be missing",
+  "The HPI check flags something",
+] as const;
+
+/** What to have ready at collection. */
+export const DOCUMENTS = [
+  { item: "V5C logbook", detail: "In your name, matching your photo ID.", phrase: "the V5C logbook in your name" },
+  { item: "Photo ID", detail: "A driving licence or passport.", phrase: "photo ID that matches it" },
+  { item: "Proof of address", detail: null, phrase: "proof of address" },
+  { item: "Your bank details", detail: "For an account in the same name as the V5C.", phrase: "bank details for an account in the same name" },
+  { item: "Service history", detail: "Whatever you have — book, invoices or digital records.", phrase: "your service history" },
+  { item: "All the keys", detail: "Including the spare.", phrase: "every key, spare included" },
+  { item: "Locking wheel nut", detail: "If the car has them.", phrase: "the locking wheel nut" },
+  { item: "MOT certificate", detail: "If the car needs one.", phrase: "the MOT certificate if the car needs one" },
+  { item: "Finance settlement letter", detail: "If there is finance outstanding.", phrase: "a finance settlement letter if there is finance outstanding" },
+] as const;
+
+/**
+ * What we buy. The ages, mileage and value are a guide for sellers,
+ * not limits: the form accepts any vehicle and never turns one away.
+ */
+export const WHAT_WE_BUY = {
+  summary: "Any make",
+  guide: {
+    maxAgeYears: 15,
+    maxMileage: 150_000,
+    minValuePounds: 3_000,
+  },
 } as const;
 
 /** The models we actively target for the export pipeline. */
