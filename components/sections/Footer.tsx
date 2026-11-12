@@ -134,7 +134,7 @@ export function Footer() {
                 {OPENING_HOURS.map((row) => (
                   <div key={row.label} className="flex justify-between gap-4">
                     <dt>{row.label}</dt>
-                    <dd className="font-mono">{row.display}</dd>
+                    <dd className="shrink-0 font-mono whitespace-nowrap">{row.display}</dd>
                   </div>
                 ))}
                 <p className="pt-1">UK time</p>

@@ -388,7 +388,7 @@ export const MODELS: ModelEntry[] = [
     metaDescription:
       "We buy Lexus across Great Britain — RX, NX, UX, ES and IS. One final offer within 2 hours during opening hours, from someone who knows hybrid cover.",
     opener: [
-      "We buy the Lexus range, most often the RX, NX and UX, and regularly the ES and IS as well. Almost all of them are hybrids, and that is where most of the misunderstanding about what a used Lexus is worth comes from.",
+      "We buy the whole Lexus range — the RX, NX and UX, and the ES and IS as well. Almost all of them are hybrids, and that is where most of the misunderstanding about what a used Lexus is worth comes from.",
       "Owners frequently expect to be marked down for a hybrid battery as the car ages. On a Lexus specifically, that expectation is usually wrong, and it is worth understanding why before you accept anyone's offer.",
     ],
     specialist: {
@@ -433,7 +433,7 @@ export const MODELS: ModelEntry[] = [
       {
         question: "Which Lexus models do you buy?",
         answer:
-          "All of them. Most often the RX, NX and UX, and regularly the ES and IS. If yours is not on that list, put the registration in anyway — we buy anything, and the models we name are just the ones we see most.",
+          "All of them, including the RX, NX, UX, ES and IS. If yours is not on that list, put the registration in anyway — we look at any make and model.",
       },
       {
         question: "Is high mileage a problem on a Lexus hybrid?",

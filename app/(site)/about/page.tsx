@@ -90,7 +90,7 @@ export default function AboutPage() {
           <SectionHeader
             id="specialism-heading"
             eyebrow="Where we are strongest"
-            heading="We buy anything, and we actively look for some things"
+            heading="We look at any make, and we actively look for some"
             tone="dark"
             intro="On young premium SUVs we also sell to exporters we work with, into a market where right-hand drive is the local standard and a good one is worth more than a UK retail buyer will pay. That demand flows straight into what we can offer you."
           />
