@@ -4,6 +4,12 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { currentAdmin } from "@/lib/admin/auth";
+import {
+  historyCheckProvider,
+  historyCheckUnavailableReason,
+  runProvenance,
+  type ProvenanceResult,
+} from "@/lib/adapters/provenance";
 
 /**
  * Recording an offer a person has decided on.
@@ -166,4 +172,94 @@ export async function addLeadNote(formData: FormData) {
   });
 
   revalidatePath(`/admin/leads/${parsed.data.leadId}`);
+}
+
+const historyCheckSchema = z.object({ leadId: z.string().uuid() });
+
+export interface HistoryCheckResult {
+  ok: boolean;
+  message: string;
+}
+
+/**
+ * Run the vehicle history check on one lead, because a person pressed
+ * the button. Owner's decision, 19 November 2026.
+ *
+ * Paid per run, so it follows the rule every paid check here follows:
+ * nothing calls this automatically, the button sits behind a confirm
+ * dialog, and the run is written to audit_log with who ran it. Accepted
+ * leads only — that is when a check protects a purchase rather than
+ * satisfying curiosity, and it keeps the spend tied to cars we are
+ * actually about to buy.
+ */
+export async function runHistoryCheck(input: unknown): Promise<HistoryCheckResult> {
+  let email: string;
+  try {
+    email = await actor();
+  } catch {
+    return { ok: false, message: "You are not signed in." };
+  }
+
+  const parsed = historyCheckSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, message: "That lead is not valid." };
+  const { leadId } = parsed.data;
+
+  const reason = historyCheckUnavailableReason();
+  if (reason) return { ok: false, message: reason };
+
+  const { data: lead } = await db()
+    .from("leads")
+    .select("reg, status")
+    .eq("id", leadId)
+    .maybeSingle();
+  if (!lead) return { ok: false, message: "That lead no longer exists." };
+  if (lead.status !== "accepted") {
+    return {
+      ok: false,
+      message: "A history check can only be run once the seller has accepted an offer.",
+    };
+  }
+
+  let result: ProvenanceResult;
+  try {
+    result = await runProvenance(lead.reg as string);
+  } catch (error) {
+    console.error("history check failed", error);
+    return { ok: false, message: "The history check did not complete. Nothing was charged to the lead." };
+  }
+
+  const provider = historyCheckProvider() ?? "unknown";
+  const { error } = await db().from("provenance_checks").insert({
+    lead_id: leadId,
+    provider,
+    run_by: email,
+    finance_outstanding: result.financeOutstanding,
+    write_off_category: result.writeOffCategory,
+    stolen: result.stolen,
+    mileage_anomaly: result.mileageAnomaly,
+    plate_changes: result.plateChanges,
+    keepers: result.keepers,
+    raw: result.raw,
+    cost_pence: result.costPence,
+  });
+  if (error) {
+    console.error("history check insert failed", error);
+    return { ok: false, message: "The check ran but could not be saved." };
+  }
+
+  await db().from("audit_log").insert({
+    actor: email,
+    lead_id: leadId,
+    action: "history.check",
+    after: {
+      provider,
+      finance_outstanding: result.financeOutstanding,
+      write_off_category: result.writeOffCategory,
+      stolen: result.stolen,
+      cost_pence: result.costPence,
+    },
+  });
+
+  revalidatePath(`/admin/leads/${leadId}`);
+  return { ok: true, message: "History check complete." };
 }

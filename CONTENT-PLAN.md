@@ -6,7 +6,7 @@ Branch `business-facts`, preview only. Every fact below came from the owner's br
 
 ### Not on the site, by instruction
 
-- **Drop-off and the £50 drop-off bonus.** Held until there is a drop-off address. Nothing about drop-off appears anywhere.
+- **Drop-off and the £50 drop-off bonus.** Built on 19 November 2026 (how-it-works section, FAQ entry, terms clause) and switched off: `DROP_OFF.enabled` is false and there is no address, so nothing renders, including in the FAQPage schema.
 - **Phone and WhatsApp numbers.** Config slots exist (`CONTACT.phone`, `CONTACT.whatsapp`); every link is hidden while they are placeholders.
 - **ICO number.** Config slot exists; the trust strip, footer and privacy page show it only once it is set.
 - **Founder names, bios, photos, team, premises.** Removed from `/about`.
@@ -17,7 +17,7 @@ Branch `business-facts`, preview only. Every fact below came from the owner's br
 
 **Company and contact**
 
-1. **Confirm the company name stays.** It is shown on preview builds only (`COMPANY_IDENTITY_CONFIRMED = false`); production keeps showing no legal identity, which is the audit's P0 gap. Worth weighing while deciding: "GB Vehicle Exports (CYP) Ltd" tells a seller that cars are exported, and to Cyprus — which CLAUDE.md section 11 says the seller is never told about their own car. The footer, privacy policy and terms must name the company by law, so the name itself is what would carry that message.
+1. ~~Confirm the company name stays.~~ **Approved 19 November 2026.** The production hold is lifted on this branch; the overseas point is covered by the new disclosure rule (CLAUDE.md section 11).
 2. **Phone / WhatsApp number**, once decided.
 3. **ICO registration number**, once registered.
 4. **Name a privacy contact?** The brief says the data controller contact is Alex. The privacy page gives `privacy@selltothemotorhouse.co.uk` and no name, consistent with "no founder names" on the site. Say if Alex should be named.

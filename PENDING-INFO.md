@@ -19,8 +19,8 @@ These block a public launch regardless of what gets built afterwards.
 - [ ] **Domain name**
 - [ ] **Business phone number** — the one sellers will actually call
 - [x] ~~Business email address~~ — hello@selltothemotorhouse.co.uk; privacy requests to privacy@selltothemotorhouse.co.uk (12 November 2026, Batch B). In `config/site.ts` CONTACT.
-- [x] ~~Registered company name~~ — GB Vehicle Exports (CYP) Ltd, trading as The Motor House; checked against Companies House (12 November 2026, Batch B). **HOLD:** shown on preview builds only until Alex confirms the company stays — `COMPANY_IDENTITY_CONFIRMED` in `config/site.ts`.
-- [x] ~~Company registration number~~ — 17571894, England and Wales (12 November 2026, Batch B). Same hold as the name.
+- [x] ~~Registered company name~~ — GB Vehicle Exports (CYP) Ltd, trading as The Motor House; checked against Companies House (12 November 2026, Batch B). Approved 19 November 2026 (`COMPANY_IDENTITY_CONFIRMED = true`); goes to production with Batch B.
+- [x] ~~Company registration number~~ — 17571894, England and Wales (12 November 2026, Batch B). Approved with the name on 19 November.
 - [x] ~~Registered office address~~ — 128 City Road, London EC1V 2NX (12 November 2026, Batch B). A registered office, not a trading address — kept off the AutoDealer schema node for that reason.
 - [x] ~~VAT number~~ — not VAT registered, so nothing to show (12 November 2026, Batch B).
 - [ ] **Trading address** — where cars are handled, if different from registered office
@@ -162,3 +162,9 @@ Kept briefly so nobody re-chases them.
 - ~~Seller photo upload flow~~ — now Phase B scope, not a later task
 - ~~`/export` telling the seller which channel their car took~~ — sentence removed 12 October 2026. CLAUDE.md section 11 won. `test/channel.test.ts` now fails if any public page says it again, and `INTERNAL_PATTERNS` in `agent/guards.ts` already covered Maya.
 - ~~`export-coast.jpg` showing a car on the right-hand side of the road~~ — replaced 12 October 2026
+
+### Added 19 November 2026
+
+- [ ] **Drop-off address** — `DROP_OFF.address` in `config/site.ts`. Drop-off and the £50 bonus are built and switched off; they stay off until both the address exists and `DROP_OFF.enabled` is flipped.
+- [ ] **Drop-off bonus terms** — when the £50 is paid, and any conditions on it. The site would say only "we add £50 to the offer" until told more.
+- [ ] **History check provider and key** — `PROVENANCE_PROVIDER` and `PROVENANCE_API_KEY`. Likely Car Analytics' trade service; the adapter reports itself unwired until that integration is built against their documented API.

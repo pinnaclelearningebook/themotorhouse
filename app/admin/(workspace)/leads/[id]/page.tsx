@@ -19,13 +19,14 @@ import { EmptyState } from "@/components/admin/ui/EmptyState";
 import { leadActivity } from "@/lib/admin/activity";
 import { carPnl } from "@/lib/admin/pnl";
 import { todayIso, offerValidUntilIso } from "@/lib/admin/dates";
-import { provenanceUnavailableReason } from "@/lib/adapters/provenance";
+import { historyCheckUnavailableReason } from "@/lib/adapters/provenance";
+import { HistoryCheckButton } from "@/components/admin/HistoryCheckButton";
+import { addLeadNote, runHistoryCheck } from "./actions";
 import { valuationUnavailableReason } from "@/lib/adapters/valuation";
 import { titleCaseVehicle } from "@/lib/format";
 import { formatReg } from "@/lib/reg";
 import { METHOD_LABEL, contactActions } from "@/lib/admin/contact";
 import type { ContactMethod } from "@/lib/validation";
-import { addLeadNote } from "./actions";
 
 export const metadata: Metadata = {
   title: "Lead",
@@ -422,6 +423,18 @@ async function OffersTab({
     costLines: (costRows ?? []) as { kind: string; amount: number }[],
   });
 
+  const { data: checkRows } = await db()
+    .from("provenance_checks")
+    .select("id, provider, run_at, run_by, finance_outstanding, write_off_category, stolen, mileage_anomaly, plate_changes, keepers, cost_pence")
+    .eq("lead_id", leadId)
+    .order("run_at", { ascending: false });
+  const checks = (checkRows ?? []) as HistoryCheckRow[];
+  const historyReason =
+    historyCheckUnavailableReason() ??
+    (lead.status === "accepted"
+      ? null
+      : "Available once the seller has accepted an offer.");
+
   return (
     <div className="grid gap-5 lg:grid-cols-2">
       <OfferPanel
@@ -441,11 +454,30 @@ async function OffersTab({
         <Panel title="Paid checks">
           <p className="-mt-2 text-caption text-structure">
             Both cost money per run and are never triggered automatically.
-            Nothing on this page calls one; a person presses the button.
+            Nothing on this page calls one; a person presses the button. The
+            history check runs only on accepted leads.
           </p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div>
+              {historyReason ? (
+                <>
+                  <button
+                    type="button"
+                    disabled
+                    className="w-full rounded border border-line px-4 py-2 text-sm opacity-50"
+                  >
+                    Run history check
+                  </button>
+                  <p className="mt-1.5 text-caption text-oxblood">{historyReason}</p>
+                </>
+              ) : (
+                <HistoryCheckButton
+                  reg={formatReg(lead.reg as string)}
+                  run={runHistoryCheck.bind(null, { leadId })}
+                />
+              )}
+            </div>
             {[
-              { label: "Run provenance check", reason: provenanceUnavailableReason() },
               { label: "Run valuation", reason: valuationUnavailableReason() },
             ].map((control) => (
               <div key={control.label}>
@@ -462,8 +494,73 @@ async function OffersTab({
               </div>
             ))}
           </div>
+          {checks.length > 0 && <HistoryChecks checks={checks} />}
         </Panel>
       </div>
+    </div>
+  );
+}
+
+interface HistoryCheckRow {
+  id: string;
+  provider: string;
+  run_at: string;
+  run_by: string;
+  finance_outstanding: boolean | null;
+  write_off_category: string | null;
+  stolen: boolean | null;
+  mileage_anomaly: boolean | null;
+  plate_changes: number | null;
+  keepers: number | null;
+  cost_pence: number | null;
+}
+
+/** Every history check run on this lead, newest first, with its source. */
+function HistoryChecks({ checks }: { checks: HistoryCheckRow[] }) {
+  const yesNo = (value: boolean | null) =>
+    value === null ? "not reported" : value ? "yes" : "no";
+  return (
+    <div className="mt-6 border-t border-line pt-5">
+      <h3 className="font-display text-xl">History checks</h3>
+      <ul className="mt-3 flex flex-col gap-4">
+        {checks.map((check) => (
+          <li key={check.id} className="rounded border border-line p-4">
+            <p className="text-caption text-structure">
+              <span className="data-inline font-mono">
+                {check.run_at.slice(0, 16).replace("T", " ")}
+              </span>{" "}
+              · {check.run_by} · source: {check.provider}
+              {check.provider === "mock" ? " (test data, not a real check)" : ""}
+            </p>
+            <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
+              <dt className="text-structure">Outstanding finance</dt>
+              <dd className={check.finance_outstanding ? "font-medium text-oxblood" : ""}>
+                {yesNo(check.finance_outstanding)}
+              </dd>
+              <dt className="text-structure">Write-off category</dt>
+              <dd className={check.write_off_category ? "font-medium text-oxblood" : ""}>
+                {check.write_off_category ?? "none"}
+              </dd>
+              <dt className="text-structure">Stolen marker</dt>
+              <dd className={check.stolen ? "font-medium text-oxblood" : ""}>
+                {yesNo(check.stolen)}
+              </dd>
+              <dt className="text-structure">Mileage anomaly</dt>
+              <dd className={check.mileage_anomaly ? "font-medium text-oxblood" : ""}>
+                {yesNo(check.mileage_anomaly)}
+              </dd>
+              <dt className="text-structure">Plate changes</dt>
+              <dd className="data-inline font-mono">{check.plate_changes ?? "—"}</dd>
+              <dt className="text-structure">Keepers</dt>
+              <dd className="data-inline font-mono">{check.keepers ?? "—"}</dd>
+              <dt className="text-structure">Cost</dt>
+              <dd className="data-inline font-mono">
+                {check.cost_pence === null ? "—" : `£${(check.cost_pence / 100).toFixed(2)}`}
+              </dd>
+            </dl>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

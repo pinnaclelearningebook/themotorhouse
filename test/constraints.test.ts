@@ -109,13 +109,18 @@ describe("no automatic paid API calls", () => {
   });
 
   it("guards both adapters behind an explicit configuration check", () => {
-    for (const name of ["provenance", "valuation"]) {
-      const source = readFileSync(
-        join(ROOT_DIR, `lib/adapters/${name}.ts`),
-        "utf8",
-      );
-      expect(source, name).toMatch(/if \(!is\w+Configured\(\)\) return null;/);
-    }
+    const valuation = readFileSync(join(ROOT_DIR, "lib/adapters/valuation.ts"), "utf8");
+    expect(valuation).toMatch(/if \(!is\w+Configured\(\)\) return null;/);
+
+    // The history check (19 November 2026) refuses rather than returning
+    // null, so the admin action can show why: no provider, no key, the
+    // mock on a production build, or a provider not yet wired. The guard
+    // must still be the first thing the call does, and must need both
+    // variables.
+    const provenance = readFileSync(join(ROOT_DIR, "lib/adapters/provenance.ts"), "utf8");
+    const run = provenance.slice(provenance.indexOf("export async function runProvenance"));
+    expect(run).toMatch(/^[^{]*\{\s*const reason = historyCheckUnavailableReason\(\);\s*if \(reason\) throw new Error\(reason\);/);
+    expect(provenance).toMatch(/if \(!name \|\| !process\.env\.PROVENANCE_API_KEY\)/);
   });
 });
 

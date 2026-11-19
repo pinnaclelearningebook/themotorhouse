@@ -8,24 +8,23 @@ import {
 } from "@/config/site";
 
 /**
- * The company name is on hold for production.
+ * Who the seller is dealing with in law.
  *
- * Owner's instruction, 12 November 2026: do not deploy the registered
- * company name to production until Alex confirms it stays. Preview
- * builds show it so it can be reviewed; production builds do not.
+ * Held for production on 12 November 2026 and approved on 19 November:
+ * the registered name now shows on every build. The mechanism stays, so
+ * these tests check both the decision and that the switch still works.
  */
 afterEach(() => vi.unstubAllEnvs());
 
 describe("the company identity hold", () => {
-  it("is on until someone flips it on purpose", () => {
-    expect(COMPANY_IDENTITY_CONFIRMED).toBe(false);
+  it("is approved, so production shows it (19 November 2026)", () => {
+    expect(COMPANY_IDENTITY_CONFIRMED).toBe(true);
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect(showCompanyIdentity()).toBe(true);
   });
 
-  it("hides the name on a production build and shows it on a preview", () => {
-    vi.stubEnv("VERCEL_ENV", "production");
-    expect(showCompanyIdentity()).toBe(false);
-    vi.stubEnv("VERCEL_ENV", "preview");
-    expect(showCompanyIdentity()).toBe(true);
+  it("uses the exact registered name, (CYP) included", () => {
+    expect(COMPANY.registeredName).toContain("(CYP)");
   });
 
   it("is checked by every surface that names the company", () => {

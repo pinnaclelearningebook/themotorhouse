@@ -15,6 +15,8 @@
  */
 import {
   DOCUMENTS,
+  DROP_OFF,
+  dropOffAvailable,
   OFFER_CHANGE_REASONS,
   OPENING_HOURS_LINE,
   PROMISES,
@@ -204,6 +206,16 @@ export const FAQ: FaqEntry[] = [
     group: "After the sale",
     answer:
       "Yes. We notify the DVLA together on the spot at collection, and you get the DVLA's confirmation email.",
+  },
+  {
+    question: "Can I drop my car off instead?",
+    group: "Collection and payment",
+    // Off until drop-off is switched on with a real address
+    // (config/site.ts DROP_OFF). A null answer keeps it off the page and
+    // out of the FAQPage schema, the same way any undecided question is.
+    answer: dropOffAvailable()
+      ? `Yes. Bring it to ${DROP_OFF.address} instead of having it collected, and we add £${DROP_OFF.bonusPounds} to the offer.`
+      : null,
   },
 ];
 

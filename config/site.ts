@@ -124,17 +124,16 @@ export function hasValue(value: string | null | undefined): value is string {
 /**
  * Whether this build may show the registered company name.
  *
- * HOLD, 12 November 2026: Alex is deciding whether "GB Vehicle Exports
- * (CYP) Ltd" stays as the company the site trades through. Until that
- * is confirmed the name is shown on preview builds and nowhere else.
- * Flip `COMPANY_IDENTITY_CONFIRMED` to publish it; nothing else needs
- * to change, and every surface that names the company reads this.
+ * Held for production from 12 November 2026 while Alex decided whether
+ * GB Vehicle Exports (CYP) Ltd stayed; approved on 19 November 2026.
+ * The flag stays so that a change of company is again one line, and
+ * every surface that names the company still reads it.
  *
  * `VERCEL_ENV` is read at build time, and these pages are statically
  * generated per deployment, so a preview and production built from the
  * same commit differ in exactly this and nothing else.
  */
-export const COMPANY_IDENTITY_CONFIRMED = false;
+export const COMPANY_IDENTITY_CONFIRMED = true;
 
 export function showCompanyIdentity(): boolean {
   return COMPANY_IDENTITY_CONFIRMED || process.env.VERCEL_ENV !== "production";
@@ -211,6 +210,24 @@ export const AGENT = {
  * test/promises.test.ts fails the build on a two-hour promise that does
  * not say "opening hours" within the same sentence.
  */
+/**
+ * Drop your car off instead of having it collected, for a bonus.
+ *
+ * Owner's decision, 19 November 2026: built, switched off, and no
+ * address shown until he says otherwise. It stays off without a real
+ * address even if `enabled` is flipped, because an offer to drop a car
+ * off with nowhere to drop it is worse than no offer at all.
+ */
+export const DROP_OFF = {
+  enabled: false,
+  bonusPounds: 50,
+  address: `${AWAITING}: drop-off address`,
+} as const;
+
+export function dropOffAvailable(): boolean {
+  return DROP_OFF.enabled && hasValue(DROP_OFF.address);
+}
+
 /**
  * Whether the assistant's launcher may appear on any public page.
  *

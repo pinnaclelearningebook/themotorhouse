@@ -19,10 +19,12 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { PHOTOGRAPHY } from "@/config/photography";
 import {
   DOCUMENTS,
+  DROP_OFF,
   HOW_WE_BUY,
   OFFER_CHANGE_REASONS,
   OPENING_HOURS_LINE,
   PROMISES,
+  dropOffAvailable,
 } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -140,6 +142,22 @@ export default function HowItWorksPage() {
           </div>
         </div>
       </Section>
+
+      {/*
+        * Drop-off: built, switched off (owner's decision, 19 November
+        * 2026). Renders nothing until DROP_OFF is enabled with a real
+        * address.
+        */}
+      {dropOffAvailable() && (
+        <Section ground="paper" labelledBy="dropoff-heading">
+          <SectionHeader
+            id="dropoff-heading"
+            eyebrow="Another option"
+            heading="Can I drop my car off instead?"
+            intro={`Yes. Bring it to ${DROP_OFF.address} instead of having it collected, and we add £${DROP_OFF.bonusPounds} to the offer.`}
+          />
+        </Section>
+      )}
 
       <Section ground="paper-warm" labelledBy="bring-heading">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,22rem)] lg:gap-16">

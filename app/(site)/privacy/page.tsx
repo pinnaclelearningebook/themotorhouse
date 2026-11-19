@@ -145,7 +145,10 @@ export default function PrivacyPage() {
         </li>
         <li>your finance company, to settle any outstanding finance;</li>
         <li>the transport companies that collect the car;</li>
-        <li>the shipping and logistics partners that move it afterwards;</li>
+        <li>
+          the shipping and logistics partners that move it afterwards — some of
+          the cars we buy are sold overseas;
+        </li>
         <li>
           the companies that host and run this site — Vercel (hosting and
           photo storage), Supabase (the enquiry database) and Resend (email).

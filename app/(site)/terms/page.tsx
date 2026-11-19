@@ -4,10 +4,12 @@ import {
   COMPANY,
   CONTACT,
   DOCUMENTS,
+  DROP_OFF,
   OFFER_CHANGE_REASONS,
   PROMISES,
   REGISTERED_OFFICE_LINE,
   SITE,
+  dropOffAvailable,
   showCompanyIdentity,
 } from "@/config/site";
 
@@ -88,6 +90,12 @@ export default function TermsPage() {
         {PROMISES.collectionArea}; for now that does not include{" "}
         {PROMISES.collectionExclusions}.
       </p>
+      {dropOffAvailable() && (
+        <p>
+          You can drop the car off at {DROP_OFF.address} instead, and we add £
+          {DROP_OFF.bonusPounds} to the offer.
+        </p>
+      )}
       <p>
         At collection we look the car over, check the documents and run an HPI
         check. Please have these ready:
