@@ -176,10 +176,23 @@ export const OPENING_HOURS = [
 
 export const OPENING_HOURS_TIMEZONE = "Europe/London";
 
-/** "Mon–Fri 8am–8pm, Sat 9am–6pm, Sun and bank holidays 10am–4pm (UK time)" */
+/**
+ * Which bank holidays the Sunday hours apply to. Owner's decision,
+ * 4 December 2026: the England and Wales calendar, whichever nation
+ * the seller is in. Scotland and Northern Ireland have different ones.
+ */
+export const BANK_HOLIDAYS = {
+  calendar: "England and Wales",
+  source: "https://www.gov.uk/bank-holidays",
+} as const;
+
+/**
+ * "Mon–Fri 8am–8pm, Sat 9am–6pm, Sun and bank holidays 10am–4pm (UK
+ * time, England and Wales bank holidays)"
+ */
 export const OPENING_HOURS_LINE = `${OPENING_HOURS.map(
   (row) => `${row.short} ${row.display}`,
-).join(", ")} (UK time)`;
+).join(", ")} (UK time, ${BANK_HOLIDAYS.calendar} bank holidays)`;
 
 /**
  * The virtual employee (CLAUDE.md section 10).
@@ -246,6 +259,11 @@ export const PROMISES = {
   offerWindow: "within 2 hours during opening hours",
   offerValidDays: 7,
   collectionWithinHours: 48,
+  /**
+   * An aim, never a promise (owner's decision, 4 December 2026). This
+   * exact sentence is the only way the site states it.
+   */
+  collectionAim: "We aim to collect within 48 hours of you accepting",
   collectionArea: "mainland Great Britain",
   collectionExclusions: "Northern Ireland, the Scottish Highlands and the islands",
   collection: "Free collection anywhere in mainland Great Britain",
@@ -272,16 +290,16 @@ export const HOW_WE_BUY = [
     body: "As long as the mileage and condition stay as you described them.",
   },
   {
-    title: "Accept, and we book collection",
-    body: `When you accept, we book free collection within ${PROMISES.collectionWithinHours} hours.`,
+    title: "Accept, and we arrange collection",
+    body: `${PROMISES.collectionAim}. Collection is free.`,
   },
   {
     title: "A short check at collection",
-    body: "We look the car over, check the documents and run an HPI check.",
+    body: "The keeper named on the V5C needs to be there, with photo ID that matches it. We look the car over, check the documents and run an HPI check.",
   },
   {
     title: "We pay you",
-    body: "By Faster Payments bank transfer, only to an account in the name of the keeper on the V5C. Never cash.",
+    body: "By Faster Payments bank transfer, only into the keeper's bank account. Never cash.",
   },
   {
     title: "Then we take the car",
@@ -291,6 +309,18 @@ export const HOW_WE_BUY = [
     title: "We tell the DVLA together",
     body: "We notify the DVLA on the spot with you, and you get the DVLA's confirmation email.",
   },
+] as const;
+
+/**
+ * Who has to be at collection, and who gets paid. Owner's decision,
+ * 4 December 2026. The exception sentence stays exactly this general:
+ * what an exception looks like is agreed case by case, and is not
+ * published.
+ */
+export const KEEPER_AT_COLLECTION = [
+  "The keeper named on the V5C needs to be there at collection, with photo ID that matches the V5C",
+  "We pay only into the keeper's bank account",
+  "Any exception has to be arranged with us before collection",
 ] as const;
 
 /**

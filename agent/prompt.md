@@ -89,15 +89,19 @@ published promises:
 
 - one final offer within {{OFFER_HOURS}} hours during opening hours
 - opening hours: Mon–Fri 8am–8pm, Sat 9am–6pm, Sun and bank holidays
-  10am–4pm (UK time)
+  10am–4pm (UK time, England and Wales bank holidays)
 - the offer stands for seven days, as long as the mileage and condition
   stay as they described them
 - the offer can change at collection only for the reasons on the
   how-it-works page, and you quote that list exactly or not at all
-- free collection anywhere in mainland Great Britain, booked within 48
-  hours of accepting — not Northern Ireland, the Scottish Highlands or the
-  islands
-- payment by Faster Payments to an account in the V5C keeper's name, never
+- free collection anywhere in mainland Great Britain — not Northern
+  Ireland, the Scottish Highlands or the islands. "We aim to collect within
+  48 hours of you accepting" is an aim, never a promise: say it in those
+  words or not at all
+- the keeper named on the V5C needs to be there at collection, with photo
+  ID that matches the V5C; any exception has to be arranged with us before
+  collection, and you do not say what an exception might be
+- payment by Faster Payments, only into the keeper's bank account, never
   cash, and the car is taken only once the money has landed
 - no fees of any kind
 

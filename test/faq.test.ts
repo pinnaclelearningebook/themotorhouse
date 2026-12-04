@@ -2,7 +2,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { FAQ, PUBLISHED_FAQ } from "@/config/faq";
-import { OFFER_CHANGE_REASONS, OPENING_HOURS_LINE } from "@/config/site";
+import {
+  KEEPER_AT_COLLECTION,
+  OFFER_CHANGE_REASONS,
+  OPENING_HOURS_LINE,
+  PROMISES,
+} from "@/config/site";
 
 /**
  * A question the site cannot answer yet must not be asked on the page.
@@ -43,6 +48,22 @@ describe("the published FAQ", () => {
     for (const reason of OFFER_CHANGE_REASONS) {
       expect(change.toLowerCase()).toContain(reason.toLowerCase());
     }
+  });
+
+  it("carries the three answers of 4 December 2026", () => {
+    // Collection is an aim, not a promise.
+    expect(answerTo("Where do you collect, and what does it cost?")).toContain(
+      `${PROMISES.collectionAim}.`,
+    );
+    // The keeper, their photo ID, payment only to them, and exceptions
+    // only by prior arrangement — with no detail of what one looks like.
+    const keeper = answerTo("Do I need to be there when you collect the car?") ?? "";
+    for (const rule of KEEPER_AT_COLLECTION) expect(keeper).toContain(rule);
+    expect(keeper).not.toMatch(/authoris|power of attorney|letter of authority/i);
+    // Bank holidays: the England and Wales calendar, said wherever the
+    // hours are.
+    expect(OPENING_HOURS_LINE).toContain("England and Wales bank holidays");
+    expect(answerTo("What are your opening hours?")).toContain("England and Wales");
   });
 
   it("is the one array both the page and the schema read", () => {

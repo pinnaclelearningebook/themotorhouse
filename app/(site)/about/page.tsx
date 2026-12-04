@@ -44,7 +44,7 @@ const principles = [
     icon: MapPin,
     title: "We come to you",
     detail:
-      `Free collection anywhere in ${PROMISES.collectionArea}, booked within ${PROMISES.collectionWithinHours} hours of you accepting. No depot to drive to, and no fees of any kind.`,
+      `Free collection anywhere in ${PROMISES.collectionArea}. ${PROMISES.collectionAim}. No depot to drive to, and no fees of any kind.`,
   },
   {
     icon: Handshake,
@@ -121,7 +121,7 @@ export default function AboutPage() {
           id="how-heading"
           eyebrow="How we buy"
           heading="What happens when you sell to us?"
-          intro={`You tell us about the car and we reply ${PROMISES.offerWindow} with one final offer. If you accept, we book free collection, check the car and its documents, pay you by bank transfer, and only then take it.`}
+          intro={`You tell us about the car and we reply ${PROMISES.offerWindow} with one final offer. If you accept, we arrange free collection, check the car and its documents, pay you by bank transfer, and only then take it.`}
         />
         <p className="mt-8">
           <TextLink href="/how-it-works">

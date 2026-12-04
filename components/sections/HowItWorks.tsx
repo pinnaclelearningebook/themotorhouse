@@ -19,7 +19,7 @@ const STEPS = [
   {
     icon: Truck,
     title: "We collect, free",
-    body: `Booked within ${PROMISES.collectionWithinHours} hours of you accepting, anywhere in ${PROMISES.collectionArea}.`,
+    body: `Anywhere in ${PROMISES.collectionArea}. ${PROMISES.collectionAim}.`,
   },
   {
     icon: Banknote,

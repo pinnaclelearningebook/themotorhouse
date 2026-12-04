@@ -51,7 +51,7 @@ export function AssuranceStrip() {
           {
             icon: Truck,
             title: PROMISES.collection,
-            detail: `Booked within ${PROMISES.collectionWithinHours} hours of you accepting.`
+            detail: `${PROMISES.collectionAim}.`
           },
           {
             icon: Wallet,

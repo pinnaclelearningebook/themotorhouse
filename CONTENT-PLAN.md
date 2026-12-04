@@ -24,12 +24,12 @@ Branch `business-facts`, preview only. Every fact below came from the owner's br
 
 **How we buy — wording I had to choose**
 
-5. **"We book free collection within 48 hours."** Used verbatim from the brief. Does that mean collection *happens* within 48 hours of acceptance, or that the booking is *made* within 48 hours? The site currently says "book", which promises the smaller thing.
-6. **Who has to be at collection.** The FAQ now says the keeper named on the V5C needs to be there (we check the V5C against their photo ID, pay them and notify the DVLA with them). The old FAQ allowed "an adult you authorise". Which is it?
+5. ~~"We book free collection within 48 hours."~~ **Answered 4 December 2026:** "We aim to collect within 48 hours of you accepting." Never promised. One config value, `PROMISES.collectionAim`, everywhere.
+6. ~~Who has to be at collection.~~ **Answered 4 December 2026:** the V5C keeper, with photo ID matching the V5C; payment only to the keeper's bank account; exceptions only by prior arrangement, no detail given. On how-it-works, the thank-you page, the FAQ, the terms and in Maya's knowledge.
 7. **Two unconfirmed lines removed:** "Collection itself usually takes under half an hour" and "If seven days is not long enough, tell us and we will look at it again". Neither was in the brief. Reinstate either if true.
 8. **"We pull the car up from the DVLA record"** (home, `/valuation` step 1). Not true today — there are no DVLA/DVSA keys in production, so every seller types the car in. Left as is because it becomes true the day the keys land; say if you want it softened until then.
 9. **"We buy with our own money"** (`/about`). Existing copy, unchanged. Confirm it still describes the trading structure.
-10. **Bank holidays — which calendar?** England and Wales, Scotland and Northern Ireland have different ones. The site says "bank holidays" without saying which.
+10. ~~Bank holidays — which calendar?~~ **Answered 4 December 2026:** England and Wales. In the hours line, the footer and Maya's prompt.
 
 **What we buy**
 

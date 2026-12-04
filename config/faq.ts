@@ -17,6 +17,7 @@ import {
   DOCUMENTS,
   DROP_OFF,
   dropOffAvailable,
+  KEEPER_AT_COLLECTION,
   OFFER_CHANGE_REASONS,
   OPENING_HOURS_LINE,
   PROMISES,
@@ -100,13 +101,13 @@ export const FAQ: FaqEntry[] = [
     question: "Where do you collect, and what does it cost?",
     group: "Collection and payment",
     answer:
-      `Collection is free, anywhere in ${PROMISES.collectionArea}. For now, collection does not cover ${PROMISES.collectionExclusions}. Once you accept the offer, we book collection within ${PROMISES.collectionWithinHours} hours.`,
+      `Collection is free, anywhere in ${PROMISES.collectionArea}. For now, collection does not cover ${PROMISES.collectionExclusions}. ${PROMISES.collectionAim}.`,
   },
   {
     question: "When and how do I get paid?",
     group: "Collection and payment",
     answer:
-      "By Faster Payments bank transfer, in full, and only to an account in the name of the keeper on the V5C — never cash. We take the car only once the money has landed in your account.",
+      "By Faster Payments bank transfer, in full, and only into the bank account of the keeper named on the V5C — never cash. We take the car only once the money has landed in your account.",
   },
   {
     question: "My car has damage or warning lights. Will you still buy it?",
@@ -148,7 +149,7 @@ export const FAQ: FaqEntry[] = [
     question: "Do I need to be there when you collect the car?",
     group: "Collection and payment",
     answer:
-      "Yes, the keeper named on the V5C needs to be there. We check the V5C against your photo ID, pay you, and notify the DVLA with you on the spot.",
+      `Yes. ${KEEPER_AT_COLLECTION.join(". ")}. We check the V5C against the photo ID, pay you, and notify the DVLA with you on the spot.`,
   },
   {
     question: "What happens to my car after you buy it?",

@@ -126,9 +126,9 @@ Both government APIs are applied for separately and neither is instant. Apply be
 - [ ] **Favicon / app icons**
 - [ ] **Real names and photographs** of the people behind the business, for `/about`
 - [ ] **Short founder bio** — 60–100 words, why this business exists
-- [x] ~~Collection area~~ — free, mainland Great Britain only; not Northern Ireland, the Scottish Highlands or the islands; booked within 48 hours of acceptance (12 November 2026, Batch B).
-- [x] ~~Payment method and timing~~ — Faster Payments to an account in the V5C keeper's name, never cash; the car is taken only once the money has landed (12 November 2026, Batch B).
-- [x] ~~Opening hours~~ — Mon–Fri 8am–8pm, Sat 9am–6pm, Sun and bank holidays 10am–4pm, UK time (12 November 2026, Batch B). `OPENING_HOURS` in `config/site.ts`, also in the schema.
+- [x] ~~Collection area~~ — free, mainland Great Britain only; not Northern Ireland, the Scottish Highlands or the islands; we aim to collect within 48 hours of acceptance — an aim, never a promise (12 November 2026; wording settled 4 December 2026).
+- [x] ~~Payment method and timing~~ — Faster Payments, only into the V5C keeper's bank account, never cash; the car is taken only once the money has landed (12 November 2026, Batch B). The keeper must be at collection with photo ID matching the V5C; exceptions only by prior arrangement (4 December 2026).
+- [x] ~~Opening hours~~ — Mon–Fri 8am–8pm, Sat 9am–6pm, Sun and bank holidays 10am–4pm, UK time (12 November 2026, Batch B). Bank holidays are the England and Wales calendar (4 December 2026). `OPENING_HOURS` in `config/site.ts`, also in the schema.
 - [ ] **Hero photography** — one strong daylight shot of a real car we bought. No stock.
 - [ ] **Recently purchased cars** — model, year, mileage, photos. The page 404s and the home section renders nothing until car one.
 - [ ] **Real seller feedback** — only after real transactions. Never write these ourselves.

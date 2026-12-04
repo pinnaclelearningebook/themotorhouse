@@ -5,6 +5,7 @@ import {
   CONTACT,
   DOCUMENTS,
   DROP_OFF,
+  KEEPER_AT_COLLECTION,
   OFFER_CHANGE_REASONS,
   PROMISES,
   REGISTERED_OFFICE_LINE,
@@ -85,11 +86,11 @@ export default function TermsPage() {
 
       <h2>Collection</h2>
       <p>
-        When you accept the offer, we book free collection within{" "}
-        {PROMISES.collectionWithinHours} hours. We collect anywhere in{" "}
-        {PROMISES.collectionArea}; for now that does not include{" "}
-        {PROMISES.collectionExclusions}.
+        Collection is free. {PROMISES.collectionAim}; that is an aim, not a
+        guarantee. We collect anywhere in {PROMISES.collectionArea}; for now
+        that does not include {PROMISES.collectionExclusions}.
       </p>
+      <p>{KEEPER_AT_COLLECTION.map((rule) => `${rule}.`).join(" ")}</p>
       {dropOffAvailable() && (
         <p>
           You can drop the car off at {DROP_OFF.address} instead, and we add £
@@ -112,8 +113,9 @@ export default function TermsPage() {
       <h2>Payment</h2>
       <ul>
         <li>
-          We pay by Faster Payments bank transfer, in full, and only to an
-          account in the name of the keeper on the V5C. We never pay in cash.
+          We pay by Faster Payments bank transfer, in full, and only into the
+          bank account of the keeper named on the V5C, unless we have arranged
+          otherwise with you before collection. We never pay in cash.
         </li>
         <li>We take the car only once the money has landed in your account.</li>
         <li>

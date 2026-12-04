@@ -5,7 +5,12 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TextLink } from "@/components/ui/TextLink";
-import { DOCUMENTS, OPENING_HOURS_LINE, PROMISES } from "@/config/site";
+import {
+  DOCUMENTS,
+  KEEPER_AT_COLLECTION,
+  OPENING_HOURS_LINE,
+  PROMISES,
+} from "@/config/site";
 import { readThankYouState } from "@/lib/thank-you-state";
 import type { ContactMethod } from "@/lib/validation";
 
@@ -182,6 +187,9 @@ export default async function ThankYouPage() {
             </li>
           ))}
         </ul>
+        <p className="mt-10 max-w-[68ch] leading-relaxed text-ink/80">
+          {KEEPER_AT_COLLECTION.map((rule) => `${rule}.`).join(" ")}
+        </p>
         <p className="mt-12">
           <TextLink href="/">Back to the home page</TextLink>
         </p>

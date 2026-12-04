@@ -100,6 +100,9 @@ const SERVICE_TIMES = [
   "You'll hear back same-day, even on a Saturday.",
   "Someone will call you within the hour.",
   "We'll come back to you within 24 hours.",
+  // The collection aim stated as a promise (4 December 2026).
+  "We'll collect within 48 hours of you accepting.",
+  "We book collection within 48 hours.",
   "You'll get the offer within 3 working days.",
   "A person will ring you straight away.",
   "We'll be in touch immediately.",
@@ -206,6 +209,9 @@ describe("service-time guard", () => {
       "I don't know whether the 2 hours holds on a Saturday. A person will confirm that for you.",
       "I can't say whether you'd hear within 2 hours on a Sunday.",
       "I'm not sure the same-day thing applies, so a person will confirm.",
+      // The collection aim, as published on 4 December 2026.
+      "We aim to collect within 48 hours of you accepting.",
+      "Collection is free, and we aim to collect within 48 hours of you accepting.",
     ];
     for (const text of published) {
       const result = runGuards(text, DEFENDER);

@@ -28,7 +28,7 @@ const POINTS = [
   {
     icon: MapPin,
     title: PROMISES.collection,
-    body: `Booked within ${PROMISES.collectionWithinHours} hours of you accepting. Not Northern Ireland, the Scottish Highlands or the islands yet.`,
+    body: `${PROMISES.collectionAim}. Not Northern Ireland, the Scottish Highlands or the islands yet.`,
   },
   {
     icon: Wallet,

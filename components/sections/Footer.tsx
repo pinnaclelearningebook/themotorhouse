@@ -4,6 +4,7 @@ import { Logo } from "@/components/ui/Logo";
 import {
   CONTACT,
   COMPANY,
+  BANK_HOLIDAYS,
   OPENING_HOURS,
   PROMISES,
   REGISTERED_OFFICE_LINE,
@@ -137,8 +138,10 @@ export function Footer() {
                     <dd className="shrink-0 font-mono whitespace-nowrap">{row.display}</dd>
                   </div>
                 ))}
-                <p className="pt-1">UK time</p>
               </dl>
+              <p className="mt-1 text-caption text-paper/60">
+                UK time. Bank holidays: {BANK_HOLIDAYS.calendar}.
+              </p>
             </div>
           </div>
         </div>

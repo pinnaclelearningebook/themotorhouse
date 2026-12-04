@@ -79,18 +79,19 @@ const ACCEPTED_RESPONSE_TIME = [
  * the checks run — and only these, word for word.
  *
  * On 12 November 2026 the site began stating its opening hours, a
- * 48-hour collection booking, a £3,000 guide value and the makes it
+ * 48-hour collection aim (worded as an aim from 4 December 2026), a
+ * £3,000 guide value and the makes it
  * especially welcomes. Each is
  * published, so Maya may repeat it exactly; none of them licenses
  * anything looser. "Mon–Fri" is allowed only inside the published hours
- * line, a 48-hour figure only as the collection booking, and a pound
+ * line, a 48-hour figure only inside the collection aim, and a pound
  * sign only in front of the published guide value. Anything else with
  * the same shape is still caught.
  */
 const PUBLISHED_PHRASES = [
   OPENING_HOURS_LINE,
-  `book collection within ${PROMISES.collectionWithinHours} hours`,
-  `book free collection within ${PROMISES.collectionWithinHours} hours`,
+  PROMISES.collectionAim,
+  `aim to collect within ${PROMISES.collectionWithinHours} hours of you accepting`,
   `worth more than £${WHAT_WE_BUY.guide.minValuePounds.toLocaleString("en-GB")}`,
   // The FAQ answer to "What cars do you buy?" names makes as policy, not
   // as a fact about the seller's car, which the car-fact guard cannot

@@ -232,3 +232,68 @@ describe("the two-hour promise", () => {
     expect(unqualified("I don't know whether the 2 hours holds on a Sunday.")).toHaveLength(0);
   });
 });
+
+/**
+ * The 48-hour collection figure is an aim, never a promise.
+ *
+ * Owner's decision, 4 December 2026: "We aim to collect within 48 hours
+ * of you accepting." Until then the site said "we book collection
+ * within 48 hours", which a seller can fairly read as a deadline. So any
+ * sentence that ties 48 hours to collection must say "aim", in the
+ * source and in the built pages.
+ */
+const FORTY_EIGHT = /\b48[\s-]hours?\b/gi;
+
+function collectionPromises(text: string): string[] {
+  const hits: string[] = [];
+  for (const match of text.matchAll(FORTY_EIGHT)) {
+    const sentence = sentenceAround(text, match.index ?? 0);
+    if (!/\bcollect/i.test(sentence) || /\baim\b/i.test(sentence)) continue;
+    hits.push(sentence.trim().slice(0, 160));
+  }
+  return hits;
+}
+
+describe("the 48-hour collection aim", () => {
+  it("is worded as an aim, from the one config value", () => {
+    expect(PROMISES.collectionAim).toBe(
+      `We aim to collect within ${PROMISES.collectionWithinHours} hours of you accepting`,
+    );
+  });
+
+  it("is never stated as a promise in the source", () => {
+    const files = SOURCE_DIRS.flatMap((d) =>
+      walk(d, (f) => SOURCE_EXT.has(extname(f))),
+    ).filter((f) => !RULE_FILES.has(f));
+    const hits: string[] = [];
+    for (const file of files) {
+      const text = withoutComments(readFileSync(file, "utf8"));
+      for (const hit of collectionPromises(text)) hits.push(`${file}: ${hit}`);
+      // The bare number, outside config, is how the old wording was built.
+      if (file !== join("config", "site.ts") && /collectionWithinHours/.test(text)) {
+        hits.push(`${file}: uses collectionWithinHours instead of collectionAim`);
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it("is never stated as a promise in the built pages", () => {
+    if (!existsSync(".next")) return;
+    const pages = walk(join(".next", "server", "app"), (f) => f.endsWith(".html"));
+    const hits: string[] = [];
+    for (const page of pages) {
+      const visible = readFileSync(page, "utf8")
+        .replace(/<script[\s\S]*?<\/script>/g, " ")
+        .replace(/<!-- -->/g, "")
+        .replace(/<[^>]+>/g, " ");
+      for (const hit of collectionPromises(visible)) hits.push(`${page}: ${hit}`);
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it("catches the old wording and passes the new", () => {
+    expect(collectionPromises("When you accept, we book free collection within 48 hours.")).toHaveLength(1);
+    expect(collectionPromises("We collect within 48 hours.")).toHaveLength(1);
+    expect(collectionPromises("We aim to collect within 48 hours of you accepting.")).toHaveLength(0);
+  });
+});

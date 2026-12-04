@@ -21,6 +21,7 @@ import {
   DOCUMENTS,
   DROP_OFF,
   HOW_WE_BUY,
+  KEEPER_AT_COLLECTION,
   OFFER_CHANGE_REASONS,
   OPENING_HOURS_LINE,
   PROMISES,
@@ -180,6 +181,12 @@ export default function HowItWorksPage() {
                 </Card>
               ))}
             </ul>
+            <div className="mt-12 max-w-[68ch] border-t border-line pt-8">
+              <h3 className="font-display text-2xl">Who needs to be there</h3>
+              <p className="mt-4 leading-relaxed text-ink/80">
+                {KEEPER_AT_COLLECTION.map((rule) => `${rule}.`).join(" ")}
+              </p>
+            </div>
           </div>
           <Photo
             slot={PHOTOGRAPHY.paperwork}

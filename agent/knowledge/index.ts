@@ -1,6 +1,7 @@
 import { FAQ } from "@/config/faq";
 import {
   EXPORT_MARKET,
+  KEEPER_AT_COLLECTION,
   OFFER_CHANGE_REASONS,
   OPENING_HOURS_LINE,
   PROMISES,
@@ -60,8 +61,9 @@ function promisePage(): KnowledgePage {
     body: [
       `One final offer ${PROMISES.offerWindow}. Opening hours are ${OPENING_HOURS_LINE}.`,
       `The offer stands for ${PROMISES.offerValidDays} days, as long as the mileage and condition stay as described.`,
-      `${PROMISES.collection}. When you accept, we book collection within ${PROMISES.collectionWithinHours} hours. For now, collection does not cover ${PROMISES.collectionExclusions}.`,
-      "We pay by Faster Payments bank transfer, only to an account in the name of the keeper on the V5C, never cash. We take the car only once the money has landed.",
+      `${PROMISES.collection}. ${PROMISES.collectionAim} — an aim, not a promise. For now, collection does not cover ${PROMISES.collectionExclusions}.`,
+      `${KEEPER_AT_COLLECTION.join(". ")}.`,
+      "We pay by Faster Payments bank transfer, only into the keeper's bank account, never cash. We take the car only once the money has landed.",
       `${PROMISES.fees}: no admin fee, no collection fee, no transfer fee.`,
       "The offer can only change at collection, and only for one of these reasons:",
       ...OFFER_CHANGE_REASONS.map((reason) => `- ${reason}.`),
