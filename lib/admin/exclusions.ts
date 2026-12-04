@@ -46,10 +46,14 @@ export const TEST_REGISTRATIONS = ["TE57VOX"] as const;
 interface Filterable {
   or: (filter: string) => Filterable;
   not: (column: string, operator: string, value: string) => Filterable;
+  is: (column: string, value: null) => Filterable;
 }
 
 export function excludeTestLeads<T>(query: T): T {
   return (query as Filterable)
     .or(`source.is.null,source.neq.${TEST_SOURCE}`)
-    .not("reg", "in", `(${TEST_REGISTRATIONS.join(",")})`) as T;
+    .not("reg", "in", `(${TEST_REGISTRATIONS.join(",")})`)
+    // Anonymised by the retention job (lib/retention.ts): there is no
+    // seller left to act on, only the car's details for the record.
+    .is("redacted_at", null) as T;
 }

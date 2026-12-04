@@ -72,7 +72,7 @@ export function StepCar({
             label="Model"
             name="model"
             defaultValue={value.model}
-            hint="The DVLA record does not carry the model, and this car has no MOT history to take it from yet."
+            hint="The DVLA record does not carry the model, and this vehicle has no MOT history to take it from yet."
           />
         )}
 

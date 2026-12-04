@@ -5,7 +5,7 @@ import {
   ComparisonCard,
   type ComparisonPoint,
 } from "@/components/sections/ComparisonCard";
-import { SITE } from "@/config/site";
+import { PROMISES, SITE } from "@/config/site";
 
 /**
  * The three ways to sell, described honestly. Competitors are unnamed —
@@ -39,10 +39,10 @@ const COLUMNS: { title: string; ours?: boolean; points: ComparisonPoint[] }[] = 
     title: SITE.name,
     ours: true,
     points: [
-      { verdict: "good", text: "A firm offer within two hours" },
-      { verdict: "good", text: "The number doesn't change on collection" },
-      { verdict: "good", text: "Free collection anywhere in mainland UK" },
-      { verdict: "good", text: "Paid in full before the car leaves your drive" },
+      { verdict: "good", text: `One final offer ${PROMISES.offerWindow}` },
+      { verdict: "good", text: "It only changes if the car isn't as described" },
+      { verdict: "good", text: `Free collection anywhere in ${PROMISES.collectionArea}` },
+      { verdict: "good", text: "Paid in full before we take the car, and no fees" },
     ],
   },
 ];

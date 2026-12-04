@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
-import { Banknote, ClipboardList, PhoneCall, Truck } from "lucide-react";
+import {
+  BadgePoundSterling,
+  CalendarCheck,
+  Camera,
+  FileCheck,
+  KeyRound,
+  Landmark,
+  MailCheck,
+  SearchCheck,
+} from "lucide-react";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { StepTimeline, type Step } from "@/components/sections/StepTimeline";
 import { Card } from "@/components/ui/Card";
@@ -8,73 +17,53 @@ import { Photo } from "@/components/ui/Photo";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { PHOTOGRAPHY } from "@/config/photography";
-import { PROMISES } from "@/config/site";
+import {
+  DOCUMENTS,
+  DROP_OFF,
+  HOW_WE_BUY,
+  KEEPER_AT_COLLECTION,
+  OFFER_CHANGE_REASONS,
+  OPENING_HOURS_LINE,
+  PROMISES,
+  dropOffAvailable,
+} from "@/config/site";
 
 export const metadata: Metadata = {
   title: "How it works",
   description:
-    "Tell us about the car, get a firm offer within two hours, free collection anywhere in mainland UK, payment before the transporter leaves.",
+    "How selling your car to us works: one final offer within 2 hours during opening hours, free collection, and payment before we take the car. No fees.",
   alternates: { canonical: "/how-it-works" },
 };
 
-const steps: Step[] = [
-  {
-    icon: ClipboardList,
-    title: "Tell us about the car",
-    body: "Start with your registration and mileage, and how to reach you. It takes about a minute, and you can add detail afterwards — service history, condition, anything you would want a buyer to know. The more you tell us, the firmer the ground under the number we give you.",
-  },
-  {
-    icon: PhoneCall,
-    title: "A firm offer within two hours",
-    body: "A person who trades your kind of car calls you with a number. Not an estimate, not a range, not a figure that gets revisited later — the amount we will pay. The offer stands for seven days, provided the mileage has not materially increased and the condition is as you described.",
-  },
-  {
-    icon: Truck,
-    title: "We collect, free, anywhere in mainland UK",
-    body: "You choose the time and we come to you. There is no dropping the car at a depot and no collection charge, wherever you are on the mainland. Handover usually takes under half an hour: documents, keys, done.",
-  },
-  {
-    icon: Banknote,
-    title: "Paid before the transporter leaves",
-    body: "The full amount goes to your account by bank transfer while we are still on your drive. You watch it arrive before the car goes anywhere. If there is outstanding finance we settle the lender directly and pay you the balance.",
-  },
+/**
+ * The eight steps, from config/site.ts HOW_WE_BUY — the same list the
+ * FAQ and the terms draw on, so the three cannot describe different
+ * processes. Supplied by Alex, 12 November 2026.
+ */
+const ICONS = [
+  Camera,
+  FileCheck,
+  CalendarCheck,
+  KeyRound,
+  SearchCheck,
+  Landmark,
+  BadgePoundSterling,
+  MailCheck,
 ];
 
-/**
- * What to have ready.
- *
- * Every line is the published FAQ answer to "What documents do I need
- * to sell my car?", split into its four clauses and nothing added. A
- * page like this is where a helpful-sounding new promise appears
- * without anyone approving it, so the rule here is that the list may
- * rearrange published copy and may not extend it.
- */
-const bring = [
-  {
-    title: "The V5C logbook",
-    body: "In your name.",
-  },
-  {
-    title: "Both sets of keys",
-    body: "If a set is missing, say so — most gaps can be worked around.",
-  },
-  {
-    title: "Whatever service records you have",
-    body: "A stamped book, a folder of invoices, or nothing at all.",
-  },
-  {
-    title: "A finance settlement letter",
-    body: "Only if there is outstanding finance on the car.",
-  },
-];
+const steps: Step[] = HOW_WE_BUY.map((step, index) => ({
+  icon: ICONS[index],
+  title: step.title,
+  body: step.body,
+}));
 
 export default function HowItWorksPage() {
   return (
     <main>
       <PageHero
         eyebrow="How it works"
-        heading="Four steps, and no surprises at any of them."
-        intro="From the registration to the money in your account, this is the whole of it. There is no stage where the number changes."
+        heading="Eight steps, written down before you start."
+        intro="From the registration to the money in your account, this is the whole of it — including the only reasons an offer can change."
         image={PHOTOGRAPHY.handover}
         crumbs={[{ name: "How it works", path: "/how-it-works" }]}
       />
@@ -83,15 +72,22 @@ export default function HowItWorksPage() {
         <SectionHeader
           id="steps-heading"
           eyebrow="The process"
-          heading="What actually happens"
-          intro="Most of it happens without you doing anything. The part that needs you takes about a minute."
+          heading="How does selling your car to us work?"
+          intro={`You send the registration, mileage, a description and photos; we reply ${PROMISES.offerWindow} with one final offer. Accept it and we collect free, pay you by bank transfer, and only then take the car.`}
         />
         <StepTimeline steps={steps} />
+        <p className="mt-10 max-w-prose text-sm text-structure">
+          Opening hours: {OPENING_HOURS_LINE}. Outside them, you hear from us
+          when we next open.
+        </p>
       </Section>
 
       {/*
-       * The no-deductions policy: its own band, largest type on the
-       * page, and the only oxblood ground here. CLAUDE.md section 8.
+       * The fees policy: its own band, largest type on the page, and the
+       * only oxblood ground here. CLAUDE.md section 8 gave this band to
+       * "no deductions"; on 12 November 2026 the owner set out the
+       * specific reasons an offer can change, so the absolute claim
+       * went and the band now carries the promise that is absolute.
        */}
       <Section ground="oxblood" labelledBy="policy-heading">
         <div className="max-w-4xl">
@@ -102,16 +98,68 @@ export default function HowItWorksPage() {
             id="policy-heading"
             className="mt-5 font-display text-display-3 md:text-display-1"
           >
-            No deductions. Not at collection, not ever.
+            No fees of any kind.
           </h2>
           <p className="mt-7 max-w-prose text-lg leading-relaxed text-paper/90">
-            The industry habit is an attractive number online and a smaller one
-            on the day. We do not work that way. Describe the car honestly and
-            the offer we make is the amount that lands in your account — if we
-            misjudged something you told us about truthfully, we absorb it.
+            No admin fee, no collection fee, no transfer fee. The offer we send
+            is final, not a provisional figure to be talked down on the day,
+            and the amount that lands in your account is
+            the amount we agreed, minus any finance we settle with your lender for you.
           </p>
         </div>
       </Section>
+
+      <Section ground="paper" labelledBy="change-heading">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <SectionHeader
+              id="change-heading"
+              eyebrow="Written down"
+              heading="When can the offer change?"
+              intro="Only at collection, and only for one of these reasons. If none of them applies, the offer stands."
+            />
+            <ul className="mt-8 space-y-3">
+              {OFFER_CHANGE_REASONS.map((reason) => (
+                <li
+                  key={reason}
+                  className="border-l-2 border-oxblood pl-4 leading-relaxed"
+                >
+                  {reason}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <SectionHeader
+              id="cancel-heading"
+              eyebrow="Your choice"
+              heading="Can I change my mind?"
+              intro="Yes, free, at any point before we pay you. Once the payment has landed in your account, the sale is final."
+            />
+            <p className="mt-8 max-w-prose leading-relaxed text-ink/80">
+              The offer stands for {PROMISES.offerValidDays} days, provided the
+              mileage and condition stay as you described them. You do not have
+              to accept it, and there is nothing to pay if you don&apos;t.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      {/*
+        * Drop-off: built, switched off (owner's decision, 19 November
+        * 2026). Renders nothing until DROP_OFF is enabled with a real
+        * address.
+        */}
+      {dropOffAvailable() && (
+        <Section ground="paper" labelledBy="dropoff-heading">
+          <SectionHeader
+            id="dropoff-heading"
+            eyebrow="Another option"
+            heading="Can I drop my car off instead?"
+            intro={`Yes. Bring it to ${DROP_OFF.address} instead of having it collected, and we add £${DROP_OFF.bonusPounds} to the offer.`}
+          />
+        </Section>
+      )}
 
       <Section ground="paper-warm" labelledBy="bring-heading">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,22rem)] lg:gap-16">
@@ -119,19 +167,27 @@ export default function HowItWorksPage() {
             <SectionHeader
               id="bring-heading"
               eyebrow="Before collection"
-              heading="What to have ready"
-              intro="If something is missing, tell us. Most gaps can be worked around, and it is better said before the offer than after."
+              heading="What documents do I need?"
+              intro="Have these ready on the day. If something is missing, tell us before the offer rather than after."
             />
             <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-              {bring.map((item) => (
-                <Card as="li" key={item.title} tone="paper">
-                  <h3 className="font-display text-xl">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/75">
-                    {item.body}
-                  </p>
+              {DOCUMENTS.map((doc) => (
+                <Card as="li" key={doc.item} tone="paper">
+                  <h3 className="font-display text-xl">{doc.item}</h3>
+                  {doc.detail && (
+                    <p className="mt-3 text-sm leading-relaxed text-ink/75">
+                      {doc.detail}
+                    </p>
+                  )}
                 </Card>
               ))}
             </ul>
+            <div className="mt-12 max-w-[68ch] border-t border-line pt-8">
+              <h3 className="font-display text-2xl">Who needs to be there</h3>
+              <p className="mt-4 leading-relaxed text-ink/80">
+                {KEEPER_AT_COLLECTION.map((rule) => `${rule}.`).join(" ")}
+              </p>
+            </div>
           </div>
           <Photo
             slot={PHOTOGRAPHY.paperwork}
@@ -142,9 +198,7 @@ export default function HowItWorksPage() {
         </div>
       </Section>
 
-      <CtaBand
-        heading={`A firm number within ${PROMISES.offerWithinHours} hours.`}
-      />
+      <CtaBand heading="One final offer, and no fees." />
     </main>
   );
 }

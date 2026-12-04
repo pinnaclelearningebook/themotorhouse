@@ -122,7 +122,7 @@ export const SETTING_FIELDS: SettingField[] = [
     label: "Response SLA (hours)",
     kind: "integer",
     group: "Operations",
-    help: "The inbox marks a lead breached past this. Two hours is what the site promises on every page.",
+    help: "The inbox marks a lead breached past this. Two hours during opening hours is what the site promises on every page.",
   },
   {
     key: "days_to_sell_table",

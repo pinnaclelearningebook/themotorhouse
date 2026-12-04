@@ -123,8 +123,216 @@ describe("the assurance strip", () => {
   });
 
   it("is the published wording, to the word", () => {
-    expect(PROMISES.collection).toBe("Free collection anywhere in mainland UK");
-    expect(PROMISES.payment).toBe("Payment before the transporter leaves");
+    // Supplied by Alex, 12 November 2026.
+    expect(PROMISES.collection).toBe("Free collection anywhere in mainland Great Britain");
+    expect(PROMISES.payment).toBe("Paid by bank transfer before we take the car");
     expect(PROMISES.offerWithinHours).toBe(2);
+    expect(PROMISES.offerWindow).toBe("within 2 hours during opening hours");
+  });
+});
+
+/**
+ * The two-hour reply, always with its qualifier.
+ *
+ * From 12 November 2026 the business publishes opening hours, and the
+ * two-hour reply holds during them. A two-hour promise that does not say
+ * so is the old, unconditional one — the thing a seller who enquires at
+ * 11pm on a Sunday would be entitled to quote back at us.
+ *
+ * So every sentence that promises two hours must also say "opening
+ * hours", in the source and in the built pages. A sentence that
+ * disclaims rather than promises ("I don't know whether…") is not a
+ * promise and is not checked.
+ */
+const TWO_HOURS = /\b(?:within|in)\s+(?:2|two)\s+hours?\b/gi;
+const QUALIFIER = /opening hours/i;
+const DISCLAIMER = /\b(?:don'?t know|can'?t say|not sure|whether)\b/i;
+
+/** Files that describe the rule rather than make the promise. */
+const RULE_FILES = new Set([
+  join("agent", "guards.ts"),
+  join("test", "promises.test.ts"),
+]);
+
+function sentenceAround(text: string, index: number): string {
+  const before = text.slice(0, index);
+  const start = Math.max(
+    before.lastIndexOf(". "),
+    before.lastIndexOf("? "),
+    before.lastIndexOf("! "),
+    before.lastIndexOf("\n\n"),
+    before.lastIndexOf(">"),
+  );
+  const after = text.slice(index);
+  const ends = [". ", ".\n", '."', ".`", "? ", "! ", "\n\n", "<"]
+    .map((mark) => after.indexOf(mark))
+    .filter((at) => at > 0);
+  const end = ends.length ? Math.min(...ends) : after.length;
+  return text.slice(start + 1, index + end).replace(/\s+/g, " ");
+}
+
+function unqualified(text: string): string[] {
+  const hits: string[] = [];
+  for (const match of text.matchAll(TWO_HOURS)) {
+    const sentence = sentenceAround(text, match.index ?? 0);
+    if (QUALIFIER.test(sentence) || DISCLAIMER.test(sentence)) continue;
+    hits.push(sentence.trim().slice(0, 160));
+  }
+  return hits;
+}
+
+describe("the two-hour promise", () => {
+  it("is never made without opening hours in the source", () => {
+    const files = SOURCE_DIRS.flatMap((d) =>
+      walk(d, (f) => SOURCE_EXT.has(extname(f))),
+    ).filter((f) => !RULE_FILES.has(f));
+    const hits: string[] = [];
+    for (const file of files) {
+      const text = withoutComments(readFileSync(file, "utf8"));
+      for (const hit of unqualified(text)) hits.push(`${file}: ${hit}`);
+      // The number used directly, rather than through offerWindow, must
+      // carry the qualifier within the same stretch of markup.
+      if (file !== join("config", "site.ts")) {
+        for (const use of text.matchAll(/offerWithinHours/g)) {
+          const at = use.index ?? 0;
+          // Substituting the number into a {{OFFER_HOURS}} template is not
+          // a promise; the template itself is checked where it is written.
+          if (/OFFER_HOURS/.test(text.slice(Math.max(0, at - 90), at))) continue;
+          const tail = text.slice(at, at + 160);
+          if (!QUALIFIER.test(tail)) hits.push(`${file}: …${tail.replace(/\s+/g, " ").slice(0, 100)}`);
+        }
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it("is never made without opening hours in the built pages", () => {
+    if (!existsSync(".next")) {
+      expect(existsSync(".next"), "run `npm run build` to check the output too").toBe(false);
+      return;
+    }
+    const pages = walk(join(".next", "server", "app"), (f) => f.endsWith(".html"));
+    expect(pages.length).toBeGreaterThan(10);
+    const hits: string[] = [];
+    for (const page of pages) {
+      const visible = readFileSync(page, "utf8")
+        .replace(/<script[\s\S]*?<\/script>/g, " ")
+        .replace(/<!-- -->/g, "")
+        .replace(/<[^>]+>/g, " ");
+      for (const hit of unqualified(visible)) hits.push(`${page}: ${hit}`);
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it("catches the phrasing it is meant to, and passes the qualified one", () => {
+    expect(unqualified("A firm offer within two hours.")).toHaveLength(1);
+    expect(unqualified("You'll hear from us in 2 hours, guaranteed.")).toHaveLength(1);
+    expect(unqualified("One final offer within 2 hours during opening hours.")).toHaveLength(0);
+    expect(unqualified("During opening hours you get an offer within two hours.")).toHaveLength(0);
+    expect(unqualified("I don't know whether the 2 hours holds on a Sunday.")).toHaveLength(0);
+  });
+});
+
+/**
+ * The 48-hour collection figure is an aim, never a promise.
+ *
+ * Owner's decision, 4 December 2026: "We aim to collect within 48 hours
+ * of you accepting." Until then the site said "we book collection
+ * within 48 hours", which a seller can fairly read as a deadline. So any
+ * sentence that ties 48 hours to collection must say "aim", in the
+ * source and in the built pages.
+ */
+const FORTY_EIGHT = /\b48[\s-]hours?\b/gi;
+
+function collectionPromises(text: string): string[] {
+  const hits: string[] = [];
+  for (const match of text.matchAll(FORTY_EIGHT)) {
+    const sentence = sentenceAround(text, match.index ?? 0);
+    if (!/\bcollect/i.test(sentence) || /\baim\b/i.test(sentence)) continue;
+    hits.push(sentence.trim().slice(0, 160));
+  }
+  return hits;
+}
+
+describe("the 48-hour collection aim", () => {
+  it("is worded as an aim, from the one config value", () => {
+    expect(PROMISES.collectionAim).toBe(
+      `We aim to collect within ${PROMISES.collectionWithinHours} hours of you accepting`,
+    );
+  });
+
+  it("is never stated as a promise in the source", () => {
+    const files = SOURCE_DIRS.flatMap((d) =>
+      walk(d, (f) => SOURCE_EXT.has(extname(f))),
+    ).filter((f) => !RULE_FILES.has(f));
+    const hits: string[] = [];
+    for (const file of files) {
+      const text = withoutComments(readFileSync(file, "utf8"));
+      for (const hit of collectionPromises(text)) hits.push(`${file}: ${hit}`);
+      // The bare number, outside config, is how the old wording was built.
+      if (file !== join("config", "site.ts") && /collectionWithinHours/.test(text)) {
+        hits.push(`${file}: uses collectionWithinHours instead of collectionAim`);
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it("is never stated as a promise in the built pages", () => {
+    if (!existsSync(".next")) return;
+    const pages = walk(join(".next", "server", "app"), (f) => f.endsWith(".html"));
+    const hits: string[] = [];
+    for (const page of pages) {
+      const visible = readFileSync(page, "utf8")
+        .replace(/<script[\s\S]*?<\/script>/g, " ")
+        .replace(/<!-- -->/g, "")
+        .replace(/<[^>]+>/g, " ");
+      for (const hit of collectionPromises(visible)) hits.push(`${page}: ${hit}`);
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it("catches the old wording and passes the new", () => {
+    expect(collectionPromises("When you accept, we book free collection within 48 hours.")).toHaveLength(1);
+    expect(collectionPromises("We collect within 48 hours.")).toHaveLength(1);
+    expect(collectionPromises("We aim to collect within 48 hours of you accepting.")).toHaveLength(0);
+  });
+});
+
+/**
+ * The buying guide is internal (owner's decision, 4 December 2026).
+ *
+ * Public pages say "any make". The age, mileage and value figures in
+ * config/site.ts WHAT_WE_BUY.guide are shown to staff on
+ * /admin/settings and nowhere else — not on a page, in the FAQ schema,
+ * or in Maya's knowledge.
+ */
+describe("the internal buying guide", () => {
+  const ALLOWED = new Set([
+    join("config", "site.ts"),
+    join("app", "admin", "(workspace)", "settings", "page.tsx"),
+  ]);
+
+  it("is read only by config and the admin settings page", () => {
+    const files = SOURCE_DIRS.flatMap((d) =>
+      walk(d, (f) => SOURCE_EXT.has(extname(f))),
+    );
+    const readers = files.filter(
+      (f) => !ALLOWED.has(f) && /WHAT_WE_BUY|\.guide\.(?:maxAgeYears|maxMileage|minValuePounds)/.test(readFileSync(f, "utf8")),
+    );
+    expect(readers).toEqual([]);
+  });
+
+  it("never reaches a public page in the build", () => {
+    if (!existsSync(".next")) return;
+    const pages = walk(join(".next", "server", "app"), (f) => f.endsWith(".html"))
+      .filter((f) => !f.includes(`${join(".next", "server", "app", "admin")}`));
+    const hits: string[] = [];
+    for (const page of pages) {
+      const text = readFileSync(page, "utf8");
+      for (const figure of [/£3,000/, /150,000 miles/, /\b15 years old\b/]) {
+        if (figure.test(text)) hits.push(`${page}: ${figure}`);
+      }
+    }
+    expect(hits).toEqual([]);
   });
 });

@@ -4,13 +4,13 @@ import { Container } from "@/components/ui/Container";
 import { DevConfigBanner } from "@/components/ui/DevConfigBanner";
 import { ValuationFormV2 } from "@/components/forms/ValuationFormV2";
 import { ValuationReassurance } from "@/components/forms/ValuationReassurance";
-import { PROMISES } from "@/config/site";
+import { AGENT_LAUNCHER_PUBLIC, PROMISES } from "@/config/site";
 import { agentAccess } from "@/lib/agent/access";
 
 export const metadata: Metadata = {
   title: "Get my offer",
   description:
-    "Tell us about your car. A firm offer within two hours — the number we give is the number we pay.",
+    "Tell us about your car. One final offer within 2 hours during opening hours, free collection and no fees.",
   alternates: { canonical: "/valuation" },
 };
 
@@ -48,9 +48,8 @@ export default async function ValuationPage({
             Get my offer
           </h1>
           <p className="mt-5 max-w-prose text-lg leading-relaxed text-ink/80">
-            A person calls you with a firm offer within{" "}
-            {PROMISES.offerWithinHours} hours, and the number we give is the
-            number we pay.
+            A person replies with one final offer {PROMISES.offerWindow}.
+            No fees of any kind, and no obligation to accept it.
           </p>
         </div>
 
@@ -70,8 +69,8 @@ export default async function ValuationPage({
           <div>
             <ValuationFormV2
               initialReg={reg}
-              agentEnabled={mode !== "off"}
-              agentPreview={mode === "preview"}
+              agentEnabled={AGENT_LAUNCHER_PUBLIC && mode !== "off"}
+              agentPreview={AGENT_LAUNCHER_PUBLIC && mode === "preview"}
             />
           </div>
           <div className="lg:sticky lg:top-28">

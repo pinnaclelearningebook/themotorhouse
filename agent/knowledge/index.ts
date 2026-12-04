@@ -1,5 +1,12 @@
 import { FAQ } from "@/config/faq";
-import { PROMISES, EXPORT_MARKET, SITE } from "@/config/site";
+import {
+  EXPORT_MARKET,
+  KEEPER_AT_COLLECTION,
+  OFFER_CHANGE_REASONS,
+  OPENING_HOURS_LINE,
+  PROMISES,
+  SITE,
+} from "@/config/site";
 
 /**
  * The grounded knowledge base.
@@ -51,15 +58,19 @@ function promisePage(): KnowledgePage {
     id: "promises",
     title: "What we promise, in full",
     body: [
-      "A firm offer within two hours. If you enquire late in the evening, you will hear from us first thing the next morning. How weekends are handled is not settled, and is not something to state either way.",
-      `${PROMISES.collection}.`,
-      `${PROMISES.payment}.`,
-      "No deductions. Not at collection, not ever.",
-      "The offer stands for seven days, provided the mileage has not materially increased and the condition is as described.",
+      `One final offer ${PROMISES.offerWindow}. Opening hours are ${OPENING_HOURS_LINE}.`,
+      `The offer stands for ${PROMISES.offerValidDays} days, as long as the mileage and condition stay as described.`,
+      `${PROMISES.collection}. ${PROMISES.collectionAim} — an aim, not a promise. For now, collection does not cover ${PROMISES.collectionExclusions}.`,
+      `${KEEPER_AT_COLLECTION.join(". ")}.`,
+      "We pay by Faster Payments bank transfer, only into the keeper's bank account, never cash. We take the car only once the money has landed.",
+      `${PROMISES.fees}: no admin fee, no collection fee, no transfer fee.`,
+      "The offer can only change at collection, and only for one of these reasons:",
+      ...OFFER_CHANGE_REASONS.map((reason) => `- ${reason}.`),
+      "You can cancel free at any point before we pay you. Once the payment has landed, the sale is final.",
       "",
       "This list is complete. Anything not on it is not promised, however reasonable it sounds.",
     ].join("\n"),
-    source: "config/site.ts PROMISES + /how-it-works",
+    source: "config/site.ts PROMISES, HOW_WE_BUY, OFFER_CHANGE_REASONS + /how-it-works",
   };
 }
 
@@ -68,12 +79,13 @@ function scopePage(): KnowledgePage {
     id: "what-we-buy",
     title: "What we buy",
     body: [
-      `${SITE.name} buys cars of any age, anywhere in mainland UK.`,
-      "There is no cut-off on age, mileage or condition. Age and condition change what a car is worth, which is a person's judgement, not whether we are interested.",
+      `${SITE.name} buys any make — cars, vans and motorbikes — collected anywhere in ${PROMISES.collectionArea}.`,
+      "There is no age, mileage or value cut-off on the site; the form takes any vehicle.",
+      "Category N, yes. Category S, no. Non-runners case by case. No part-exchange. We need the V5C.",
       "",
       `Some cars are in demand in ${EXPORT_MARKET}, which drives on the left like the UK. That demand is why offers on certain young premium SUVs can beat a general buyer's.`,
     ].join("\n"),
-    source: "/export and the header disclosure — published copy",
+    source: "config/faq.ts, /export — published copy",
   };
 }
 

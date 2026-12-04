@@ -297,3 +297,28 @@ Two notes remain from inspection, neither disqualifying but both worth a decisio
 - `cta-dusk.jpg` has a **warm orange sky**, which CLAUDE.md section 5 tells the site to avoid. It sits under an ink scrim at 45% quality, where it reads as dusk rather than as colour. Flagged so the choice is a choice.
 
 Two Unsplash images used until 11 October 2026 — `hero-wet-bodywork.jpg` and `detail-water-on-paint.jpg` — were removed when this set landed. The note that replaced them is still worth keeping: free-licence car photography is almost without exception badge-bearing, and of the strong candidates reviewed that day one carried `LAND ROVER` and `DEFENDER` lettering and a Dutch plate, one carried `DEFENDER` on the spare wheel, and one carried an `RS` badge. That is why the site is not using stock.
+
+## Business facts from the owner (12 November 2026)
+
+The company, hours, process, documents, collection area, retention periods and what we buy were supplied by Alex in the Batch B brief and live in `config/site.ts` and `config/retention.ts`. They are the owner's statements of how the business operates, not external claims, and are recorded here so a later reader knows where they came from. One of them was checked independently:
+
+| Claim | Source |
+|---|---|
+| GB VEHICLE EXPORTS (CYP) LTD, company number 17571894, registered office 128 City Road, London, United Kingdom, EC1V 2NX; status Active; private limited company; incorporated 10 November 2026; SIC 45112 (sale of used cars and light motor vehicles). Checked 12 November 2026 — name, number and office all match the brief | [Companies House register](https://find-and-update.company-information.service.gov.uk/company/17571894) |
+
+The FAQ's one-line definition of Category N and Category S ("non-structural" / "structural" damage) restates the ABI source already logged under *Vehicle salvage categories* above. That PDF link returned 404 in the 31 October audit and still needs re-sourcing (small-fixes session).
+
+## SMS provider choice (12 November 2026)
+
+Read from each provider's own pages, not from comparison sites — the search results quoted figures that disagreed with the providers and with each other.
+
+| Claim | Source |
+|---|---|
+| The SMS Works: "Prices from 3.1 pence + VAT per UK text", "Pricing correct as of Nov 2026"; UK undelivered texts not charged; SMS credits do not expire; 50 free test credits; £10 minimum for BACS invoices | [thesmsworks.co.uk/pricing](https://thesmsworks.co.uk/pricing) |
+| The SMS Works API: `POST https://api.thesmsworks.co.uk/v1/message/send`, JSON Web Token in the `Authorization` header, body fields `sender`, `destination`, `content`; HTTP 201 on success; alphanumeric sender 4–11 characters, no spaces or special characters; UK generic sender terms blocked (error 4012); destination in UK `07…` or `447…` form with no `+` | [thesmsworks.co.uk/developers](https://thesmsworks.co.uk/developers) |
+| Twilio UK: alphanumeric sender ID $0.056 per segment outbound, "Pricing current as of October 2026"; $0.001 failed-message fee; currency shown only as "$" | [twilio.com/en-us/sms/pricing/gb](https://www.twilio.com/en-us/sms/pricing/gb) |
+| Twilio UK guidelines: alphanumeric sender IDs supported; pre-registration "Required only for Protected Sender IDs"; generic IDs such as SMS, TEXT, INFO, Verify, Notify may be blocked | [twilio.com/en-us/guidelines/gb/sms](https://www.twilio.com/en-us/guidelines/gb/sms) |
+
+> Deliberate gap: Vonage publishes no UK rate on a page we could read (the pricing page is geolocated and returned only US figures to the fetch). It was not compared on price, and should not be quoted on one.
+
+> Conflict noted: The SMS Works' overview says sender IDs need "no need to register"; its developer page blocks generic UK terms and requires a brand letter of authorisation for protected names. The developer page is treated as authoritative. `MotorHouse` is neither generic nor a protected brand.

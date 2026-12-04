@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Banknote, Handshake, MapPin, ShieldCheck } from "lucide-react";
+import { Handshake, MapPin, ShieldCheck } from "lucide-react";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { AwaitingInfo } from "@/components/ui/AwaitingInfo";
 import { Card } from "@/components/ui/Card";
 import { IconList } from "@/components/ui/IconList";
 import { PageHero } from "@/components/ui/PageHero";
@@ -9,12 +8,14 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { PHOTOGRAPHY } from "@/config/photography";
 import { MODELS } from "@/config/models";
-import { SITE } from "@/config/site";
+import { PROMISES, SITE } from "@/config/site";
+import { TrustStrip } from "@/components/sections/TrustStrip";
+import { TextLink } from "@/components/ui/TextLink";
 
 export const metadata: Metadata = {
   title: "About us",
   description:
-    "A specialist car buying service, not a lead-gen funnel. Why we exist, how we work, and why our offers on young premium SUVs are stronger.",
+    "A car buying service that buys any make: one final offer, free collection across mainland Great Britain, and no fees.",
   alternates: { canonical: "/about" },
 };
 
@@ -22,31 +23,28 @@ export const metadata: Metadata = {
  * The four things the service is. Every line restates a promise that
  * is already published on /how-it-works or in the FAQ — this page
  * explains the business, it does not add to what the business owes.
+ *
+ * Owner's brief, 12 November 2026: this page is the brand and how we
+ * buy. No founder names, bios, photographs, team or premises.
  */
 const principles = [
   {
-    icon: Banknote,
-    title: "We buy with our own money",
-    detail:
-      "Not a marketplace, not a middleman passing your details to dealers. The offer comes from the person who pays it.",
-  },
-  {
     icon: ShieldCheck,
-    title: "The number does not move",
+    title: "One final offer",
     detail:
-      "We do not inspect the car at collection and start finding deductions. Describe it honestly and the offer stands.",
+      "Not a provisional figure to be talked down on the day. It changes at collection only if the car is not as you described it, and the reasons are written down.",
   },
   {
     icon: MapPin,
     title: "We come to you",
     detail:
-      "Free collection anywhere in mainland UK. There is no depot to drive to and no collection charge.",
+      `Free collection anywhere in ${PROMISES.collectionArea}. ${PROMISES.collectionAim}. No depot to drive to, and no fees of any kind.`,
   },
   {
     icon: Handshake,
-    title: "Paid before the car moves",
+    title: "Paid before we take the car",
     detail:
-      "The transfer goes while we are on your drive. You watch it arrive before the transporter leaves.",
+      "By Faster Payments, to an account in the name of the keeper on the V5C. Never cash, and the car only goes once the money has landed.",
   },
 ];
 
@@ -57,7 +55,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About us"
         heading={`${SITE.name} buys cars. That is the whole business.`}
-        intro="Not as a marketplace, not as a middleman passing your details to dealers — we buy them ourselves, with our own money, and the offer we make is the offer we pay."
+        intro="Not as a marketplace, not as a middleman passing your details to dealers — we buy them ourselves, for one final offer and no fees."
         image={PHOTOGRAPHY.aboutRoad}
         crumbs={[{ name: "About", path: "/about" }]}
       />
@@ -73,12 +71,12 @@ export default function AboutPage() {
           <p className="max-w-prose leading-relaxed text-ink/80 lg:pt-20">
             Selling privately avoids that but brings strangers, test drives and
             payment risk to your door instead. We think there should be a way
-            to sell a car properly — a firm number from someone who knows the
-            car, free collection, payment before the car moves. So that is the
-            entire service.
+            to sell a car properly — one final offer from someone who knows the
+            car, free collection, and payment before we take it. So that is
+            the entire service.
           </p>
         </div>
-        <IconList entries={principles} className="mt-14" />
+        <IconList entries={principles} columns={3} className="mt-14" />
       </Section>
 
       <Section ground="ink" labelledBy="specialism-heading">
@@ -86,7 +84,7 @@ export default function AboutPage() {
           <SectionHeader
             id="specialism-heading"
             eyebrow="Where we are strongest"
-            heading="We buy anything, and we actively look for some things"
+            heading="We look at any make, and we actively look for some"
             tone="dark"
             intro="On young premium SUVs we also sell to exporters we work with, into a market where right-hand drive is the local standard and a good one is worth more than a UK retail buyer will pay. That demand flows straight into what we can offer you."
           />
@@ -105,25 +103,28 @@ export default function AboutPage() {
               ))}
             </ul>
             <p className="mt-6 text-sm leading-relaxed text-paper/65">
-              Everything else is bought on the same terms, by the same people,
-              with the same offer that does not change.
+              Any other make is bought on the same terms: one final offer,
+              free collection and no fees.
             </p>
           </Card>
         </div>
       </Section>
 
-      <Section ground="paper-warm" labelledBy="people-heading">
+      <Section ground="paper-warm" labelledBy="how-heading">
         <SectionHeader
-          id="people-heading"
-          eyebrow="The people behind it"
-          heading="Who you will actually speak to"
-          intro="A person prices your car and a person rings you. This page will say who, by name, once that is settled."
+          id="how-heading"
+          eyebrow="How we buy"
+          heading="What happens when you sell to us?"
+          intro={`You tell us about the car and we reply ${PROMISES.offerWindow} with one final offer. If you accept, we arrange free collection, check the car and its documents, pay you by bank transfer, and only then take it.`}
         />
-        <div className="mt-10 flex max-w-xl flex-col gap-3">
-          <AwaitingInfo label="Founder name and photograph" />
-          <AwaitingInfo label="Founder bio — why this business exists" />
-        </div>
+        <p className="mt-8">
+          <TextLink href="/how-it-works">
+            All eight steps, and when an offer can change
+          </TextLink>
+        </p>
       </Section>
+
+      <TrustStrip />
 
       <CtaBand heading="See what we would pay for yours." />
     </main>

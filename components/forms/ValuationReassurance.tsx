@@ -1,5 +1,5 @@
 import { Clock, MapPin, ShieldCheck, Wallet } from "lucide-react";
-import { PROMISES } from "@/config/site";
+import { OPENING_HOURS_LINE, PROMISES } from "@/config/site";
 
 /**
  * The panel beside the form.
@@ -17,23 +17,23 @@ import { PROMISES } from "@/config/site";
 const POINTS = [
   {
     icon: Clock,
-    title: `A firm offer within ${PROMISES.offerWithinHours} hours`,
-    body: "From a person who trades your kind of car, not an algorithm. Late in the evening means first thing the next morning.",
+    title: `One final offer ${PROMISES.offerWindow}`,
+    body: `From a person, not an algorithm. Opening hours are ${OPENING_HOURS_LINE}; outside them, you hear from us when we next open.`,
   },
   {
     icon: ShieldCheck,
-    title: "The number does not change",
-    body: "We do not arrive and start finding deductions. Describe the car honestly and the offer stands for seven days.",
+    title: "Final, not provisional",
+    body: `It stands for ${PROMISES.offerValidDays} days, and only changes at collection if the vehicle is not as you described it. No fees of any kind.`,
   },
   {
     icon: MapPin,
     title: PROMISES.collection,
-    body: "You choose the time and we come to you. No depot, no collection charge.",
+    body: `${PROMISES.collectionAim}. Not Northern Ireland, the Scottish Highlands or the islands yet.`,
   },
   {
     icon: Wallet,
     title: PROMISES.payment,
-    body: "The transfer goes while we are still on your drive. Outstanding finance is settled with the lender directly.",
+    body: "By Faster Payments, to an account in the V5C keeper's name — never cash. Outstanding finance is settled with the lender directly.",
   },
 ];
 

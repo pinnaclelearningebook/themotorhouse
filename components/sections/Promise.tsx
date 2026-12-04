@@ -23,15 +23,16 @@ export function OfferPromise() {
           as="h2"
           id="promise-heading"
           delay={0.05}
-          lines={["The offer we make", "is the offer we pay."]}
+          lines={["One final offer.", "No fees of any kind."]}
           className="mt-6 font-display text-display-3 md:text-display-2"
         />
         <Reveal delay={0.15}>
           <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-paper/85">
-            No revised number when the transporter arrives. No deductions found
-            on the driveway. If something about the car surprises us, that is
-            our problem, not yours — you told us what you knew, and the figure
-            stands.
+            We send one final offer, not a provisional figure to be talked
+            down later. It changes at collection only if the car is not as
+            you described it — and the reasons are written down, in full, on
+            the how-it-works page. No admin fee, no collection fee, no
+            transfer fee.
           </p>
         </Reveal>
       </div>

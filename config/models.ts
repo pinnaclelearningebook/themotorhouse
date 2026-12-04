@@ -54,7 +54,7 @@ export const MODELS: ModelEntry[] = [
     h1: "Sell your Range Rover",
     metaTitle: "Sell my Range Rover",
     metaDescription:
-      "We buy Range Rover and Range Rover Sport across the UK. A firm offer within two hours, free collection, payment before the transporter leaves.",
+      "We buy Range Rover and Range Rover Sport across Great Britain. One final offer within 2 hours during opening hours, free collection, no fees.",
     opener: [
       "The full-size Range Rover is the car the exporters we work with ask for by name, and it is the one where the gap between a general buyer's offer and ours tends to be widest. This page covers the Range Rover Sport as well — the two trade closely enough that the same reasoning applies to both.",
       "What actually moves the number: which generation you have, the engine, and the specification. An Autobiography with the right options is a different car commercially from a base HSE of the same age and mileage. Beyond that, and unusually for any car, a Range Rover's value in the UK has been shaped by something that has nothing to do with the car itself.",
@@ -122,7 +122,7 @@ export const MODELS: ModelEntry[] = [
     h1: "Sell your Range Rover Evoque",
     metaTitle: "Sell my Range Rover Evoque",
     metaDescription:
-      "We buy the Range Rover Evoque across the UK. A firm offer within two hours, free collection, and no deductions when we arrive.",
+      "We buy the Range Rover Evoque across Great Britain. One final offer within 2 hours during opening hours, free collection and no fees.",
     opener: [
       "The Evoque is the car Land Rover sells most of, which changes how it is valued. There are a lot of them, so specification separates cars far less than condition and history do. Two Evoques of the same year and trim can be worth meaningfully different amounts based on nothing more than how they were serviced.",
       "The generation split matters too. The first-generation L538 ran from [[2011]] to [[2018]]; the L551 that replaced it in [[2019]] is a better car in most of the ways that count, and the used market knows it.",
@@ -146,7 +146,7 @@ export const MODELS: ModelEntry[] = [
       ],
     },
     exportNote: [
-      "We buy Evoques of any age. On the younger ones there is export demand for well-specified cars on top of the UK market, and that is generally where our strongest Evoque numbers come from.",
+      "We buy Evoques of every generation. On the younger ones there is export demand for well-specified cars on top of the UK market, and that is generally where our strongest Evoque numbers come from.",
     ],
     lookFor: [
       "Oil change history, and whether it was serviced more often than the minimum",
@@ -190,7 +190,7 @@ export const MODELS: ModelEntry[] = [
     h1: "Sell your Range Rover Velar",
     metaTitle: "Sell my Range Rover Velar",
     metaDescription:
-      "We buy the Range Rover Velar across the UK. A firm offer within two hours from someone who knows which spec actually sells.",
+      "We buy the Range Rover Velar across Great Britain. One final offer within 2 hours during opening hours, from someone who knows which spec sells.",
     opener: [
       "The Velar was sold on how it looks, and that is still how it trades. Specification and colour swing Velar values more than they do on any other Land Rover — a well-configured car in a good colour on the right wheels is straightforward to sell, and an awkwardly specified one in a difficult colour is genuinely harder work, regardless of mileage.",
       "That is useful to you if your car is a good one, because it means the detail is worth describing properly rather than skipping.",
@@ -254,7 +254,7 @@ export const MODELS: ModelEntry[] = [
     h1: "Sell your Discovery Sport",
     metaTitle: "Sell my Discovery Sport",
     metaDescription:
-      "We buy the Land Rover Discovery Sport across the UK. A firm offer within two hours, free collection anywhere in mainland UK.",
+      "We buy the Land Rover Discovery Sport across Great Britain. One final offer within 2 hours during opening hours, and free collection.",
     opener: [
       "The Discovery Sport is bought as a family car and sold as one, which means the questions that matter are practical rather than emotional. Condition inside is worth more here than on most premium SUVs, because the next owner is buying it for the same reason you did and will look at the back seats first.",
       "There is also one configuration question on this car that changes which market it belongs to entirely.",
@@ -318,7 +318,7 @@ export const MODELS: ModelEntry[] = [
     h1: "Sell your Land Rover Defender",
     metaTitle: "Sell my Land Rover Defender",
     metaDescription:
-      "We buy the Land Rover Defender across the UK. A firm offer within two hours on the one Land Rover that holds its value.",
+      "We buy the Land Rover Defender across Great Britain. One final offer within 2 hours during opening hours, on the Land Rover that holds its value.",
     opener: [
       "The Defender is the outlier. Where most of the range depreciates in the way premium SUVs generally do, the Defender has held its value unusually well since launch — supply has been managed tightly and demand has stayed ahead of it. If you own one, you are in a stronger position than most sellers we speak to, and you should expect an offer that reflects that.",
       "Body style and specification drive the number here more than mileage does. A 90 and a 110 are different cars commercially, and the option packs were expensive enough when new that they still register in the used market.",
@@ -386,9 +386,9 @@ export const MODELS: ModelEntry[] = [
     h1: "Sell your Lexus",
     metaTitle: "Sell my Lexus",
     metaDescription:
-      "We buy Lexus across the UK — RX, NX, UX, ES and IS. A firm offer within two hours from someone who knows how hybrid cover works.",
+      "We buy Lexus across Great Britain — RX, NX, UX, ES and IS. One final offer within 2 hours during opening hours, from someone who knows hybrid cover.",
     opener: [
-      "We buy the Lexus range, most often the RX, NX and UX, and regularly the ES and IS as well. Almost all of them are hybrids, and that is where most of the misunderstanding about what a used Lexus is worth comes from.",
+      "We buy the whole Lexus range — the RX, NX and UX, and the ES and IS as well. Almost all of them are hybrids, and that is where most of the misunderstanding about what a used Lexus is worth comes from.",
       "Owners frequently expect to be marked down for a hybrid battery as the car ages. On a Lexus specifically, that expectation is usually wrong, and it is worth understanding why before you accept anyone's offer.",
     ],
     specialist: {
@@ -433,7 +433,7 @@ export const MODELS: ModelEntry[] = [
       {
         question: "Which Lexus models do you buy?",
         answer:
-          "All of them. Most often the RX, NX and UX, and regularly the ES and IS. If yours is not on that list, put the registration in anyway — we buy anything, and the models we name are just the ones we see most.",
+          "All of them, including the RX, NX, UX, ES and IS. If yours is not on that list, put the registration in anyway — we look at any make and model.",
       },
       {
         question: "Is high mileage a problem on a Lexus hybrid?",
@@ -454,7 +454,7 @@ export const MODELS: ModelEntry[] = [
     h1: "Sell your Mercedes GLE",
     metaTitle: "Sell my Mercedes GLE",
     metaDescription:
-      "We buy the Mercedes-Benz GLE across the UK. A firm offer within two hours, free collection, and the number does not change.",
+      "We buy the Mercedes-Benz GLE across Great Britain. One final offer within 2 hours during opening hours, free collection and no fees.",
     opener: [
       "The GLE covers a lot of ground. The W166 that ran to [[2019]] was effectively a renamed ML and trades accordingly; the V167 that followed is a more modern car and sits well clear of it in value. Knowing which you have is the starting point for any sensible conversation about the number.",
       "Across both, specification does real work — the GLE was ordered with some genuinely expensive options, and the ones that cost most new still register. But there is one version that behaves like a different car altogether.",

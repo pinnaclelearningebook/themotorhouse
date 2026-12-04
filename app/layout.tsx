@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     template: `%s — ${SITE.name}`,
   },
   description:
-    "Any car, any age, anywhere in mainland UK. A firm offer within two hours, free collection, payment before the transporter leaves.",
+    "Any make, collected free anywhere in mainland Great Britain. One final offer within 2 hours during opening hours, no fees, and payment before we take the car.",
   alternates: { canonical: "/" },
   openGraph: {
     siteName: SITE.name,

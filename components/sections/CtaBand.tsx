@@ -47,8 +47,8 @@ export function CtaBand({
             {heading}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-paper/85">
-            One registration, {PROMISES.offerWithinHours} hours, one firm
-            number. No obligation to accept it.
+            One registration, one final offer {PROMISES.offerWindow}. No
+            fees, and no obligation to accept it.
           </p>
           <div className="mt-9">
             <PlateForm id={`${id}-reg`} />

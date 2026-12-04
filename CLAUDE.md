@@ -8,7 +8,7 @@ Version 2 — 5 October 2026. Supersedes the v1 milestone list. Everything built
 
 ## 1. What this is
 
-**The Motor House** is a UK car buying service. Sellers submit their car, we come back with a firm offer, we collect and pay. Any car, any age.
+**The Motor House** is a UK car buying service. Sellers submit their car, we come back with one final offer, we collect and pay. Any make — cars, vans and motorbikes — collected free anywhere in mainland Great Britain. The operating facts (company, hours, the eight-step process, the reasons an offer can change, documents, what we buy) live in `config/site.ts` and were supplied by Alex on 12 November 2026; read them before writing any copy.
 
 Behind the site are two channels the seller never needs to understand:
 
@@ -22,6 +22,14 @@ Behind the site are two channels the seller never needs to understand:
 **Not a marketplace.** We buy as principal. No listings, no buyer accounts, no checkout, no auction.
 
 **Decisions are made by a person.** Every system in v2 scores, enriches and recommends. None of it makes an offer. There is no auto-offer code path anywhere in this repository.
+
+### Owner decisions — 19 November 2026
+
+- **Company approved.** "The Motor House is a trading name of GB Vehicle Exports (CYP) Ltd", company no. 17571894, registered office 128 City Road, London EC1V 2NX — the exact registered name, `(CYP)` included. Shown everywhere the law requires once Batch B is approved in review.
+- **Overseas sales may be mentioned in general** (section 11). Per-car score, channel, eligibility, target-model status and valuation never reach a seller.
+- **Phone and WhatsApp:** config slots, hidden everywhere until the number is supplied just before launch.
+- **Drop-off and the £50 drop-off bonus:** built, switched off in config (`DROP_OFF.enabled`), and no address shown, until the owner says otherwise.
+- **Vehicle history check ("HPI check"):** an admin-only "Run history check" button on accepted leads. Never automatic, never on a public page. Provider to be confirmed (likely Car Analytics trade); off until its key is set, and mocked in tests.
 
 ## 2. Stack
 
@@ -65,7 +73,7 @@ Read before writing any page, any form step, or any line of the virtual employee
 
 **Eight levers:**
 
-1. **Certainty over optimism.** The offer does not change. This is the primary message everywhere. Never "up to". Never hedge it.
+1. **Certainty over optimism.** One final offer, not a provisional figure. This is the primary message everywhere. Never "up to". Never imply it is negotiable. The offer can change at collection only for the five reasons in `config/site.ts` `OFFER_CHANGE_REASONS` (owner's decision, 12 November 2026) — state that list plainly where the question arises, and never claim the offer can *never* change. The two-hour reply is always "during opening hours"; `test/promises.test.ts` fails the build otherwise.
 2. **Loss framing, gently.** An unsold car costs money every month. Say it once, factually. Never countdowns, scarcity, or "prices drop soon".
 3. **Reciprocity.** Free valuation, free collection, a free provenance summary shared with the seller whether or not they sell.
 4. **Effort escalation.** One field first — the registration. Everything else comes after the site has shown it knows their car. Never front-load.
@@ -174,7 +182,7 @@ Model pages: H1 `Sell your [model]` · specialist opener · export eligibility b
 
 `/export`: Cyprus only. Left-hand traffic, UK RHD stock is the local standard, that's why some offers are stronger, that's why under five years. Never "and the EU".
 
-`/how-it-works`: four steps, then the no-deductions policy in its own block, largest type on the page.
+`/how-it-works`: the eight steps from `config/site.ts` `HOW_WE_BUY`, then "No fees of any kind" in its own block, largest type on the page, then the five reasons an offer can change (owner's facts, 12 November 2026 — this replaced the four steps and the no-deductions block).
 
 ## 9. The form (v2 — Phase B and C)
 
@@ -230,7 +238,9 @@ Transparent rules. Every input shown in the dashboard with its source. A person 
 
 **Output:** `recommended_channel` (export / domestic / pass) · `confidence` · `max_bid` · `projected_margin` · `reasoning[]` as plain bullets · `flags[]`. Then *Make offer* (a person types the number) or *Pass*.
 
-**All of this is internal.** The seller never sees `export_eligible`, a channel, a score, or a margin, and is never told which route their car took. The site is a car buying service; the channel is how we make it work, not something the seller is asked to care about.
+**All of this is internal.** The seller never sees, for their own car: a score, a channel, export eligibility, target-model status, a margin or a valuation, and is never told which route their car took. The site is a car buying service; the channel is how we make it work, not something the seller is asked to care about.
+
+**What the site may say in general (owner's decision, 19 November 2026):** that some of the cars we buy are sold overseas — the privacy policy names shipping and logistics partners, and the registered company name, GB Vehicle Exports (CYP) Ltd, says as much. A general, honest statement about the business is allowed; anything about a particular seller's car is not. `test/internal-only.test.ts` enforces the second half.
 
 Every constant — shipping, insurance, clearance, registration, Cyprus VAT handling, margin floors, CRA contingency, target models, days-to-sell table — lives in the settings table, editable from `/admin/settings` without a deploy.
 

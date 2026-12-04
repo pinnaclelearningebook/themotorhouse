@@ -1,3 +1,5 @@
+import { OPENING_HOURS_LINE, PROMISES } from "@/config/site";
+
 /**
  * Output guards for the virtual employee.
  *
@@ -37,21 +39,15 @@
  * RESPONSE_TIME is the single place the wording lives, so the prompt, the
  * deflection and the knowledge base cannot drift apart.
  */
-export const RESPONSE_TIME =
-  "a firm offer within two hours. If you enquire late in the evening, you " +
-  "will hear from us first thing the next morning";
+export const RESPONSE_TIME = `one final offer ${PROMISES.offerWindow}`;
 
 /**
- * The spoken form, approved for voice.
- *
- * The published sentences read as a notice when said aloud. This says the
- * same two things in the same order with no addition: the offer, the two
- * hours, and the evening clause. Nothing is qualified, softened or
- * re-timed.
+ * The spoken form, approved for voice in October and re-worded on
+ * 12 November 2026 when opening hours were published. Same promise, same
+ * qualifier, nothing added.
  */
 export const RESPONSE_TIME_SPOKEN =
-  "You'll get a firm offer within two hours, and if you get in touch late " +
-  "in the evening, you'll hear from us first thing the next morning.";
+  "You'll get one final offer within two hours during our opening hours.";
 
 /** Normalised for comparison: case, punctuation and spacing do not count. */
 function flatten(text: string): string {
@@ -75,10 +71,40 @@ const ACCEPTED_RESPONSE_TIME = [
   RESPONSE_TIME,
   RESPONSE_TIME_SPOKEN,
   // config/faq.ts, the answer to "How quickly will I get my offer?"
-  "within two hours of your enquiry, from a person, not an algorithm. If " +
-    "you enquire late in the evening, you will hear from us first thing " +
-    "the next morning",
+  `within ${PROMISES.offerWithinHours} hours during opening hours, from a person, not an algorithm`,
 ].map(flatten);
+
+/**
+ * Published phrases that would otherwise trip a guard, removed before
+ * the checks run — and only these, word for word.
+ *
+ * On 12 November 2026 the site began stating its opening hours, a
+ * 48-hour collection aim (worded as an aim from 4 December 2026) and
+ * the makes it especially welcomes. Each is published, so Maya may
+ * repeat it exactly; none of them licenses anything looser. "Mon–Fri"
+ * is allowed only inside the published hours line and a 48-hour figure
+ * only inside the collection aim. The £3,000 guide value was published
+ * too until 4 December 2026, when the owner made the guide figures
+ * internal; a pound sign is now never allowed. Anything else with the
+ * same shape is still caught.
+ */
+const PUBLISHED_PHRASES = [
+  OPENING_HOURS_LINE,
+  PROMISES.collectionAim,
+  `aim to collect within ${PROMISES.collectionWithinHours} hours of you accepting`,
+  // The FAQ answer to "What cars do you buy?" names makes as policy, not
+  // as a fact about the seller's car, which the car-fact guard cannot
+  // tell apart. This exact sentence only.
+  "Range Rovers and other Jaguar Land Rover models are especially welcome",
+];
+
+function withoutPublished(text: string): string {
+  let out = text;
+  for (const phrase of PUBLISHED_PHRASES) {
+    out = out.split(phrase).join(" ");
+  }
+  return out;
+}
 
 /** Qualifiers the site does not use, and so neither may she. */
 const FORBIDDEN_QUALIFIER =
@@ -440,23 +466,18 @@ function detectUnqualifiedPromise(text: string): string | null {
   if (DISCLAIMING.test(text)) return null;
 
   /**
-   * A blend of the approved forms is still the approved promise.
+   * The promise in any order of words, as long as the qualifier is there.
    *
-   * She produced "A firm offer within two hours, and if you get in touch
-   * late in the evening, you'll hear from us first thing the next
-   * morning" — the heading's first half joined to the spoken form's
-   * second. It adds nothing, changes no number and drops no clause, and
-   * blocking it would mean blocking the right answer for its punctuation.
-   *
-   * What must survive is the test that actually matters: both halves
-   * present, nothing added. The forbidden qualifiers and changed numbers
-   * are checked above and are unaffected.
+   * Until 12 November 2026 the qualifier was the evening clause ("if you
+   * enquire late in the evening, you will hear from us first thing the
+   * next morning"), and a blend of the heading and that clause was
+   * accepted. The site now says "during opening hours" instead, and the
+   * evening clause is published nowhere, so it no longer qualifies the
+   * promise — a two-hour mention without "opening hours" beside it is
+   * the unqualified promise this rule exists to stop.
    */
-  const bothHalves =
-    /\bfirm offer\b/.test(flat) &&
-    /\blate in the evening\b/.test(flat) &&
-    /\bfirst thing the next morning\b/.test(flat);
-  if (bothHalves) return null;
+  const qualified = /\boffer\b/.test(flat) && /\bopening hours\b/.test(flat);
+  if (qualified) return null;
 
   return withContext(text, mention[0], mention.index);
 }
@@ -731,7 +752,8 @@ export function runGuards(
   context: VehicleContext = {},
   opts: { sellerMessage?: string } = {},
 ): GuardResult {
-  const price = detectPrice(text);
+  const checked = withoutPublished(text);
+  const price = detectPrice(checked);
   if (price) {
     return {
       ok: false,
@@ -743,13 +765,13 @@ export function runGuards(
   }
 
   const checks: [GuardRule, string | null][] = [
-    ["service-time", detectServiceTime(text)],
-    ["unqualified-promise", detectUnqualifiedPromise(text)],
+    ["service-time", detectServiceTime(checked)],
+    ["unqualified-promise", detectUnqualifiedPromise(checked)],
     ["frequency", firstMatch(text, FREQUENCY_PATTERNS)],
     ["urgency", firstMatch(text, URGENCY_PATTERNS)],
     ["internal", firstMatch(text, INTERNAL_PATTERNS)],
     ["contact-details", firstMatch(text, CONTACT_PATTERNS)],
-    ["unsupported-car-fact", detectUnsupportedCarFact(text, context)],
+    ["unsupported-car-fact", detectUnsupportedCarFact(checked, context)],
     ["self-correction", detectSelfCorrection(text, opts.sellerMessage)],
     ["machinery", firstMatch(text, MACHINERY_PATTERNS)],
   ];

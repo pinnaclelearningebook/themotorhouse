@@ -114,11 +114,22 @@ describe("nothing decides for itself whether Maya is on", () => {
     });
   }
 
+  it("is hidden on every public page until the owner says otherwise", () => {
+    // Owner's instruction, 12 November 2026. The switch sits above the
+    // agent_enabled setting and the admin preview, so no public page
+    // offers her to anyone, signed in or not.
+    const site = read("config/site.ts");
+    expect(site).toMatch(/export const AGENT_LAUNCHER_PUBLIC = false;/);
+    for (const path of ["app/(site)/valuation/page.tsx", "app/(site)/form-preview/page.tsx"]) {
+      expect(read(path), path).toMatch(/AGENT_LAUNCHER_PUBLIC && mode !== "off"/);
+    }
+  });
+
   it("the valuation page offers the widget from the same decision", () => {
     const page = read("app/(site)/valuation/page.tsx");
     expect(page).toMatch(/agentAccess\(\)/);
-    expect(page).toMatch(/agentEnabled=\{mode !== "off"\}/);
-    expect(page).toMatch(/agentPreview=\{mode === "preview"\}/);
+    expect(page).toMatch(/agentEnabled=\{AGENT_LAUNCHER_PUBLIC && mode !== "off"\}/);
+    expect(page).toMatch(/agentPreview=\{AGENT_LAUNCHER_PUBLIC && mode === "preview"\}/);
     expect(page).not.toMatch(/agentSettings/);
   });
 
@@ -215,6 +226,6 @@ describe("when the model stops answering", () => {
 
     // The launcher itself is gated on the mode, not on a message.
     const page = read("app/(site)/valuation/page.tsx");
-    expect(page).toMatch(/agentEnabled=\{mode !== "off"\}/);
+    expect(page).toMatch(/agentEnabled=\{AGENT_LAUNCHER_PUBLIC && mode !== "off"\}/);
   });
 });

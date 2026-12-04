@@ -9,6 +9,7 @@ import { RecentlyPurchased } from "@/components/sections/RecentlyPurchased";
 import { FaqTeaser } from "@/components/sections/FaqTeaser";
 import { FromTheBlog } from "@/components/sections/FromTheBlog";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { TrustStrip } from "@/components/sections/TrustStrip";
 
 /**
  * The order is the argument, and the grounds carry it.
@@ -36,6 +37,7 @@ export default function HomePage() {
     <main>
       <Hero />
       <AssuranceStrip />
+      <TrustStrip />
       <OfferPromise />
       <HowItWorks />
       <WhatWeBuy />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { SETTING_FIELDS, SETTING_GROUPS } from "@/config/settings-schema";
+import { WHAT_WE_BUY } from "@/config/site";
 import { SettingsForm } from "./SettingsForm";
 
 export const metadata: Metadata = {
@@ -69,6 +70,31 @@ export default async function SettingsPage() {
             </section>
           );
         })}
+
+        <section aria-labelledby="guide-heading">
+          <h2 id="guide-heading" className="font-display text-2xl">
+            Buying guide
+          </h2>
+          <p className="mt-3 max-w-prose text-sm text-structure">
+            What suits us best, as a guide for the team. Internal only: the
+            public site says &ldquo;any make&rdquo; and never shows these
+            figures. Not used by the decision engine. Set in config/site.ts.
+          </p>
+          <dl className="mt-5 grid max-w-md grid-cols-[1fr_auto] gap-x-6 gap-y-2 text-sm">
+            <dt>Age</dt>
+            <dd className="data-inline font-mono">
+              {WHAT_WE_BUY.guide.maxAgeYears} years or younger
+            </dd>
+            <dt>Mileage</dt>
+            <dd className="data-inline font-mono">
+              under {WHAT_WE_BUY.guide.maxMileage.toLocaleString("en-GB")} miles
+            </dd>
+            <dt>Value</dt>
+            <dd className="data-inline font-mono">
+              more than £{WHAT_WE_BUY.guide.minValuePounds.toLocaleString("en-GB")}
+            </dd>
+          </dl>
+        </section>
       </div>
     </div>
   );

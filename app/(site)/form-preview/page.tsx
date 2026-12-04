@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Section } from "@/components/ui/Section";
 import { FormPreview } from "./FormPreview";
 import { agentAccess } from "@/lib/agent/access";
+import { AGENT_LAUNCHER_PUBLIC } from "@/config/site";
 
 /**
  * Development-only harness for reviewing form steps as they are built,
@@ -24,8 +25,8 @@ export default async function FormPreviewPage() {
             Form step preview
           </h1>
           <FormPreview
-            agentEnabled={mode !== "off"}
-            agentPreview={mode === "preview"}
+            agentEnabled={AGENT_LAUNCHER_PUBLIC && mode !== "off"}
+            agentPreview={AGENT_LAUNCHER_PUBLIC && mode === "preview"}
           />
         </div>
       </Section>

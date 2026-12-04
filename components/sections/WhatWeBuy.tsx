@@ -24,8 +24,8 @@ export function WhatWeBuy() {
       <SectionHeader
         eyebrow="What we buy"
         id="buy-heading"
-        heading="Any make, any age, any condition."
-        intro="Most of what we buy isn't on the list below. Same firm offer, same free collection, same payment before the transporter leaves."
+        heading="Any make. Vans and motorbikes too."
+        intro={`Tell us about yours, whatever it is. Same final offer, same free collection, same payment before we take the car.`}
       />
 
       <Reveal className="mt-10">
@@ -36,7 +36,7 @@ export function WhatWeBuy() {
                 Start with the registration
               </h3>
               <p className="mt-3 max-w-prose text-ink/75">
-                One field. We pull the car up from the DVLA record, and a
+                One field. We look up your car from its registration, and a
                 person prices it from there.
               </p>
               <p className="mt-4">
