@@ -32,12 +32,12 @@ export const SHOT_TYPES: ShotType[] = [
   {
     id: "rear-three-quarter",
     label: "Rear three-quarter",
-    prompt: "The opposite back corner, so between them the whole car is covered.",
+    prompt: "The opposite back corner, so between them the whole vehicle is covered.",
   },
   {
     id: "driver-side",
     label: "Driver's side",
-    prompt: "Straight on from the side, far enough back to get the whole car in.",
+    prompt: "Straight on from the side, far enough back to get the whole vehicle in.",
   },
   {
     id: "passenger-side",

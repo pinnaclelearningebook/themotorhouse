@@ -30,7 +30,9 @@ These block a public launch regardless of what gets built afterwards.
 
 - [ ] **Solicitor review of the privacy policy, the terms of service, and the outstanding-finance blog post** — all three are drafted and all three make procedural claims. CLAUDE.md v2 section 16 adds the blog post to this list.
   - **No solicitor has reviewed the rewritten privacy policy, terms of service or cookie policy** (12 November 2026, Batch B). They were rewritten in plain English from Alex's facts and from what the code actually does. Open legal questions are listed in CONTENT-PLAN.md under [NEEDS ALEX]; the biggest is the transfer safeguard for providers outside the UK, which the privacy page states as a location only.
-- [x] ~~Data retention period~~ — bought cars 6 years (HMRC); unsold enquiries lose personal details after 12 months; call and voice recordings 90 days (12 November 2026, Batch B). Enforced by `app/api/cron/retention`, a dry run until `RETENTION_ENFORCE=true`.
+- [x] ~~Data retention period~~ — bought cars (status collected, listed, shipped or sold) kept 6 years for HMRC, then deleted; unsold enquiries lose personal details 12 months after their last activity, keeping the postcode area as letters only; every transcript, voice or text, and call recordings 90 days (12 November 2026; rules settled 4 December 2026). Enforced by `app/api/cron/retention`.
+- [ ] **Switch retention enforcement on at launch** — the job runs daily in production as a dry run: it logs what it would delete to `audit_log` and deletes nothing. Owner's instruction (4 December 2026): it stays that way until he says "switch on" at launch. Then: `vercel env add RETENTION_ENFORCE production` with the value `true`, and a redeploy.
+- [ ] **Add the AI providers to the privacy and cookie policies before Maya goes live** — Anthropic and ElevenLabs (processors, US-based, covered by the same IDTA statement), the assistant's storage and its cookies. Left off while Maya is off (owner's decision, 4 December 2026). `AGENT_LAUNCHER_PUBLIC` must not be flipped until this is done.
 
 ### Deployment
 
@@ -107,7 +109,7 @@ Both government APIs are applied for separately and neither is instant. Apply be
 - [ ] **Supabase CLI re-authentication** — `npx supabase db push` now fails with `AccessTokenRequiredError`, so `supabase/migrations/20261010000000_voice_transcript.sql` is written but **not applied**. The post-call webhook writes to `conversations.voice_transcript` and will fail until it is. Run `npx supabase login` (or set `SUPABASE_ACCESS_TOKEN`) then `npx supabase db push`.
 - [x] ~~ElevenLabs post-call webhook~~ — created in the dashboard, pointed at `/api/agent/webhook`. Only its signing secret is outstanding, above.
 - [ ] **Voice consent wording** — `components/agent/VoiceConsent.tsx` carries placeholder copy, marked on screen as "Draft wording, pending legal review". It must be replaced by the solicitor's text before launch, and the same wording added to the privacy and cookie policies.
-- [ ] **Voice legal review** — AI disclosure wording, recording consent wording, and transcript retention. The privacy and cookies pages now describe the assistant, the voice option, the processors (Anthropic and ElevenLabs) and the three cookies it sets; the consent panel copy in `components/agent/VoiceConsent.tsx` is marked on screen as draft. All of it goes to the same solicitor as the Phase A review, together, since the consent panel and the policy must say the same thing.
+- [ ] **Voice legal review** — AI disclosure wording, recording consent wording, and transcript retention. The privacy and cookies pages do not describe the assistant while she is off (see the item above, under Batch B); the consent panel copy in `components/agent/VoiceConsent.tsx` is marked on screen as draft. All of it goes to the same solicitor as the Phase A review, together, since the consent panel and the policy must say the same thing.
 
 ---
 

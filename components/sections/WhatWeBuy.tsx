@@ -6,7 +6,6 @@ import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/motion/Reveal";
 import { MODELS } from "@/config/models";
 import { TextLink } from "@/components/ui/TextLink";
-import { WHAT_WE_BUY } from "@/config/site";
 
 /**
  * The "any car" card leads and carries the most visual weight. The
@@ -26,7 +25,7 @@ export function WhatWeBuy() {
         eyebrow="What we buy"
         id="buy-heading"
         heading="Any make. Vans and motorbikes too."
-        intro={`As a guide, up to ${WHAT_WE_BUY.guide.maxAgeYears} years old, under ${WHAT_WE_BUY.guide.maxMileage.toLocaleString("en-GB")} miles and worth more than £${WHAT_WE_BUY.guide.minValuePounds.toLocaleString("en-GB")} — but tell us about yours whatever it is. Same final offer, same free collection, same payment before we take the car.`}
+        intro={`Tell us about yours, whatever it is. Same final offer, same free collection, same payment before we take the car.`}
       />
 
       <Reveal className="mt-10">
@@ -37,7 +36,7 @@ export function WhatWeBuy() {
                 Start with the registration
               </h3>
               <p className="mt-3 max-w-prose text-ink/75">
-                One field. We pull the car up from the DVLA record, and a
+                One field. We look up your car from its registration, and a
                 person prices it from there.
               </p>
               <p className="mt-4">

@@ -193,7 +193,7 @@ export function StepYou({
             className="mt-1 size-4 shrink-0 accent-oxblood"
           />
           <span>
-            Send me occasional updates on the market for cars like mine. This
+            Send me occasional updates on the market for vehicles like mine. This
             is separate from your enquiry — we contact you about your offer
             either way.
           </span>

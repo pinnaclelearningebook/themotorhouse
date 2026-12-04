@@ -72,7 +72,7 @@ export function Footer() {
   return (
     <footer className="on-ink border-t border-line-dark bg-ink py-16 text-paper md:py-20">
       <Container>
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-10">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.3fr] lg:gap-10">
           <div>
             <Logo />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-paper/60">
@@ -134,7 +134,7 @@ export function Footer() {
               <dl className="mt-5 space-y-1 text-caption text-paper/60">
                 {OPENING_HOURS.map((row) => (
                   <div key={row.label} className="flex justify-between gap-4">
-                    <dt>{row.label}</dt>
+                    <dt className="lg:whitespace-nowrap">{row.label}</dt>
                     <dd className="shrink-0 font-mono whitespace-nowrap">{row.display}</dd>
                   </div>
                 ))}

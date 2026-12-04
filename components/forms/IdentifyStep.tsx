@@ -169,8 +169,8 @@ export function IdentifyStep({
         Start with your registration
       </h2>
       <p className="mt-3 max-w-prose text-structure">
-        We will pull up your car from the DVLA record, so you are not
-        typing out what we can already look up.
+        We look up your vehicle from its registration, so you are not
+        typing out what we can already find.
       </p>
       <div className="mt-8">
         <PlateInput defaultValue={initialReg} />
@@ -180,7 +180,7 @@ export function IdentifyStep({
       </div>
       <div className="mt-8">
         <Button disabled={state.name === "looking"}>
-          {state.name === "looking" ? "Looking up your car…" : "Find my car"}
+          {state.name === "looking" ? "Looking up your vehicle…" : "Find my vehicle"}
         </Button>
       </div>
     </form>

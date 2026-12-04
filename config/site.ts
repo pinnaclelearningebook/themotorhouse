@@ -349,8 +349,14 @@ export const DOCUMENTS = [
 ] as const;
 
 /**
- * What we buy. The ages, mileage and value are a guide for sellers,
- * not limits: the form accepts any vehicle and never turns one away.
+ * What we buy. Public pages say "any make" and nothing more.
+ *
+ * The guide figures are the owner's sense of what suits us best, and
+ * are internal only (owner's decision, 4 December 2026): shown to staff
+ * on /admin/settings, never on a public page or by Maya.
+ * test/promises.test.ts fails the build if one reaches the public
+ * output. They are a guide, not limits: the form accepts any vehicle
+ * and never turns one away.
  */
 export const WHAT_WE_BUY = {
   summary: "Any make",

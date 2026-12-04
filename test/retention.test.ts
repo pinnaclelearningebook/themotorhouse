@@ -8,10 +8,11 @@ import { RETENTION } from "@/config/retention";
 /**
  * The retention rules, run against the real migrations in PGlite.
  *
- * Alex's periods (12 November 2026): bought cars 6 years for HMRC;
- * unsold enquiries lose their personal details after 12 months; voice
- * transcripts go after 90 days. The function is tested here at a fixed
- * "now" so every boundary is exact.
+ * Alex's periods (12 November 2026, settled 4 December 2026): bought
+ * cars are kept 6 years for HMRC and then deleted; unsold enquiries lose
+ * their personal details 12 months after their last activity; every
+ * transcript, voice or text, goes after 90 days. The function is tested
+ * here at a fixed "now" so every boundary is exact.
  *
  * The property that matters most is the one a deletion job can get
  * wrong silently: a car we bought is never touched before its six years
@@ -31,16 +32,18 @@ const LEAD = {
   boughtSevenYears: "10000000-0000-0000-0000-000000000004",
   collectedTwoYears: "10000000-0000-0000-0000-000000000005",
   activeSharing: "10000000-0000-0000-0000-000000000006",
+  boughtSevenYearsPhotos: "10000000-0000-0000-0000-000000000008",
 };
 const VEH = {
   oldUnsold: "20000000-0000-0000-0000-000000000001",
   shared: "20000000-0000-0000-0000-000000000002",
+  sold: "20000000-0000-0000-0000-000000000003",
 };
 
 async function run(dryRun: boolean) {
   const { rows } = await db.query<{ r: Record<string, unknown> }>(
     "select retention_apply($1, $2, $3, $4, $5) as r",
-    [dryRun, RETENTION.unsoldMonths, RETENTION.soldYears, RETENTION.recordingDays, NOW],
+    [dryRun, RETENTION.unsoldMonths, RETENTION.soldYears, RETENTION.transcriptDays, NOW],
   );
   return rows[0].r;
 }
@@ -58,7 +61,8 @@ beforeAll(async () => {
   await db.exec(`
     insert into vehicles (id, reg, make, model) values
       ('${VEH.oldUnsold}', 'OLD1AAA', 'LAND ROVER', 'DISCOVERY SPORT'),
-      ('${VEH.shared}',    'SHR1AAA', 'LEXUS', 'RX 450H');
+      ('${VEH.shared}',    'SHR1AAA', 'LEXUS', 'RX 450H'),
+      ('${VEH.sold}',      'SLD1AAA', 'LAND ROVER', 'DEFENDER');
   `);
   const insert = async (
     id: string,
@@ -85,7 +89,11 @@ beforeAll(async () => {
   await insert(LEAD.oldUnsold, "lost", 400, { vehicle: VEH.oldUnsold });
   await insert(LEAD.recentUnsold, "contacted", 200);
   await insert(LEAD.boughtFiveYears, "sold", 5 * 365, { soldOnDays: 5 * 365 - 30 });
-  await insert(LEAD.boughtSevenYears, "sold", 7 * 365, { soldOnDays: 7 * 365 - 30 });
+  await insert(LEAD.boughtSevenYears, "sold", 7 * 365, {
+    vehicle: VEH.sold,
+    soldOnDays: 7 * 365 - 30,
+  });
+  await insert(LEAD.boughtSevenYearsPhotos, "shipped", 7 * 365);
   await insert(LEAD.collectedTwoYears, "collected", 2 * 365);
   await insert(LEAD.activeSharing, "new", 10, { vehicle: VEH.shared });
   // The old unsold lead shares nothing; a second, old lead shares the
@@ -107,8 +115,16 @@ beforeAll(async () => {
     [LEAD.oldUnsold],
   );
   await db.query(
-    `insert into photos (lead_id, blob_url) values ($1, 'https://blob.example/old-1.jpg'), ($1, 'https://blob.example/old-2.jpg')`,
-    [LEAD.oldUnsold],
+    `insert into photos (lead_id, blob_url) values ($1, 'https://blob.example/old-1.jpg'), ($1, 'https://blob.example/old-2.jpg'), ($2, 'https://blob.example/sold-1.jpg')`,
+    [LEAD.oldUnsold, LEAD.boughtSevenYearsPhotos],
+  );
+  await db.query(
+    `insert into offers (lead_id, made_by, amount) values ($1, 'alex', 41000)`,
+    [LEAD.boughtSevenYears],
+  );
+  await db.query(
+    `insert into audit_log (actor, lead_id, action, after) values ('alex', $1, 'lead.note', '{"body":"Paid in full"}')`,
+    [LEAD.boughtSevenYears],
   );
   await db.query(
     `insert into conversations (lead_id, mode, started_at, transcript, voice_transcript, structured_notes) values
@@ -129,13 +145,17 @@ describe("a dry run", () => {
     expect(summary.dry_run).toBe(true);
     // old unsold + the old lead sharing a vehicle
     expect(summary.unsold_leads).toBe(2);
-    expect(summary.sold_leads).toBe(1);
-    expect(summary.photos).toBe(2);
-    expect(summary.voice_transcripts).toBe(1);
+    expect(summary.sold_leads).toBe(2);
+    expect(summary.sold_leads_deleted).toBe(0);
+    expect(summary.sold_leads_awaiting_photos).toBe(1);
+    expect(summary.photos).toBe(3);
+    // Voice and text alike: two on the live lead, one on the old one.
+    expect(summary.transcripts).toBe(3);
 
     const untouched = await lead(LEAD.oldUnsold);
     expect(untouched.name).toBe("Sam Seller");
     expect(untouched.redacted_at).toBeNull();
+    expect(await lead(LEAD.boughtSevenYears)).toBeDefined();
   });
 
   it("still writes its audit row", async () => {
@@ -204,9 +224,10 @@ describe("an enforcing run", () => {
   });
 
   it("returns the photo files for the caller to delete", async () => {
-    expect(summary.photo_urls).toEqual([
+    expect([...(summary.photo_urls as string[])].sort()).toEqual([
       "https://blob.example/old-1.jpg",
       "https://blob.example/old-2.jpg",
+      "https://blob.example/sold-1.jpg",
     ]);
   });
 
@@ -225,10 +246,31 @@ describe("an enforcing run", () => {
     }
   });
 
-  it("anonymises a bought car once it is past six years", async () => {
-    const row = await lead(LEAD.boughtSevenYears);
-    expect(row.name).toBeNull();
-    expect(row.redacted_at).not.toBeNull();
+  it("deletes a bought car once it is past six years", async () => {
+    expect(summary.sold_leads_deleted).toBe(1);
+    expect(await lead(LEAD.boughtSevenYears)).toBeUndefined();
+    const children = await db.query(
+      `select 1 from offers where lead_id = $1
+       union all select 1 from audit_log where lead_id = $1`,
+      [LEAD.boughtSevenYears],
+    );
+    expect(children.rows).toHaveLength(0);
+    // Its staff note is gone too, not left behind with a null lead_id.
+    const orphaned = await db.query(
+      "select 1 from audit_log where after->>'body' = 'Paid in full'",
+    );
+    expect(orphaned.rows).toHaveLength(0);
+    const vehicle = await db.query("select 1 from vehicles where id = $1", [VEH.sold]);
+    expect(vehicle.rows).toHaveLength(0);
+  });
+
+  it("keeps a bought car's record until its photos are gone", async () => {
+    // Deleting the row first would leave the file in storage with
+    // nothing pointing at it.
+    const row = await lead(LEAD.boughtSevenYearsPhotos);
+    expect(row).toBeDefined();
+    expect(row.name).toBe("Sam Seller");
+    expect(summary.sold_leads_awaiting_photos).toBe(1);
   });
 
   it("keeps a vehicle's registration while a live enquiry still uses it", async () => {
@@ -239,7 +281,7 @@ describe("an enforcing run", () => {
     expect(vehicle.rows[0].reg).toBe("SHR1AAA");
   });
 
-  it("clears voice transcripts over 90 days old, and only voice", async () => {
+  it("clears every transcript over 90 days old, voice and text", async () => {
     const convo = await db.query<{ mode: string; transcript: unknown; voice_transcript: unknown; structured_notes: unknown }>(
       "select mode, transcript, voice_transcript, structured_notes from conversations where lead_id = $1 order by mode",
       [LEAD.activeSharing],
@@ -250,15 +292,25 @@ describe("an enforcing run", () => {
     expect(voice?.voice_transcript).toBeNull();
     // The lead is live, so its notes stay; only the recording goes.
     expect(voice?.structured_notes).not.toBeNull();
-    expect(text?.transcript).not.toBeNull();
+    expect(text?.transcript).toBeNull();
+    expect(text?.structured_notes).not.toBeNull();
   });
 
-  it("finds nothing left on a second run, and logs that run too", async () => {
+  it("deletes the waiting bought car on the run after its photos go", async () => {
+    // What lib/retention.ts does with the URLs: file, then row.
+    await db.query("delete from photos where lead_id = $1", [LEAD.boughtSevenYearsPhotos]);
     const again = await run(false);
     expect(again.unsold_leads).toBe(0);
-    expect(again.sold_leads).toBe(0);
+    expect(again.sold_leads_deleted).toBe(1);
+    expect(await lead(LEAD.boughtSevenYearsPhotos)).toBeUndefined();
+  });
+
+  it("finds nothing left after that, and logs every run", async () => {
+    const last = await run(false);
+    expect(last.unsold_leads).toBe(0);
+    expect(last.sold_leads).toBe(0);
     const { rows } = await db.query("select 1 from audit_log where action = 'retention.run'");
-    expect(rows).toHaveLength(3);
+    expect(rows).toHaveLength(4);
   });
 });
 
@@ -284,11 +336,11 @@ describe("one source for the periods", () => {
     const privacy = readFileSync(join("app", "(site)", "privacy", "page.tsx"), "utf8");
     expect(job).toMatch(/RETENTION\.unsoldMonths/);
     expect(job).toMatch(/RETENTION\.soldYears/);
-    expect(job).toMatch(/RETENTION\.recordingDays/);
+    expect(job).toMatch(/RETENTION\.transcriptDays/);
     expect(privacy).toMatch(/RETENTION\.soldYears/);
     expect(privacy).toMatch(/RETENTION\.unsoldMonths/);
-    expect(privacy).toMatch(/RETENTION\.recordingDays/);
-    expect(RETENTION).toEqual({ soldYears: 6, unsoldMonths: 12, recordingDays: 90 });
+    expect(privacy).toMatch(/RETENTION\.transcriptDays/);
+    expect(RETENTION).toEqual({ soldYears: 6, unsoldMonths: 12, transcriptDays: 90 });
   });
 
   it("is a dry run unless RETENTION_ENFORCE is set", () => {

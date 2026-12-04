@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Banknote, Handshake, MapPin, ShieldCheck } from "lucide-react";
+import { Handshake, MapPin, ShieldCheck } from "lucide-react";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Card } from "@/components/ui/Card";
 import { IconList } from "@/components/ui/IconList";
@@ -15,7 +15,7 @@ import { TextLink } from "@/components/ui/TextLink";
 export const metadata: Metadata = {
   title: "About us",
   description:
-    "A car buying service that buys any make with its own money: one final offer, free collection across mainland Great Britain, and no fees.",
+    "A car buying service that buys any make: one final offer, free collection across mainland Great Britain, and no fees.",
   alternates: { canonical: "/about" },
 };
 
@@ -28,12 +28,6 @@ export const metadata: Metadata = {
  * buy. No founder names, bios, photographs, team or premises.
  */
 const principles = [
-  {
-    icon: Banknote,
-    title: "We buy with our own money",
-    detail:
-      "Not a marketplace, not a middleman passing your details to dealers. The offer comes from the person who pays it.",
-  },
   {
     icon: ShieldCheck,
     title: "One final offer",
@@ -61,7 +55,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About us"
         heading={`${SITE.name} buys cars. That is the whole business.`}
-        intro="Not as a marketplace, not as a middleman passing your details to dealers — we buy them ourselves, with our own money, for one final offer and no fees."
+        intro="Not as a marketplace, not as a middleman passing your details to dealers — we buy them ourselves, for one final offer and no fees."
         image={PHOTOGRAPHY.aboutRoad}
         crumbs={[{ name: "About", path: "/about" }]}
       />

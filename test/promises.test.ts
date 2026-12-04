@@ -297,3 +297,42 @@ describe("the 48-hour collection aim", () => {
     expect(collectionPromises("We aim to collect within 48 hours of you accepting.")).toHaveLength(0);
   });
 });
+
+/**
+ * The buying guide is internal (owner's decision, 4 December 2026).
+ *
+ * Public pages say "any make". The age, mileage and value figures in
+ * config/site.ts WHAT_WE_BUY.guide are shown to staff on
+ * /admin/settings and nowhere else — not on a page, in the FAQ schema,
+ * or in Maya's knowledge.
+ */
+describe("the internal buying guide", () => {
+  const ALLOWED = new Set([
+    join("config", "site.ts"),
+    join("app", "admin", "(workspace)", "settings", "page.tsx"),
+  ]);
+
+  it("is read only by config and the admin settings page", () => {
+    const files = SOURCE_DIRS.flatMap((d) =>
+      walk(d, (f) => SOURCE_EXT.has(extname(f))),
+    );
+    const readers = files.filter(
+      (f) => !ALLOWED.has(f) && /WHAT_WE_BUY|\.guide\.(?:maxAgeYears|maxMileage|minValuePounds)/.test(readFileSync(f, "utf8")),
+    );
+    expect(readers).toEqual([]);
+  });
+
+  it("never reaches a public page in the build", () => {
+    if (!existsSync(".next")) return;
+    const pages = walk(join(".next", "server", "app"), (f) => f.endsWith(".html"))
+      .filter((f) => !f.includes(`${join(".next", "server", "app", "admin")}`));
+    const hits: string[] = [];
+    for (const page of pages) {
+      const text = readFileSync(page, "utf8");
+      for (const figure of [/£3,000/, /150,000 miles/, /\b15 years old\b/]) {
+        if (figure.test(text)) hits.push(`${page}: ${figure}`);
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+});

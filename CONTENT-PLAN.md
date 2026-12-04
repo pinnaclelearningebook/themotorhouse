@@ -15,47 +15,50 @@ Branch `business-facts`, preview only. Every fact below came from the owner's br
 
 ### [NEEDS ALEX]
 
+Answered items are kept, struck through, with the date, so the reasoning survives.
+
 **Company and contact**
 
-1. ~~Confirm the company name stays.~~ **Approved 19 November 2026.** The production hold is lifted on this branch; the overseas point is covered by the new disclosure rule (CLAUDE.md section 11).
+1. ~~Confirm the company name stays.~~ **Approved 19 November 2026.**
 2. **Phone / WhatsApp number**, once decided.
 3. **ICO registration number**, once registered.
-4. **Name a privacy contact?** The brief says the data controller contact is Alex. The privacy page gives `privacy@selltothemotorhouse.co.uk` and no name, consistent with "no founder names" on the site. Say if Alex should be named.
+4. ~~Name a privacy contact?~~ **Answered 4 December 2026:** `privacy@selltothemotorhouse.co.uk` and the company. No person named.
 
-**How we buy — wording I had to choose**
+**How we buy**
 
-5. ~~"We book free collection within 48 hours."~~ **Answered 4 December 2026:** "We aim to collect within 48 hours of you accepting." Never promised. One config value, `PROMISES.collectionAim`, everywhere.
-6. ~~Who has to be at collection.~~ **Answered 4 December 2026:** the V5C keeper, with photo ID matching the V5C; payment only to the keeper's bank account; exceptions only by prior arrangement, no detail given. On how-it-works, the thank-you page, the FAQ, the terms and in Maya's knowledge.
-7. **Two unconfirmed lines removed:** "Collection itself usually takes under half an hour" and "If seven days is not long enough, tell us and we will look at it again". Neither was in the brief. Reinstate either if true.
-8. **"We pull the car up from the DVLA record"** (home, `/valuation` step 1). Not true today — there are no DVLA/DVSA keys in production, so every seller types the car in. Left as is because it becomes true the day the keys land; say if you want it softened until then.
-9. **"We buy with our own money"** (`/about`). Existing copy, unchanged. Confirm it still describes the trading structure.
-10. ~~Bank holidays — which calendar?~~ **Answered 4 December 2026:** England and Wales. In the hours line, the footer and Maya's prompt.
+5. ~~"We book free collection within 48 hours."~~ **Answered 4 December 2026:** "We aim to collect within 48 hours of you accepting." Never promised.
+6. ~~Who has to be at collection.~~ **Answered 4 December 2026:** the V5C keeper, with matching photo ID; paid only into the keeper's bank account; exceptions only by prior arrangement.
+7. ~~Two unconfirmed lines.~~ **Answered 4 December 2026:** leave both out ("collection takes under half an hour", "seven days can be extended").
+8. ~~"We pull the car up from the DVLA record".~~ **Answered 4 December 2026:** now "we look up your car from its registration" (home); the form says "vehicle".
+9. ~~"We buy with our own money".~~ **Answered 4 December 2026:** removed from `/about`, its hero and its description.
+10. ~~Bank holidays — which calendar?~~ **Answered 4 December 2026:** England and Wales.
+11. **Finance and the amount paid.** "The amount that lands in your account is the amount we agreed" now adds "minus any finance we settle with your lender for you" on how-it-works, the thank-you page and the FAQ (4 December 2026).
 
 **What we buy**
 
-11. **Vans and motorbikes go through the form, and nothing rejects them** (the reg check accepts any UK plate format; the vehicle type from DVLA is stored but never filtered on). But the form is worded for cars: "Is this your car?", "Tell us about the car", a condition area called *Interior*, and photo prompts for "the seats and the wheel" and "the back seats". All of those are optional, so nothing blocks a van or bike seller — they just read oddly. Vehicle-type-aware wording is a follow-up if you want it. **Not tested end to end** — staging is paused and there are no DVLA keys.
-12. **Guide figures on the page.** "Up to 15 years, under 150,000 miles, worth more than £3,000 — a guide, not a rule" is on `/`, the FAQ and Maya's knowledge. Confirm you are happy for £3,000 to be public.
+12. ~~Vans and motorbikes, form wording.~~ **Answered 4 December 2026:** the form's help text, hints, buttons and photo prompts say "vehicle" where it reads naturally; headings, titles and SEO copy keep "car". Photo prompts for "the seats and the wheel" and "the back seats" are unchanged and optional. Still not tested end to end with a van or bike registration — there are no DVLA keys yet.
+13. ~~Guide figures on the page.~~ **Answered 4 December 2026:** public pages say "any make". The 15-year, 150,000-mile and £3,000 figures are internal: shown on `/admin/settings`, gone from the home page, the FAQ (and its schema) and Maya's knowledge, and her guard no longer allows a pound figure.
 
-**Retention — choices made in the job, all in `config/retention.ts` / the migration**
+**Retention — all answered 4 December 2026, in `config/retention.ts` and migration `20261204090000`**
 
-13. **What counts as a "sold car" (6 years).** Implemented as any car we bought: status `collected`, `listed`, `shipped` or `sold`. A car that was `accepted` but never collected is treated as unsold (12 months). Confirm.
-14. **When the 12-month clock starts.** Implemented from the enquiry's *last activity*, not its first day, so a lead still being worked is not wiped. Confirm, or say "from the enquiry date".
-15. **"Postcode area."** Implemented strictly: the letters at the start (`SW` from `SW1A 1AA`). If you meant the outward code (`SW1A`), it is a one-line change.
-16. **After six years, a bought car is anonymised, not deleted** — the personal details go, the car, offer and sale figures stay. Confirm, or say "delete the whole record".
-17. **Text-chat transcripts** follow the enquiry's retention; only **voice** transcripts go at 90 days ("call/voice recordings"). Confirm.
-18. **When to switch it on.** The job runs daily as a dry run, reporting what it would delete and writing an `audit_log` row each time. It deletes nothing until `RETENTION_ENFORCE=true` is set in Vercel.
+14. ~~What counts as a sold car.~~ A lead whose status is purchased or completed: `collected`, `listed`, `shipped` or `sold`.
+15. ~~When the 12-month clock starts.~~ From the last activity on the lead.
+16. ~~"Postcode area".~~ The letters only, "SW" from "SW1A 1AA".
+17. ~~Anonymise or delete after six years.~~ **Delete.** The lead, its offers, checks, costs, conversations and audit rows, and its vehicle unless another lead uses it. Photos go first; the record on the next daily run.
+18. ~~Text-chat transcripts.~~ 90 days, the same as voice.
+19. **When to switch it on.** Production runs it daily as a **dry run** — it logs what it would delete and deletes nothing — until Alex says "switch on" at launch.
 
 **Legal (for the solicitor)**
 
-19. **No solicitor has reviewed the new privacy policy, terms or cookie policy.** Noted in PENDING-INFO.md.
-20. **International transfers.** Vercel functions run in the US (`iad1`), Supabase in Frankfurt, Resend is US-based. The privacy page states that data is processed "in the European Union and the United States" and stops there. The safeguard for each (UK adequacy regulations, the UK–US data bridge, the IDTA) is a legal judgement, so it is not on the page.
-21. **If Maya is switched on,** the privacy and cookie policies must first re-add Anthropic, ElevenLabs and the assistant's storage. They were removed because she is off.
+20. **No solicitor has reviewed the new privacy policy, terms or cookie policy.** Noted in PENDING-INFO.md.
+21. ~~International transfers.~~ **Answered 4 December 2026:** the privacy policy says transfers outside the UK, for example to US-based providers, are protected by the UK International Data Transfer Addendum to the Standard Contractual Clauses. Still worth the solicitor's eye.
+22. **If Maya is switched on,** the privacy and cookie policies must first add Anthropic, ElevenLabs and the assistant's storage. In PENDING-INFO.md.
 
 **Admin and alerts**
 
-22. **`target_models` in production.** Evoque and Velar are added to the seed (which only applies to a fresh database). Production's setting is unchanged — add them in `/admin/settings`, or tell me to. (Behaviour does not change either way: the matcher is a substring match, so "Range Rover" already catches both.)
-23. **SMS alerts.** Recommended provider: The SMS Works (3.1p + VAT per UK text, Nov 2026). To switch on: an account, the JSON Web Token as `SMS_API_KEY`, `SMS_PROVIDER=thesmsworks`, and the team's numbers in `OPERATOR_SMS_NUMBERS`. The text carries no seller data — just the contact method and an inbox link — because an SMS gateway is not on the privacy policy's list of who we share data with.
-24. **Team emails** for `OPERATOR_EMAILS`. The alert already goes to every address in it.
+23. ~~`target_models` in production.~~ **Answered 4 December 2026:** Evoque and Velar added, with an `audit_log` row.
+24. **SMS alerts.** Recommended provider: The SMS Works (3.1p + VAT per UK text, Nov 2026). To switch on: an account, the JSON Web Token as `SMS_API_KEY`, `SMS_PROVIDER=thesmsworks`, and the team's numbers in `OPERATOR_SMS_NUMBERS`.
+25. **Team emails** for `OPERATOR_EMAILS`. The alert already goes to every address in it.
 
 ### Found on the way, for the small-fixes session
 

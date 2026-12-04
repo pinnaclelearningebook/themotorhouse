@@ -103,7 +103,8 @@ export default function HowItWorksPage() {
           <p className="mt-7 max-w-prose text-lg leading-relaxed text-paper/90">
             No admin fee, no collection fee, no transfer fee. The offer we send
             is final, not a provisional figure to be talked down on the day,
-            and the amount that lands in your account is the amount we agreed.
+            and the amount that lands in your account is
+            the amount we agreed, minus any finance we settle with your lender for you.
           </p>
         </div>
       </Section>

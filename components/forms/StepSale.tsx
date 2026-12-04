@@ -43,7 +43,7 @@ export function StepSale({
     <div className="step-in">
       <h2 className="font-display text-display-3">About the sale</h2>
       <p className="mt-3 max-w-prose text-structure">
-        This is the part that decides how we handle your car, so it is
+        This is the part that decides how we handle your vehicle, so it is
         worth two minutes.
       </p>
 

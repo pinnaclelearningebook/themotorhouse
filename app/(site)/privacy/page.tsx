@@ -34,7 +34,7 @@ export default function PrivacyPage() {
   return (
     <LegalArticle
       title="Privacy policy"
-      updated="2026-11-12"
+      updated="2026-12-04"
       path="/privacy"
       labelledBy="privacy-heading"
     >
@@ -62,7 +62,8 @@ export default function PrivacyPage() {
         </p>
       )}
       <p>
-        For anything about your personal information, email{" "}
+        For anything about your personal information, contact{" "}
+        {identity ? COMPANY.registeredName : SITE.name} at{" "}
         <a href={`mailto:${CONTACT.privacyEmail}`}>{CONTACT.privacyEmail}</a>.
       </p>
 
@@ -160,25 +161,31 @@ export default function PrivacyPage() {
       </p>
       <p>
         Some of these providers process information outside the UK, including
-        in the European Union and the United States.
+        in the European Union and the United States. Where your information
+        is transferred outside the UK, for example to providers based in the
+        United States, it is protected by the UK International Data Transfer
+        Addendum to the European Commission&apos;s Standard Contractual
+        Clauses.
       </p>
 
       <h2>How long we keep it</h2>
       <ul>
         <li>
           <strong>If you sell us your car:</strong> {RETENTION.soldYears}{" "}
-          years, because HMRC requires us to keep those records.
+          years, because HMRC requires us to keep those records. Then we
+          delete the record.
         </li>
         <li>
           <strong>If you don&apos;t:</strong> we delete your personal details{" "}
-          {RETENTION.unsoldMonths} months after your enquiry. We keep only the
+          {RETENTION.unsoldMonths} months after the last activity on your
+          enquiry. We keep only the
           make, model, derivative, year, mileage and condition of the car, the
           offer we made, the date and the postcode area — nothing that
           identifies you.
         </li>
         <li>
-          <strong>Call and voice recordings:</strong> {RETENTION.recordingDays}{" "}
-          days.
+          <strong>Call and voice recordings, and chat transcripts:</strong>{" "}
+          {RETENTION.transcriptDays} days.
         </li>
       </ul>
       <p>

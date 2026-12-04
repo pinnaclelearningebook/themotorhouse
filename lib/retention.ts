@@ -7,13 +7,15 @@ import { RETENTION } from "@/config/retention";
  * The retention job, as the cron route and the tests call it.
  *
  * The decisions and the database changes happen in one Postgres
- * function, `retention_apply` (supabase/migrations/20261112090000), so
+ * function, `retention_apply` (supabase/migrations/20261204090000), so
  * a run either applies completely or not at all and the rules are
  * tested against the real migration in PGlite. What Postgres cannot do
  * is delete a file from Vercel Blob, so the function hands back the
  * photo URLs it found and this deletes them — files first, rows after,
  * so a failed delete leaves a row pointing at the file rather than a
- * file nothing points at.
+ * file nothing points at. A bought car past its six years is deleted
+ * only once its photos are gone, so its record goes on the run after
+ * its files do.
  *
  * **Dry run unless told otherwise.** `RETENTION_ENFORCE=true` in the
  * environment is the only thing that makes a scheduled run delete
@@ -25,10 +27,12 @@ import { RETENTION } from "@/config/retention";
 export interface RetentionSummary {
   dry_run: boolean;
   run_at: string;
-  cutoffs: { unsold: string; sold: string; voice: string };
+  cutoffs: { unsold: string; sold: string; transcripts: string };
   unsold_leads: number;
   sold_leads: number;
-  voice_transcripts: number;
+  sold_leads_deleted: number;
+  sold_leads_awaiting_photos: number;
+  transcripts: number;
   photos: number;
   photos_deleted?: number;
   photos_failed?: number;
@@ -47,7 +51,7 @@ export async function runRetention({
     dry_run: dryRun,
     unsold_months: RETENTION.unsoldMonths,
     sold_years: RETENTION.soldYears,
-    voice_days: RETENTION.recordingDays,
+    transcript_days: RETENTION.transcriptDays,
   });
   if (error) throw new Error(`retention_apply failed: ${error.message}`);
 

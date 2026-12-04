@@ -21,7 +21,6 @@ import {
   OFFER_CHANGE_REASONS,
   OPENING_HOURS_LINE,
   PROMISES,
-  WHAT_WE_BUY,
 } from "@/config/site";
 
 /** The reasons an offer can change, as one clause, from config/site.ts. */
@@ -167,7 +166,7 @@ export const FAQ: FaqEntry[] = [
     question: "Are there any fees?",
     group: "The offer",
     answer:
-      "No. No admin fee, no collection fee and no transfer fee. The amount we agree is the amount that lands in your account.",
+      "No. No admin fee, no collection fee and no transfer fee. The amount that lands in your account is the amount we agreed, minus any finance we settle with your lender for you.",
   },
   {
     question: "What are your opening hours?",
@@ -177,7 +176,7 @@ export const FAQ: FaqEntry[] = [
   {
     question: "What cars do you buy?",
     group: "Your car",
-    answer: `Any make. As a guide, cars up to ${WHAT_WE_BUY.guide.maxAgeYears} years old, with under ${WHAT_WE_BUY.guide.maxMileage.toLocaleString("en-GB")} miles and worth more than £${WHAT_WE_BUY.guide.minValuePounds.toLocaleString("en-GB")} suit us best — but that is a guide, not a rule, so tell us about yours whatever it is. Range Rovers and other Jaguar Land Rover models are especially welcome.`,
+    answer: `Any make, so tell us about yours whatever it is. Range Rovers and other Jaguar Land Rover models are especially welcome.`,
   },
   {
     question: "Do you buy vans and motorbikes?",
