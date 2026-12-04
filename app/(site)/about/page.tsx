@@ -76,7 +76,7 @@ export default function AboutPage() {
             the entire service.
           </p>
         </div>
-        <IconList entries={principles} className="mt-14" />
+        <IconList entries={principles} columns={3} className="mt-14" />
       </Section>
 
       <Section ground="ink" labelledBy="specialism-heading">
