@@ -602,7 +602,7 @@ function MoveDialog({
         )}
 
         <label className="mt-4 block text-caption text-structure" htmlFor="move-note">
-          Note{demand === "confirm" ? "" : " (optional)"}
+          Note (optional)
         </label>
         <textarea
           id="move-note"

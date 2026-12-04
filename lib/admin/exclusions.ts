@@ -45,7 +45,7 @@ export const TEST_REGISTRATIONS = ["TE57VOX"] as const;
  */
 interface Filterable {
   or: (filter: string) => Filterable;
-  not: (column: string, operator: string, value: string) => Filterable;
+  not: (column: string, operator: string, value: string | null) => Filterable;
   is: (column: string, value: null) => Filterable;
 }
 
@@ -56,4 +56,18 @@ export function excludeTestLeads<T>(query: T): T {
     // Anonymised by the retention job (lib/retention.ts): there is no
     // seller left to act on, only the car's details for the record.
     .is("redacted_at", null) as T;
+}
+
+/**
+ * What is not yet a lead.
+ *
+ * Every contact detail arrives at the form's last step, so a row whose
+ * form was never completed has nobody to ring (CLAUDE.md section 9). The
+ * inbox hides those behind "Show incomplete", the sidebar does not count
+ * them, and the pipeline board does not card them — one rule, here, so
+ * the three cannot disagree about what "incomplete" means. Owner's
+ * decision for the board, 4 December 2026.
+ */
+export function excludeIncomplete<T>(query: T): T {
+  return (query as Filterable).not("completed_at", "is", null) as T;
 }

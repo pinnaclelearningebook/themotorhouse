@@ -1,6 +1,6 @@
 import "server-only";
 import { db } from "@/lib/db";
-import { excludeTestLeads } from "@/lib/admin/exclusions";
+import { excludeIncomplete, excludeTestLeads } from "@/lib/admin/exclusions";
 import { normaliseReg } from "@/lib/reg";
 import type { ContactMethod } from "@/lib/validation";
 
@@ -215,7 +215,7 @@ export async function inboxPage(filters: InboxFilters): Promise<InboxPage> {
       ),
   );
 
-  if (!filters.incomplete) query = query.not("completed_at", "is", null);
+  if (!filters.incomplete) query = excludeIncomplete(query);
   if (filters.status) query = query.eq("status", filters.status);
   if (filters.method) query = query.eq("preferred_contact_method", filters.method);
   if (filters.from) query = query.gte("created_at", `${filters.from}T00:00:00Z`);

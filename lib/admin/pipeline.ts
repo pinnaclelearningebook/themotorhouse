@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "@/lib/db";
 import { carPnl, type CarPnl, type CostLine } from "@/lib/admin/pnl";
-import { excludeTestLeads } from "@/lib/admin/exclusions";
+import { excludeIncomplete, excludeTestLeads } from "@/lib/admin/exclusions";
 
 /**
  * The pipeline board.
@@ -85,13 +85,17 @@ interface LeadRow {
 export async function pipelineBoard(): Promise<PipelineBoard> {
   const boardStatuses = STAGES.flatMap((stage) => [...stage.statuses]);
 
+  // No incomplete rows: a card nobody can be rung about is not work
+  // on the board, the same rule the inbox applies.
   const { data: leads } = await excludeTestLeads(
-    db()
-      .from("leads")
-      .select(
-        "id, reg, name, status, sold_price, vehicle_id, channel_decided, channel_recommended, created_at, next_contact_date",
-      )
-      .in("status", boardStatuses),
+    excludeIncomplete(
+      db()
+        .from("leads")
+        .select(
+          "id, reg, name, status, sold_price, vehicle_id, channel_decided, channel_recommended, created_at, next_contact_date",
+        )
+        .in("status", boardStatuses),
+    ),
   )
     .order("updated_at", { ascending: false })
     .limit(400);

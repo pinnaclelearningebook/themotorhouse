@@ -1,6 +1,6 @@
 import "server-only";
 import { db } from "@/lib/db";
-import { excludeTestLeads } from "@/lib/admin/exclusions";
+import { excludeIncomplete, excludeTestLeads } from "@/lib/admin/exclusions";
 
 /**
  * The three numbers the sidebar badges.
@@ -38,12 +38,13 @@ export async function sidebarCounts(): Promise<SidebarCounts> {
   const [newLeads, overdueFollowUps, agentFlags] = await Promise.all([
     safe(() =>
       excludeTestLeads(
-        db()
-          .from("leads")
-          .select("id", { count: "exact", head: true })
-          // Incomplete rows have nobody to ring, so they are not work.
-          .not("completed_at", "is", null)
-          .eq("status", "new"),
+        // Incomplete rows have nobody to ring, so they are not work.
+        excludeIncomplete(
+          db()
+            .from("leads")
+            .select("id", { count: "exact", head: true })
+            .eq("status", "new"),
+        ),
       ),
     ),
     safe(() =>
