@@ -217,9 +217,11 @@ describe("incomplete leads", () => {
   it("are hidden from the inbox unless asked for", () => {
     // The filter moved into the query when the inbox became a table:
     // excluding them in Postgres rather than after the fetch is what
-    // makes the row count and the pagination agree.
+    // makes the row count and the pagination agree. Since 4 December
+    // 2026 it is the shared excludeIncomplete, which the board uses too
+    // (test/incomplete-leads.test.ts).
     const query = readFileSync("lib/admin/inbox-query.ts", "utf8");
-    expect(query).toMatch(/if \(!filters\.incomplete\) query = query\.not\("completed_at", "is", null\)/);
+    expect(query).toMatch(/if \(!filters\.incomplete\) query = excludeIncomplete\(query\)/);
     const table = readFileSync("components/admin/InboxTable.tsx", "utf8");
     expect(table).toMatch(/incomplete/);
   });
