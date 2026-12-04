@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useToast } from "@/components/admin/ui/Toast";
 import { titleCaseVehicle } from "@/lib/format";
@@ -100,6 +100,15 @@ export function PipelineBoard({
   /** Which column the phone is showing. */
   const [stage, setStage] = useState(initial[0]?.key ?? "");
   const liveRegion = useRef<HTMLParagraphElement>(null);
+  /** Where focus was when a dialog opened, so closing it can go back. */
+  const returnFocus = useRef<HTMLElement | null>(null);
+
+  const closeDialog = () => {
+    setPending(null);
+    // After React removes the dialog, not before: focusing the select
+    // while the dialog still traps Tab would be undone at once.
+    requestAnimationFrame(() => returnFocus.current?.focus());
+  };
 
   const all = initial.flatMap((column) => column.cards);
   const statusOf = (card: PipelineCard) => overrides[card.id] ?? card.status;
@@ -153,6 +162,8 @@ export function PipelineBoard({
       void commit(card, to);
       return;
     }
+    returnFocus.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setPending({ card, to, demand });
   }
 
@@ -284,10 +295,10 @@ export function PipelineBoard({
       {pending && (
         <MoveDialog
           pending={pending}
-          onCancel={() => setPending(null)}
+          onCancel={closeDialog}
           onConfirm={async (extra, offer) => {
             const { card, to } = pending;
-            setPending(null);
+            closeDialog();
             if (offer) {
               setBusy(card.id);
               const result = await recordOffer({ leadId: card.id, ...offer });
@@ -325,6 +336,10 @@ function CardBody({
 }) {
   const targets = targetsFor(status);
   const inStage = days(card.stageSince);
+  // The phone list and the desktop board are both in the DOM, so a card
+  // in the phone's current stage renders twice. One id would label the
+  // hidden copy and leave the visible select unnamed.
+  const selectId = `move-${draggable ? "board" : "list"}-${card.id}`;
 
   return (
     <div
@@ -363,11 +378,11 @@ function CardBody({
         * also the documentation.
         */}
       <div className="mt-3 flex gap-2">
-        <label className="sr-only" htmlFor={`move-${card.id}`}>
+        <label className="sr-only" htmlFor={selectId}>
           Move {card.reg} to
         </label>
         <select
-          id={`move-${card.id}`}
+          id={selectId}
           value=""
           disabled={busy || targets.length === 0}
           onChange={(event) => {
@@ -471,6 +486,44 @@ function MoveDialog({
   const [note, setNote] = useState("");
   const [amount, setAmount] = useState("");
   const name = `${card.reg} · ${vehicleName(card)}`;
+  const box = useRef<HTMLDivElement>(null);
+
+  // A real modal for a keyboard: Escape cancels, and Tab stays inside.
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCancel();
+        return;
+      }
+      if (event.key !== "Tab" || !box.current) return;
+      const focusable = Array.from(
+        box.current.querySelectorAll<HTMLElement>(
+          "input, textarea, select, button:not([disabled])",
+        ),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      // A radio group is one tab stop, whichever radio holds it.
+      const atStart =
+        active === first ||
+        (first instanceof HTMLInputElement &&
+          first.type === "radio" &&
+          active instanceof HTMLInputElement &&
+          active.name === first.name);
+      if (event.shiftKey && atStart) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onCancel]);
 
   const title =
     demand === "offer"
@@ -493,7 +546,7 @@ function MoveDialog({
       aria-modal="true"
       aria-label={title}
     >
-      <div className="w-full max-w-md rounded border border-line bg-paper p-5">
+      <div ref={box} className="w-full max-w-md rounded border border-line bg-paper p-5">
         <h2 className="font-display text-xl">{title}</h2>
         <p className="data-inline mt-1 text-caption text-structure">{name}</p>
 
