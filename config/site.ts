@@ -17,6 +17,16 @@ export const SITE = {
 } as const;
 
 /**
+ * The home page's title and description. Read by the root metadata and
+ * by the home page's WebPage schema, so the two cannot disagree.
+ */
+export const HOME_META = {
+  title: `${SITE.name} — a firm offer for your car`,
+  description:
+    "Any make, collected free in mainland Great Britain. One final offer within 2 hours during opening hours, no fees, and paid before we take the car.",
+} as const;
+
+/**
  * Absolute base URL, needed for canonicals, the sitemap and OG images.
  *
  * NEXT_PUBLIC_SITE_URL is the real domain, set in all three Vercel

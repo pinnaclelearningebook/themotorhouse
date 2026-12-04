@@ -5,6 +5,9 @@ import { PHOTOGRAPHY } from "@/config/photography";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { GuideCard } from "@/components/blog/GuideCard";
 import { PageHero } from "@/components/ui/PageHero";
+import { LastUpdated } from "@/components/seo/LastUpdated";
+import { TextLink } from "@/components/ui/TextLink";
+import { CATEGORY_UPDATED } from "@/config/page-dates";
 import {
   CATEGORIES,
   CATEGORY_DESCRIPTIONS,
@@ -63,7 +66,15 @@ export default async function CategoryPage({
             path: `/blog/category/${category}`,
           },
         ]}
-      />
+      >
+        <LastUpdated
+          path={`/blog/category/${category}`}
+          date={CATEGORY_UPDATED}
+          name={CATEGORY_LABELS[category]}
+          description={CATEGORY_DESCRIPTIONS[category]}
+          className="mt-7"
+        />
+      </PageHero>
 
       <Section ground="paper" labelledBy="category-list-heading">
         <h2 id="category-list-heading" className="sr-only">
@@ -76,6 +87,10 @@ export default async function CategoryPage({
             </li>
           ))}
         </ul>
+        <p className="mt-12 flex flex-wrap gap-x-8">
+          <TextLink href="/blog">Every guide</TextLink>
+          <TextLink href="/valuation">Ready to sell? Get my offer</TextLink>
+        </p>
       </Section>
 
       <CtaBand heading="Ready for your number?" />

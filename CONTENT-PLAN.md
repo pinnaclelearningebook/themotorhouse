@@ -1,5 +1,110 @@
 # Content plan
 
+## Step 4 — content depth (4 December 2026)
+
+Branch `content-depth`, preview only. Batch B business facts are used throughout. Not claimed anywhere, because none of it is true yet: a plate lookup that returns full model details (Car Analytics is not connected), a phone or WhatsApp number, drop-off, reviews, statistics, or how long we have traded.
+
+**Status at the start.** SEO Phase 2 (model page upgrades, `/sell-my-range-rover-sport`, `/sell-my-discovery`, the V5C guide and five more guides) had **not been started**. All of it is done in this branch.
+
+**Rules every page now meets** (checked by `test/content-depth.test.ts` against the build): at least 400 words in `<main>` except `/cookies` and the guide category pages; every FAQPage answer appears on the page word for word; a visible "Last updated" date in UK format that matches `dateModified` in the schema; one `h1`; a link to `/valuation` inside `<main>`. Titles ≤60 and descriptions ≤155 were already tested in `test/seo.test.ts`.
+
+### Every public page
+
+Word counts are the text inside `<main>`, measured on a production build. "Thin sections" are sections of under 45 words before the pass; most were CTA bands and sibling links, which are short by design and were left alone.
+
+| Page | Words before | Words after | Thin sections before | Main question | What was added |
+|---|---|---|---|---|---|
+| `/` | 963 | 991 | Hero (headline + one line); (no heading); Ready when you are. | How do I sell my car, and why you? | Last updated line + WebPage schema; four home-only questions with answers and FAQPage schema (how to sell, which vehicles, finance, what to have ready), each linked to its guide; description cut to 146 |
+| `/valuation` | 171 | 688 | none | How do I get an offer for my car? | What the form asks, step by step; what happens after you send it (the eight steps); four questions with FAQPage schema (valuation vs offer, cost, when the offer can change, why the phone number); Last updated |
+| `/export` | 544 | 564 | Find out what yours is worth. | Why can you pay more for some cars? | Last updated; link to /valuation for any other make |
+| `/how-it-works` | 576 | 867 | Eight steps, written down before y; One final offer, and no fees. | How does selling my car to you work? | Six process questions with FAQPage schema (timescale as our aim, finance, payment, DVLA, collection area, lost V5C), each linked to its guide; documents guide link; Last updated |
+| `/faq` | 1086 | 1357 | Straight answers, including the aw; Ready for your number? | What do people ask before selling to you? | Four new answers (valuation vs offer, obligation, how we contact you, someone else selling); vans and motorbikes and V5C answers expanded; links to eight guides; Last updated |
+| `/about` | 377 | 728 | The Motor House buys cars. That is; (no heading); See what we would pay for yours. | Who are The Motor House? | Company card (registered name, number, office, email, hours); four questions with FAQPage schema; links to how-it-works and /valuation; Last updated |
+| `/blog` | 537 | 969 | Advice for people selling a car; Or skip the reading and get your n | Where do I find advice on selling a car? | Ten new guides listed; Last updated; /valuation link |
+| `/privacy` | 739 | 743 | Privacy policy | How do you use my data? | Last updated in UK format with WebPage schema; /valuation link |
+| `/terms` | 574 | 578 | Terms of service | What are the terms of sale? | As privacy |
+| `/cookies` | 241 | 245 | Cookie policy | Which cookies do you set? | As privacy. Short by design (exempt from the floor) |
+| `/sell-my-range-rover` | 847 | 1449 | We also buy; One registration is all we need to | How do I sell my Range Rover? | Generations table, what affects value, what buyers check by engine/year, what we need from you, sources under each section, Last updated |
+| `/sell-my-range-rover-sport` | new | 1252 | none | How do I sell my Range Rover Sport? | New page. Generations table, what affects value, what buyers check by engine/year, what we need from you, sources under each section, Last updated |
+| `/sell-my-range-rover-evoque` | 747 | 1246 | We also buy; One registration is all we need to | How do I sell my Range Rover Evoque? | Generations table, what affects value, what buyers check by engine/year, what we need from you, sources under each section, Last updated |
+| `/sell-my-range-rover-velar` | 710 | 1222 | Where the number gets stronger; We also buy; One registration is all we need to | How do I sell my Range Rover Velar? | Generations table, what affects value, what buyers check by engine/year, what we need from you, sources under each section, Last updated |
+| `/sell-my-discovery` | new | 1055 | none | How do I sell my Land Rover Discovery? | New page. Generations table, what affects value, what buyers check by engine/year, what we need from you, sources under each section, Last updated |
+| `/sell-my-discovery-sport` | 715 | 1186 | We also buy; One registration is all we need to | How do I sell my Discovery Sport? | Generations table, what affects value, what buyers check by engine/year, what we need from you, sources under each section, Last updated |
+| `/sell-my-land-rover-defender` | 759 | 1257 | We also buy; One registration is all we need to | How do I sell my Land Rover Defender? | Generations table, what affects value, what buyers check by engine/year, what we need from you, sources under each section, Last updated |
+| `/sell-my-lexus` | 734 | 1341 | We also buy; One registration is all we need to | How do I sell my Lexus? | Generations table, what affects value, what buyers check by engine/year, what we need from you, sources under each section, Last updated |
+| `/sell-my-mercedes-gle` | 684 | 1212 | We also buy; One registration is all we need to | How do I sell my Mercedes GLE? | Generations table, what affects value, what buyers check by engine/year, what we need from you, sources under each section, Last updated |
+| `/blog/getting-paid-safely-when-you-sell-your-car` | new | 708 | none | How to get paid safely when you sell your car | New guide |
+| `/blog/selling-a-car-that-failed-its-mot` | new | 777 | none | Can you sell a car that has failed its MOT? | New guide |
+| `/blog/selling-a-high-mileage-car` | new | 664 | none | Selling a high-mileage car | New guide |
+| `/blog/selling-a-motorbike` | new | 622 | none | Sell my motorbike: how it works with us | New guide |
+| `/blog/selling-a-non-runner` | new | 658 | none | Can you sell a car that does not run? | New guide |
+| `/blog/selling-a-van` | new | 659 | none | Sell my van: how it works with us | New guide |
+| `/blog/selling-an-imported-car` | new | 669 | none | Selling an imported car in the UK | New guide |
+| `/blog/telling-the-dvla-you-have-sold-your-car` | new | 769 | none | How to tell the DVLA you have sold your car | New guide |
+| `/blog/what-affects-your-cars-value` | new | 765 | none | What affects your car's value when you sell it? | New guide |
+| `/blog/what-is-a-v5c-and-what-if-you-have-lost-it` | new | 808 | none | What is a V5C, and what if I've lost it? | New guide |
+| `/blog/evoque-velar-or-discovery-sport-which-holds-value-best` | 1301 | 1315 | Selling one of these?; When you are ready, we will give y | Evoque vs Velar vs Discovery Sport: resale value | Published/updated dates in UK format; offer-change wording corrected where it said the offer never changes |
+| `/blog/getting-your-car-ready-to-sell` | 1482 | 2006 | Getting your car ready to sell: wh; Selling one of these?; When you are ready, we will give y | Getting your car ready to sell: what adds value | Expanded (see below) |
+| `/blog/how-car-buying-services-calculate-an-offer` | 1332 | 1353 | How car buying services calculate ; Selling one of these?; When you are ready, we will give y | How car buying services calculate an offer | Published/updated dates in UK format; offer-change wording corrected where it said the offer never changes |
+| `/blog/how-much-is-my-range-rover-worth` | 1678 | 1691 | How much is my Range Rover worth i; Selling one of these?; When you are ready, we will give y | How much is my Range Rover worth in 2026? | Published/updated dates in UK format; offer-change wording corrected where it said the offer never changes |
+| `/blog/private-sale-vs-part-exchange-vs-car-buying-service` | 1404 | 1730 | Private sale, part-exchange or a b; Selling one of these?; When you are ready, we will give y | Private sale vs part-exchange vs buying service | Expanded (see below) |
+| `/blog/range-rover-sport-buyers-guide` | 1349 | 1368 | Range Rover Sport buyer's guide: w; Selling one of these?; When you are ready, we will give y | Range Rover Sport buyer's guide: what affects resale value | Published/updated dates in UK format; offer-change wording corrected where it said the offer never changes |
+| `/blog/selling-a-car-with-outstanding-finance` | 1477 | 1697 | Selling one of these?; When you are ready, we will give y | Selling a car with outstanding finance in the UK | Expanded (see below) |
+| `/blog/selling-a-defender` | 1493 | 1507 | Selling a Defender: why demand for; Selling one of these?; When you are ready, we will give y | Selling a Defender: why demand for this one is different | Published/updated dates in UK format; offer-change wording corrected where it said the offer never changes |
+| `/blog/what-documents-you-need-to-sell-your-car` | 1466 | 1789 | Selling one of these?; When you are ready, we will give y | What documents you need to sell your car in the UK | Expanded (see below) |
+| `/blog/what-is-a-category-n-write-off` | 1639 | 1905 | What is a Category N write-off, an; Selling one of these?; When you are ready, we will give y | What is a Category N write-off? Effect on value | Expanded (see below) |
+| `/blog/why-range-rover-values-have-fallen` | 1653 | 1668 | Why Range Rover values fell, and w; Selling one of these?; When you are ready, we will give y | Why Range Rover values fell, and what has changed since | Published/updated dates in UK format; offer-change wording corrected where it said the offer never changes |
+| `/blog/why-uk-cars-are-exported` | 1420 | 1435 | Selling one of these?; When you are ready, we will give y | Why UK cars get exported, and what you get paid | Published/updated dates in UK format; offer-change wording corrected where it said the offer never changes |
+| `/blog/category/valuations` | 124 | 211 | Valuations; Ready for your number? | Category listing | Last updated; /valuation link. Exempt from the floor |
+| `/blog/category/selling-guides` | 211 | 566 | Selling guides; Ready for your number? | Category listing | Last updated; /valuation link. Exempt from the floor |
+| `/blog/category/model-guides` | 169 | 179 | Model guides; Ready for your number? | Category listing | Last updated; /valuation link. Exempt from the floor |
+| `/blog/category/market-insight` | 131 | 141 | Market insight; Ready for your number? | Category listing | Last updated; /valuation link. Exempt from the floor |
+| `/blog/category/ownership` | 82 | 93 | Ownership; Ownership guides; Ready for your number? | Category listing | Last updated; /valuation link. Exempt from the floor |
+
+### New pages
+
+- `/sell-my-range-rover-sport`, `/sell-my-discovery`
+- `/blog/what-is-a-v5c-and-what-if-you-have-lost-it`
+- `/blog/telling-the-dvla-you-have-sold-your-car`
+- `/blog/selling-a-car-that-failed-its-mot`
+- `/blog/getting-paid-safely-when-you-sell-your-car`
+- `/blog/selling-an-imported-car`
+- `/blog/selling-a-high-mileage-car`
+- `/blog/what-affects-your-cars-value`
+- `/blog/selling-a-non-runner`
+- `/blog/selling-a-van`
+- `/blog/selling-a-motorbike`
+
+All in the sitemap. The two model pages are in the header mega-menu, the footer, the home "what we buy" grid and `/export`, because all four read `config/models.ts`. The guides are linked from the blog index, their categories, the FAQ, how-it-works, the home questions and each other.
+
+### Guides expanded
+
+Each now answers its question in the first two sentences.
+
+- **Outstanding finance:** how settlement works with us, the shortfall rule, the seven-working-day settlement figure (SI 1983/1564).
+- **Documents:** our real list from `config/site.ts`, the keeper rule, the Lexus warranty correction.
+- **Private sale vs part-exchange vs a buying service:** we do not offer part-exchange, said plainly; what the law asks of a private seller (Sale of Goods Act 1979 ss.12–14); the five reasons an offer can change, replacing "do not change on collection".
+- **Getting your car ready:** how to photograph it (the form's own shot list), how to describe it, what to declare and why.
+- **Category N:** our policy (Category N yes, Category S no) and GOV.UK on what each category means for the logbook.
+- **Corrected, not expanded:** "how buying services calculate an offer" and "how much is my Range Rover worth" both said our offers "do not change on collection". They now point to the five reasons.
+
+### Step 4 — [NEEDS ALEX]
+
+1. **"Doesn't change" against the five reasons.** The home headline ("a firm offer that doesn't change"), the assurance strip ("It only changes if the car is not as described") and the panel beside the form ("only changes at collection if the vehicle is not as you described it") were all approved earlier. The fifth published reason, the HPI check flagging something, is not about the description. Guides and new copy now give the five reasons exactly. The three approved lines are unchanged and need your call.
+2. **Range Rover Sport.** It has its own page, marked "actively looking for", with the same export note as the Range Rover, because the Range Rover page used to cover it. Confirm it is a target. If it is, should "Range Rover Sport" go into `TARGET_MODELS` for the decision engine?
+3. **Discovery (the full-size one).** It has a page with no export section and is not on the "actively looking for" list. Confirm, or tell us it is a target.
+4. **The form asks "Would you consider a part-exchange?"** But the FAQ and the comparison guide say we do not offer part-exchange. Should the question be dropped or reworded?
+5. **A keeper that is a company.** The van guide says a company-registered van is an exception to arrange before collection, which is what `KEEPER_AT_COLLECTION` allows. How does it actually work?
+6. **Non-runners.** The guide says "case by case", as briefed. Can collection take a car that does not drive? The guide makes no promise either way.
+7. **Em dashes.** New copy avoids them. The existing site uses them widely, in headings, FAQ answers and older guides. Do you want a sweep?
+8. **Recall references** cite UK motoring publications and send readers to GOV.UK's recall checker. No recall count is stated beyond what a source supports.
+
+### Found on the way
+
+- The ABI salvage-code PDF linked from the Category N guide returns a Cloudflare bot check to automated requests, so it cannot be verified from here (it was logged as a 404 on 31 October). The guide now also cites GOV.UK for the categories, so the claim stands without it.
+- The Citizens Advice private-seller page has been withdrawn (404). The comparison guide cites the Sale of Goods Act on legislation.gov.uk instead.
+
+
 ## Batch B — business facts from Alex (12 November 2026)
 
 Branch `business-facts`, preview only. Every fact below came from the owner's brief; anything the brief did not settle is in **[NEEDS ALEX]**, not on the page.

@@ -38,3 +38,12 @@ export function Paragraphs({
     </>
   );
 }
+
+/**
+ * The same copy with the [[...]] markers removed, for places that take
+ * plain text: the FAQPage schema, which has to read word for word what
+ * the visible answer reads.
+ */
+export function plainCopy(text: string): string {
+  return text.replace(/\[\[([^\]]+)\]\]/g, "$1");
+}

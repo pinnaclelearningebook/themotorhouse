@@ -22,7 +22,7 @@ export default function CookiesPage() {
   return (
     <LegalArticle
       title="Cookie policy"
-      updated="2026-11-12"
+      description={metadata.description as string}
       path="/cookies"
       labelledBy="cookies-heading"
     >

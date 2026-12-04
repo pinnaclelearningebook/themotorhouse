@@ -42,6 +42,8 @@ These block a public launch regardless of what gets built afterwards.
 
 ### Decisions that change what gets built
 
+- [ ] **Content-depth decisions for Alex (4 December 2026)** — the list is in CONTENT-PLAN.md under "Step 4 — [NEEDS ALEX]": the hero and assurance-strip wording against the five change reasons, whether the Range Rover Sport is a target, whether the Discovery is, the part-exchange question on the form, company-registered keepers, non-runner collection.
+
 - [x] ~~Do we accept part-exchange, or purchase only?~~ — no part-exchange (12 November 2026, Batch B). Published in the FAQ.
 - [x] ~~Do we buy non-runners and Category N/S cars?~~ — non-runners case by case; Category N yes, Category S no (12 November 2026, Batch B). Published in the FAQ.
 - [x] ~~Is the two-hour response promise realistic seven days a week?~~ — qualified by opening hours everywhere: Mon–Fri 8am–8pm, Sat 9am–6pm, Sun and bank holidays 10am–4pm (12 November 2026, Batch B). `test/promises.test.ts` fails the build on an unqualified two-hour promise.

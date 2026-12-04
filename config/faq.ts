@@ -79,6 +79,24 @@ export const FAQ: FaqEntry[] = [
       `${PROMISES.offerValidDays} days from the date we send it, as long as the mileage and the car\'s condition stay as you described them.`,
   },
   {
+    question: "Is your offer a valuation?",
+    group: "The offer",
+    answer:
+      "No. A valuation is an estimate of what a car might fetch. Ours is an offer to buy it: one final figure, from a person, that we pay if the car is as you described it.",
+  },
+  {
+    question: "Do I have to accept the offer?",
+    group: "The offer",
+    answer:
+      `No. There is no obligation, and nothing to pay if you say no. The offer stands for ${PROMISES.offerValidDays} days, so you have time to compare it.`,
+  },
+  {
+    question: "How will you contact me with the offer?",
+    group: "The offer",
+    answer:
+      "The way you choose at the end of the form: a phone call, WhatsApp, a text message or an email. We ask for a phone number whichever you pick, so we can always reach you with your offer.",
+  },
+  {
     question: "How is the offer calculated?",
     group: "The offer",
     answer:
@@ -181,19 +199,26 @@ export const FAQ: FaqEntry[] = [
   {
     question: "Do you buy vans and motorbikes?",
     group: "Your car",
-    answer: "Yes, both.",
+    answer:
+      `Yes, both, on the same terms as a car: one final offer, free collection anywhere in ${PROMISES.collectionArea} and no fees.`,
   },
   {
     question: "Can I sell my car without the V5C?",
     group: "Your car",
     answer:
-      "No. We need the V5C logbook in your name, matching your photo ID.",
+      "No. We need the V5C logbook in your name, matching your photo ID. If yours is lost, apply to the DVLA for a replacement before collection.",
   },
   {
     question: "Do you buy imported or modified cars, or cars without an MOT?",
     group: "Your car",
     answer:
       "Case by case. Tell us what you have, including what has been changed and when the MOT ran out, and we will look at it.",
+  },
+  {
+    question: "Can someone else sell the car for me?",
+    group: "Collection and payment",
+    answer:
+      `Only by prior arrangement. ${KEEPER_AT_COLLECTION.join(". ")}.`,
   },
   {
     question: "What happens at collection?",

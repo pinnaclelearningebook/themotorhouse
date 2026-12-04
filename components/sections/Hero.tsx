@@ -3,7 +3,9 @@ import { PlateForm } from "@/components/ui/PlateForm";
 import { Photo } from "@/components/ui/Photo";
 import { HeroHeadline } from "@/components/sections/HeroHeadline";
 import { PHOTOGRAPHY } from "@/config/photography";
-import { PROMISES } from "@/config/site";
+import { HOME_META, PROMISES } from "@/config/site";
+import { pageUpdated } from "@/config/page-dates";
+import { LastUpdated } from "@/components/seo/LastUpdated";
 
 /**
  * The home hero.
@@ -65,6 +67,13 @@ export function Hero() {
           <div className="rise-in-solid mt-9" style={{ animationDelay: "340ms" }}>
             <PlateForm id="hero-reg" />
           </div>
+          <LastUpdated
+            path="/"
+            date={pageUpdated("/")}
+            name={HOME_META.title}
+            description={HOME_META.description}
+            className="mt-8"
+          />
         </div>
       </Container>
     </section>

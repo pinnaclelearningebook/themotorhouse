@@ -34,7 +34,7 @@ export default function TermsPage() {
   return (
     <LegalArticle
       title="Terms of service"
-      updated="2026-11-12"
+      description={metadata.description as string}
       path="/terms"
       labelledBy="terms-heading"
     >

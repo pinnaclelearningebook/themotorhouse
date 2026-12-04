@@ -10,11 +10,16 @@ import { MODELS } from "@/config/models";
 import { PHOTOGRAPHY } from "@/config/photography";
 import { EXPORT_MARKET } from "@/config/site";
 import { TextLink } from "@/components/ui/TextLink";
+import { LastUpdated } from "@/components/seo/LastUpdated";
+import { pageUpdated } from "@/config/page-dates";
+
+const TITLE = "Why we pay more for some cars";
+const DESCRIPTION =
+  "We supply buyers in Cyprus, where traffic drives on the left and UK right-hand-drive cars are the standard. That is why some of our offers are stronger.";
 
 export const metadata: Metadata = {
-  title: "Why we pay more for some cars",
-  description:
-    "We supply buyers in Cyprus, where traffic drives on the left and UK right-hand-drive cars are the standard. That is why some of our offers are stronger.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/export" },
 };
 
@@ -28,7 +33,15 @@ export default function ExportPage() {
         image={PHOTOGRAPHY.exportCoast}
         id="export-heading"
         crumbs={[{ name: "Why we pay more", path: "/export" }]}
-      />
+      >
+        <LastUpdated
+          path="/export"
+          date={pageUpdated("/export")}
+          name={TITLE}
+          description={DESCRIPTION}
+          className="mt-7"
+        />
+      </PageHero>
 
       <Section ground="paper" labelledBy="cyprus-heading">
         <SectionHeader
@@ -162,6 +175,11 @@ export default function ExportPage() {
             </Card>
           ))}
         </ul>
+        <p className="mt-10">
+          <TextLink href="/valuation">
+            Any other make or model: start with the registration
+          </TextLink>
+        </p>
       </Section>
 
       {/*

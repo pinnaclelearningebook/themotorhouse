@@ -73,9 +73,17 @@ describe("the published FAQ", () => {
     expect(page).not.toMatch(/\bFAQ\.filter\(/);
     expect(page).not.toMatch(/AwaitingInfo/);
 
+    // Since 4 December 2026 the home teaser asks its own questions and
+    // emits its own FAQPage schema, so it must not repeat one of these:
+    // the same question published as two FAQPage answers on two pages
+    // is the duplication the teaser used to avoid by emitting none.
     const teaser = read("components/sections/FaqTeaser.tsx");
-    expect(teaser).toMatch(/PUBLISHED_FAQ/);
-    expect(teaser).not.toMatch(/\bFAQ\.filter\(/);
+    const teaserQuestions = [...teaser.matchAll(/question: "([^"]+)"/g)].map((m) => m[1]);
+    expect(teaserQuestions.length).toBeGreaterThan(0);
+    const published = new Set(PUBLISHED_FAQ.map((entry) => entry.question));
+    for (const question of teaserQuestions) {
+      expect(published.has(question), `"${question}" is on /faq too`).toBe(false);
+    }
   });
 
   it("publishes exactly the answered entries, so a null answer stays hidden", () => {
