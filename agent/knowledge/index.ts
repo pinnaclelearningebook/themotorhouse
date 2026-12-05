@@ -6,6 +6,7 @@ import {
   OPENING_HOURS_LINE,
   PROMISES,
   SITE,
+  SPECIAL_CASES,
 } from "@/config/site";
 
 /**
@@ -81,7 +82,7 @@ function scopePage(): KnowledgePage {
     body: [
       `${SITE.name} buys any make — cars, vans and motorbikes — collected anywhere in ${PROMISES.collectionArea}.`,
       "There is no age, mileage or value cut-off on the site; the form takes any vehicle.",
-      "Category N, yes. Category S, no. Non-runners case by case. No part-exchange. We need the V5C.",
+      `Category N, yes. Category S, no. Non-runners case by case. ${SPECIAL_CASES.nonRunner}. ${SPECIAL_CASES.companyKeeper}. No part-exchange. We need the V5C.`,
       "",
       `Some cars are in demand in ${EXPORT_MARKET}, which drives on the left like the UK. That demand is why offers on certain young premium SUVs can beat a general buyer's.`,
     ].join("\n"),

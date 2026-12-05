@@ -89,7 +89,7 @@ const NO_EMAIL_CARDS = [
   {
     icon: ShieldCheck,
     title: "One final offer, no fees",
-    body: "It only changes at collection if the car is not as you described it. The amount that lands in your account is the amount we agreed, minus any finance we settle with your lender for you.",
+    body: `${PROMISES.offerHolds}. The amount that lands in your account is the amount we agreed, minus any finance we settle with your lender for you.`,
   },
   {
     icon: Camera,

@@ -51,7 +51,6 @@ const EMPTY_SALE: SaleDetails = {
   timeline: "",
   financeOutstanding: "",
   settlementKnown: "",
-  partExchangeInterest: "",
   fairPrice: "",
   othersApproached: "",
 };
@@ -189,7 +188,7 @@ export function ValuationFormV2({
   function leaveSale() {
     const read = readFields([
       "timeline", "reasonForSale", "financeOutstanding", "settlementKnown",
-      "partExchangeInterest", "fairPrice", "othersApproached",
+      "fairPrice", "othersApproached",
     ]);
     const next = { ...sale, ...read } as SaleDetails;
     setSale(next);
@@ -206,9 +205,6 @@ export function ValuationFormV2({
         financeOutstanding: next.financeOutstanding || null,
         settlementKnown: next.settlementKnown
           ? next.settlementKnown === "yes"
-          : null,
-        partExchangeInterest: next.partExchangeInterest
-          ? next.partExchangeInterest === "yes"
           : null,
         fairPrice: next.fairPrice || null,
         othersApproached: next.othersApproached || null,

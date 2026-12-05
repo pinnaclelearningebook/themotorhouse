@@ -1,10 +1,14 @@
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { LastUpdated } from "@/components/seo/LastUpdated";
+import { pageUpdated } from "@/config/page-dates";
+import { TextLink } from "@/components/ui/TextLink";
 
 /**
  * Shared shell for the legal pages: one measure, consistent heading
- * rhythm, a visible last-updated date in mono per the data-type rule.
+ * rhythm, a visible last-updated date in mono per the data-type rule, read
+ * from config/page-dates.ts so the sitemap and the schema agree with it.
  *
  * It opens on an ink banner like every other inner page rather than a
  * heading on paper. There is no photograph behind it — a privacy
@@ -13,13 +17,14 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
  */
 export function LegalArticle({
   title,
-  updated,
+  description,
   children,
   labelledBy,
   path,
 }: {
   title: string;
-  updated: string;
+  /** The page's meta description, repeated in its WebPage schema. */
+  description: string;
   children: React.ReactNode;
   labelledBy: string;
   /** This page's own path, for the breadcrumb trail. */
@@ -46,15 +51,22 @@ export function LegalArticle({
             >
               {title}
             </h1>
-            <p className="mt-6 text-sm text-paper/70">
-              Last updated <span className="font-mono">{updated}</span>
-            </p>
+            <LastUpdated
+              path={path}
+              date={pageUpdated(path)}
+              name={title}
+              description={description}
+              className="mt-6"
+            />
           </div>
         </Container>
       </section>
 
       <Section ground="paper">
         <article className="legal-prose max-w-2xl">{children}</article>
+        <p className="mt-12 max-w-2xl border-t border-line pt-6">
+          <TextLink href="/valuation">Get my offer</TextLink>
+        </p>
       </Section>
     </main>
   );

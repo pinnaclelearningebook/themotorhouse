@@ -3,7 +3,9 @@ import { PlateForm } from "@/components/ui/PlateForm";
 import { Photo } from "@/components/ui/Photo";
 import { HeroHeadline } from "@/components/sections/HeroHeadline";
 import { PHOTOGRAPHY } from "@/config/photography";
-import { PROMISES } from "@/config/site";
+import { HOME_META, PROMISES } from "@/config/site";
+import { pageUpdated } from "@/config/page-dates";
+import { LastUpdated } from "@/components/seo/LastUpdated";
 
 /**
  * The home hero.
@@ -47,9 +49,9 @@ export function Hero() {
           <HeroHeadline
             id="hero-heading"
             lines={[
-              "Sell your car for a",
-              "firm offer that",
-              "doesn't change.",
+              "Sell your car for",
+              "one firm offer,",
+              "from a person.",
             ]}
             className="mt-5 font-display text-[2rem] leading-[1.06] tracking-[-0.02em] sm:text-[2.75rem] lg:text-display-2"
           />
@@ -60,11 +62,18 @@ export function Hero() {
             Tell us the registration. One final offer{" "}
             {PROMISES.offerWindow}, free collection anywhere in{" "}
             {PROMISES.collectionArea}, and paid by bank transfer before we
-            take the car.
+            take the car. {PROMISES.offerHolds}.
           </p>
           <div className="rise-in-solid mt-9" style={{ animationDelay: "340ms" }}>
             <PlateForm id="hero-reg" />
           </div>
+          <LastUpdated
+            path="/"
+            date={pageUpdated("/")}
+            name={HOME_META.title}
+            description={HOME_META.description}
+            className="mt-8"
+          />
         </div>
       </Container>
     </section>

@@ -14,6 +14,7 @@ import { BlogPostingJsonLd } from "@/components/seo/BlogPostingJsonLd";
 import { getModel } from "@/config/models";
 import { PHOTOGRAPHY } from "@/config/photography";
 import { CATEGORY_LABELS, getAllPosts, getPost } from "@/lib/blog";
+import { ukDate } from "@/lib/format";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -95,11 +96,13 @@ export default async function BlogPostPage({
           ]}
         >
           <p className="mt-7 font-mono text-caption text-paper/65">
-            <time dateTime={post.publishedAt}>{post.publishedAt}</time> ·{" "}
+            Published <time dateTime={post.publishedAt}>{ukDate(post.publishedAt)}</time>
+            {" · "}Last updated{" "}
+            <time dateTime={post.updatedAt ?? post.publishedAt}>
+              {ukDate(post.updatedAt ?? post.publishedAt)}
+            </time>
+            {" · "}
             {post.readingMinutes} min read
-            {post.updatedAt && post.updatedAt !== post.publishedAt && (
-              <> · updated {post.updatedAt}</>
-            )}
           </p>
         </PageHero>
 

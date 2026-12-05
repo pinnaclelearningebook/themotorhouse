@@ -81,7 +81,6 @@ export const saleSchema = z.object({
   }),
   financeOutstanding: z.enum(["yes", "no", "unsure"]).nullish(),
   settlementKnown: z.boolean().nullish(),
-  partExchangeInterest: z.boolean().nullish(),
   /** Operator context only. Never echoed to the seller, never scored. */
   fairPrice: z.coerce.number().int().positive().max(1_000_000).nullish(),
   othersApproached: z.string().trim().max(1000).nullish(),

@@ -51,6 +51,6 @@ insert into settings (key, value, updated_by) values
   -- `on conflict do nothing` means an existing environment keeps its
   -- own row: production and staging are changed through /admin/settings.
   ('target_models',
-   '["Range Rover","Range Rover Evoque","Range Rover Velar","Defender","Discovery Sport","Lexus","Mercedes GLE"]'::jsonb,
+   '["Range Rover","Range Rover Sport","Range Rover Evoque","Range Rover Velar","Defender","Discovery Sport","Lexus","Mercedes GLE"]'::jsonb,
    'seed')
 on conflict (key) do nothing;

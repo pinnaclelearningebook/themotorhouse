@@ -219,16 +219,6 @@ function OverviewTab({
               }
             />
             <Row label="Finance" value={lead.finance_outstanding as string} />
-            <Row
-              label="Part-exchange"
-              value={
-                lead.part_exchange_interest === null
-                  ? null
-                  : lead.part_exchange_interest
-                    ? "interested"
-                    : "no"
-              }
-            />
           </dl>
         </Panel>
 

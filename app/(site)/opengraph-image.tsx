@@ -3,11 +3,11 @@ import { PHOTOGRAPHY } from "@/config/photography";
 
 export const size = ogSize;
 export const contentType = ogContentType;
-export const alt = "A firm offer for your car that does not change";
+export const alt = "Sell your car for one firm offer, from a person";
 
 export default function Image() {
   return ogImage({
-    title: "Sell your car for a firm offer that doesn't change",
+    title: "Sell your car for one firm offer, from a person",
     eyebrow: "UK car buying service",
     image: PHOTOGRAPHY.homeHero,
   });

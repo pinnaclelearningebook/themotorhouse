@@ -35,7 +35,7 @@ export function AssuranceStrip() {
           {
             icon: BadgeCheck,
             title: "One final offer",
-            detail: "It only changes if the car is not as described.",
+            detail: `${PROMISES.offerHolds}.`,
           },
           {
             icon: Clock,

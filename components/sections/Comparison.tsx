@@ -40,7 +40,7 @@ const COLUMNS: { title: string; ours?: boolean; points: ComparisonPoint[] }[] = 
     ours: true,
     points: [
       { verdict: "good", text: `One final offer ${PROMISES.offerWindow}` },
-      { verdict: "good", text: "It only changes if the car isn't as described" },
+      { verdict: "good", text: PROMISES.offerHolds },
       { verdict: "good", text: `Free collection anywhere in ${PROMISES.collectionArea}` },
       { verdict: "good", text: "Paid in full before we take the car, and no fees" },
     ],

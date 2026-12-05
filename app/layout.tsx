@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Newsreader, Inter_Tight, Geist_Mono } from "next/font/google";
-import { SITE, siteUrl } from "@/config/site";
+import { HOME_META, SITE, siteUrl } from "@/config/site";
 import "./globals.css";
 
 /**
@@ -60,11 +60,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: `${SITE.name} — a firm offer for your car`,
+    default: HOME_META.title,
     template: `%s — ${SITE.name}`,
   },
-  description:
-    "Any make, collected free anywhere in mainland Great Britain. One final offer within 2 hours during opening hours, no fees, and payment before we take the car.",
+  description: HOME_META.description,
   alternates: { canonical: "/" },
   openGraph: {
     siteName: SITE.name,

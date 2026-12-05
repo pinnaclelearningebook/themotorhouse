@@ -48,7 +48,6 @@ export const WRITABLE_FIELDS = [
   "reason_for_sale",
   "timeline",
   "finance_outstanding",
-  "part_exchange_interest",
   "others_approached",
 ] as const;
 

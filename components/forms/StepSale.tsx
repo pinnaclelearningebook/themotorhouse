@@ -22,7 +22,6 @@ export interface SaleDetails {
   timeline: string;
   financeOutstanding: string;
   settlementKnown: string;
-  partExchangeInterest: string;
   fairPrice: string;
   othersApproached: string;
 }
@@ -100,15 +99,6 @@ export function StepSale({
             </div>
           )}
         </div>
-
-        <RadioGroup
-          legend="Would you consider a part-exchange?"
-          name="partExchangeInterest"
-          options={[
-            { value: "no", label: "No, selling outright" },
-            { value: "yes", label: "Possibly" },
-          ]}
-        />
 
         <TextField
           label="What do you think is a fair price?"

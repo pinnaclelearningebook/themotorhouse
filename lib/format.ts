@@ -43,3 +43,19 @@ export function money(amount: number): string {
   const sign = amount < 0 ? "\u2212" : "";
   return `${sign}\u00a3${Math.abs(amount).toLocaleString("en-GB")}`;
 }
+
+/**
+ * An ISO date the way a UK reader writes it: "4 December 2026".
+ *
+ * Read as a calendar date, not an instant. `new Date("2026-12-04")` is
+ * midnight UTC, and formatting that in any zone west of Greenwich
+ * prints the 3rd; pinning the zone to UTC keeps the day the file says.
+ */
+export function ukDate(iso: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
+}

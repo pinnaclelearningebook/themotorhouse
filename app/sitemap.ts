@@ -3,6 +3,7 @@ import { MODELS } from "@/config/models";
 import { getAllPosts, getPostsByCategory, getUsedCategories } from "@/lib/blog";
 import { RECENTLY_PURCHASED } from "@/config/recently-purchased";
 import { absoluteUrl } from "@/config/site";
+import { CATEGORY_UPDATED, PAGE_UPDATED } from "@/config/page-dates";
 
 /**
  * Generated from real routes. Two deliberate omissions:
@@ -17,28 +18,9 @@ import { absoluteUrl } from "@/config/site";
  * and the one page that really did change loses the signal with the
  * rest. Guides carry their own updated or published date; everything
  * else carries the date its template last changed, which is a
- * constant maintained by hand below.
+ * constant maintained by hand in config/page-dates.ts, which the
+ * visible "Last updated" line and the WebPage schema read as well.
  */
-
-/**
- * When the non-article pages were last meaningfully edited. Bump the
- * one you change; leaving it is more honest than touching them all.
- */
-const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-10-15",
-  "/valuation": "2026-10-15",
-  "/export": "2026-10-15",
-  "/how-it-works": "2026-10-12",
-  "/faq": "2026-10-12",
-  "/about": "2026-10-12",
-  "/blog": "2026-10-15",
-  "/privacy": "2026-08-29",
-  "/terms": "2026-08-29",
-  "/cookies": "2026-08-29",
-  "/recently-purchased": "2026-10-12",
-};
-const MODEL_UPDATED = "2026-10-15";
-const CATEGORY_UPDATED = "2026-10-15";
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
@@ -58,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const models = MODELS.map((model) => ({
     path: `/${model.slug}`,
     priority: 0.9,
-    lastModified: MODEL_UPDATED,
+    lastModified: model.updatedAt,
   }));
 
   const posts = getAllPosts().map((post) => ({
@@ -89,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified:
         "lastModified" in entry
           ? new Date(entry.lastModified as string)
-          : new Date(PAGE_UPDATED[entry.path] ?? MODEL_UPDATED),
+          : new Date(PAGE_UPDATED[entry.path]),
       priority: entry.priority,
     }),
   );

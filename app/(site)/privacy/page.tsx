@@ -34,7 +34,7 @@ export default function PrivacyPage() {
   return (
     <LegalArticle
       title="Privacy policy"
-      updated="2026-12-04"
+      description={metadata.description as string}
       path="/privacy"
       labelledBy="privacy-heading"
     >

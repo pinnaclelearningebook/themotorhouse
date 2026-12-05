@@ -23,7 +23,7 @@ const POINTS = [
   {
     icon: ShieldCheck,
     title: "Final, not provisional",
-    body: `It stands for ${PROMISES.offerValidDays} days, and only changes at collection if the vehicle is not as you described it. No fees of any kind.`,
+    body: `Valid for ${PROMISES.offerValidDays} days. ${PROMISES.offerHolds}. No fees of any kind.`,
   },
   {
     icon: MapPin,
