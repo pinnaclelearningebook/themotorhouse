@@ -9,7 +9,7 @@ import { RECENTLY_PURCHASED } from "@/config/recently-purchased";
 export const metadata: Metadata = {
   title: "Recently purchased",
   description:
-    "Real cars we bought recently — model, year and mileage, photographed as they were collected.",
+    "Real cars we bought recently: model, year and mileage, photographed as they were collected.",
   alternates: { canonical: "/recently-purchased" },
 };
 
@@ -24,7 +24,7 @@ export default function RecentlyPurchasedPage() {
   }
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <PageHero
         eyebrow="Recently purchased"
         heading="Cars we actually bought"

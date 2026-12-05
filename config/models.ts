@@ -106,9 +106,9 @@ export const MODELS: ModelEntry[] = [
     specialist: {
       heading: "The theft and insurance question, and why it works in your favour",
       body: [
-        "Between roughly [[2018]] and [[2022]], Range Rover values in the UK were hit by a problem that was never about the cars being bad. Keyless relay theft made them a target, and insurers responded by pricing the risk brutally — some owners were quoted as much as [[£20,000]], and others could not get cover at any price. DVLA figures put more than [[5,500]] Range Rovers stolen across the UK in [[2023]].",
+        "Between roughly [[2018]] and [[2022]], Range Rover values in the UK were hit by a problem that was never about the cars being bad. Keyless relay theft made them a target, and insurers responded by pricing the risk brutally: some owners were quoted as much as [[£20,000]], and others could not get cover at any price. DVLA figures put more than [[5,500]] Range Rovers stolen across the UK in [[2023]].",
         "Jaguar Land Rover put around [[£15m]] into retrofitting security to older cars, updating more than [[65,000]] vehicles, and says thefts of [[2018]]–[[2022]] Range Rover and Range Rover Sport models fell by over [[40%]] as a result. It also launched its own insurance product for owners who had been priced out.",
-        "Here is why that matters to you. The theft and insurance problem is a UK problem. It does not travel with the car. An export buyer is not pricing in a London insurance quote, which means the discount the UK market applies to your car is a discount we do not have to apply. It is also why the first thing we ask about a car from those years is whether the security update has been done — a question a general buyer will not think to ask.",
+        "Here is why that matters to you. The theft and insurance problem is a UK problem. It does not travel with the car. An export buyer is not pricing in a London insurance quote, which means the discount the UK market applies to your car is a discount we do not have to apply. It is also why the first thing we ask about a car from those years is whether the security update has been done, a question a general buyer will not think to ask.",
       ],
       sources: [
         {
@@ -122,7 +122,7 @@ export const MODELS: ModelEntry[] = [
       ],
     },
     exportNote: [
-      "We buy every Range Rover, whatever its age. On the younger ones there is export demand as well as UK demand, and that is usually where our strongest numbers come from. On an older car the number is priced against the UK trade — still a firm offer, still collected free, just arrived at a different way.",
+      "We buy every Range Rover, whatever its age. On the younger ones there is export demand as well as UK demand, and that is usually where our strongest numbers come from. On an older car the number is priced against the UK trade: still a firm offer, still collected free, just arrived at a different way.",
     ],
     generations: {
       "intro": "Three generations are still common on UK roads, and the generation sets the starting point for everything else. If you are not sure which you have, the registration tells us.",
@@ -236,7 +236,7 @@ export const MODELS: ModelEntry[] = [
     },
     lookFor: [
       "Whether the security update has been applied, on cars from 2018 to 2022",
-      "Air suspension behaviour — how it sits after standing overnight",
+      "Air suspension behaviour: how it sits after standing overnight",
       "Specification, particularly the options that were expensive when new",
       "Service history, main dealer or specialist, and when the last one was done",
       "Anything on the dashboard you have learned to ignore",
@@ -466,8 +466,8 @@ export const MODELS: ModelEntry[] = [
       heading: "The timing chain question, and why how you drove it matters",
       body: [
         "The 2.0-litre Ingenium diesel has a well-documented timing chain issue. Chains stretch, and on these engines a stretched chain can take the oil pump drive with it, which is how a chain problem becomes an engine problem.",
-        "The part most people miss is the cause. Chain wear on these is driven substantially by oil dilution — diesel getting into the oil when DPF regeneration cycles start and do not finish. That is not random. It is a direct consequence of short journeys.",
-        "So when we ask what the car was used for, we are not making conversation. An Evoque that did the school run and nothing else carries more risk at [[60,000]] miles than a motorway car at [[100,000]], and we price the two differently. If yours did long runs and had its oil done more often than the service schedule demanded, tell us — it is worth money and most buyers will not ask.",
+        "The part most people miss is the cause. Chain wear on these is driven substantially by oil dilution: diesel getting into the oil when DPF regeneration cycles start and do not finish. That is not random. It is a direct consequence of short journeys.",
+        "So when we ask what the car was used for, we are not making conversation. An Evoque that did the school run and nothing else carries more risk at [[60,000]] miles than a motorway car at [[100,000]], and we price the two differently. If yours did long runs and had its oil done more often than the service schedule demanded, tell us. It is worth money and most buyers will not ask.",
       ],
       sources: [
         {
@@ -578,7 +578,7 @@ export const MODELS: ModelEntry[] = [
     },
     lookFor: [
       "Oil change history, and whether it was serviced more often than the minimum",
-      "The kind of journeys the car did — short urban runs or longer distances",
+      "The kind of journeys the car did: short urban runs or longer distances",
       "Which generation, and for L538 cars, how the engine sounds from cold",
       "Specification and colour, which matter more on the second generation",
       "Any warning lights, including ones that come and go",
@@ -622,14 +622,14 @@ export const MODELS: ModelEntry[] = [
     metaDescription:
       "We buy the Range Rover Velar across Great Britain. One final offer within 2 hours during opening hours, from someone who knows which spec sells.",
     opener: [
-      "The Velar was sold on how it looks, and that is still how it trades. Specification and colour swing Velar values more than they do on any other Land Rover — a well-configured car in a good colour on the right wheels is straightforward to sell, and an awkwardly specified one in a difficult colour is genuinely harder work, regardless of mileage.",
+      "The Velar was sold on how it looks, and that is still how it trades. Specification and colour swing Velar values more than they do on any other Land Rover: a well-configured car in a good colour on the right wheels is straightforward to sell, and an awkwardly specified one in a difficult colour is genuinely harder work, regardless of mileage.",
       "That is useful to you if your car is a good one, because it means the detail is worth describing properly rather than skipping.",
     ],
     specialist: {
       heading: "Which infotainment system your car has, and why it decides the bracket",
       body: [
         "Velars fall either side of a line that most sellers do not know exists. Launch cars use InControl Touch Pro Duo, the twin-screen setup that was criticised at the time for slow start-up and lag. Later cars moved to Pivi Pro, which is a substantially better system, and the [[2023]] facelift brought a single curved Pivi Pro screen.",
-        "In the used market this is not a minor trim detail — it is a hard desirability boundary. Two Velars that look near-identical on paper can sit in visibly different demand brackets depending on which system is in the dashboard, because anyone who has lived with the older one knows the difference.",
+        "In the used market this is not a minor trim detail. It is a hard desirability boundary. Two Velars that look near-identical on paper can sit in visibly different demand brackets depending on which system is in the dashboard, because anyone who has lived with the older one knows the difference.",
         "We check which system a car has before we price it. If yours is the later one, that is worth saying up front. If it is the earlier one, it does not stop us buying, and we would rather tell you where the car sits than pretend the distinction is not there.",
       ],
       sources: [
@@ -981,7 +981,7 @@ export const MODELS: ModelEntry[] = [
       ],
     },
     exportNote: [
-      "We buy every Discovery Sport. On a younger one there is export demand as well, because practical seven-seat options this size are thin on the ground — a young 5+2 is about the strongest position this model can be in.",
+      "We buy every Discovery Sport. On a younger one there is export demand as well, because practical seven-seat options this size are thin on the ground. A young 5+2 is about the strongest position this model can be in.",
     ],
     generations: {
       "intro": "One name, but two quite different cars either side of the [[2019]] update.",
@@ -1096,7 +1096,7 @@ export const MODELS: ModelEntry[] = [
       {
         question: "The interior has taken a beating from the children. Does that ruin it?",
         answer:
-          "No. Family wear on a family car is expected and priced in. Describe it honestly and the offer accounts for it — that is the whole point of us asking before rather than deducting after.",
+          "No. Family wear on a family car is expected and priced in. Describe it honestly and the offer accounts for it. That is the whole point of us asking before rather than deducting after.",
       },
       {
         question: "Does it matter that mine is the older shape?",
@@ -1126,14 +1126,14 @@ export const MODELS: ModelEntry[] = [
     metaDescription:
       "We buy the Land Rover Defender across Great Britain. One final offer within 2 hours during opening hours, on the Land Rover that holds its value.",
     opener: [
-      "The Defender is the outlier. Where most of the range depreciates in the way premium SUVs generally do, the Defender has held its value unusually well since launch — supply has been managed tightly and demand has stayed ahead of it. If you own one, you are in a stronger position than most sellers we speak to, and you should expect an offer that reflects that.",
+      "The Defender is the outlier. Where most of the range depreciates in the way premium SUVs generally do, the Defender has held its value unusually well since launch: supply has been managed tightly and demand has stayed ahead of it. If you own one, you are in a stronger position than most sellers we speak to, and you should expect an offer that reflects that.",
       "Body style and specification drive the number here more than mileage does. A 90 and a 110 are different cars commercially, and the option packs were expensive enough when new that they still register in the used market.",
     ],
     specialist: {
       heading: "The timing chain worry belongs to a different engine",
       body: [
         "If someone has told you the D300 has a timing chain problem, they have confused two engines, and it is worth knowing which is which before you accept an offer built on the wrong assumption.",
-        "The timing chain issue that has been widely written about belongs to the 2.0-litre four-cylinder Ingenium diesel. The D300 is the 3.0-litre straight-six, and it is a different engine with a different reputation — smoother, better at managing heat, revised chain arrangement, and largely free of the oil dilution problem that drives chain wear on the smaller unit. That does not make it fault-free: the buying guides report injector failures, and there have been recalls, both listed further down this page. But the chain problem is not one of its issues.",
+        "The timing chain issue that has been widely written about belongs to the 2.0-litre four-cylinder Ingenium diesel. The D300 is the 3.0-litre straight-six, and it is a different engine with a different reputation: smoother, better at managing heat, revised chain arrangement, and largely free of the oil dilution problem that drives chain wear on the smaller unit. That does not make it fault-free: the buying guides report injector failures, and there have been recalls, both listed further down this page. But the chain problem is not one of its issues.",
         "We mention it because sellers get talked down on this fairly often. A buyer references a well-known problem, the owner has no reason to doubt it, and the offer quietly drops. On a D300 Defender, that argument does not hold.",
       ],
       sources: [
@@ -1253,7 +1253,7 @@ export const MODELS: ModelEntry[] = [
       ]
     },
     lookFor: [
-      "Body style — 90, 110 or 130 — and the exact trim",
+      "Body style (90, 110 or 130) and the exact trim",
       "Option packs, which were expensive new and still carry weight",
       "Whether the car is a Hard Top commercial version",
       "Any modifications, and whether the original parts came with the car",
@@ -1273,7 +1273,7 @@ export const MODELS: ModelEntry[] = [
       {
         question: "My Defender has been modified. Is that a problem?",
         answer:
-          "Not necessarily, but it changes who the car suits. Tell us what has been done and whether you still have the original parts — standard cars generally travel better, and having the takeoffs can matter.",
+          "Not necessarily, but it changes who the car suits. Tell us what has been done and whether you still have the original parts. Standard cars generally travel better, and having the takeoffs can matter.",
       },
       {
         question: "Is it worth waiting, given how well they hold value?",
@@ -1296,9 +1296,9 @@ export const MODELS: ModelEntry[] = [
     h1: "Sell your Lexus",
     metaTitle: "Sell my Lexus",
     metaDescription:
-      "We buy Lexus across Great Britain — RX, NX, UX, ES and IS. One final offer within 2 hours during opening hours, from someone who knows hybrid cover.",
+      "We buy Lexus across Great Britain: RX, NX, UX, ES and IS. One final offer within 2 hours during opening hours, from someone who knows hybrid cover.",
     opener: [
-      "We buy the whole Lexus range — the RX, NX and UX, and the ES and IS as well. Almost all of them are hybrids, and that is where most of the misunderstanding about what a used Lexus is worth comes from.",
+      "We buy the whole Lexus range: the RX, NX and UX, and the ES and IS as well. Almost all of them are hybrids, and that is where most of the misunderstanding about what a used Lexus is worth comes from.",
       "Owners frequently expect to be marked down for a hybrid battery as the car ages. On a Lexus specifically, that expectation is usually wrong, and it is worth understanding why before you accept anyone's offer.",
     ],
     specialist: {
@@ -1467,7 +1467,7 @@ export const MODELS: ModelEntry[] = [
       "Whether Hybrid Health Checks have been kept up, and when the last one was",
       "Which model and generation, and the trim level",
       "Service history, including independent garages, which still counts",
-      "Battery behaviour — how the car drives from cold and how often the engine cuts in",
+      "Battery behaviour: how the car drives from cold and how often the engine cuts in",
       "Condition of the interior, which tends to wear well on these",
     ],
     faqs: [
@@ -1484,7 +1484,7 @@ export const MODELS: ModelEntry[] = [
       {
         question: "Which Lexus models do you buy?",
         answer:
-          "All of them, including the RX, NX, UX, ES and IS. If yours is not on that list, put the registration in anyway — we look at any make and model.",
+          "All of them, including the RX, NX, UX, ES and IS. If yours is not on that list, put the registration in anyway. We look at any make and model.",
       },
       {
         question: "Is high mileage a problem on a Lexus hybrid?",
@@ -1510,7 +1510,7 @@ export const MODELS: ModelEntry[] = [
       "We buy the Mercedes-Benz GLE across Great Britain. One final offer within 2 hours during opening hours, free collection and no fees.",
     opener: [
       "The GLE covers a lot of ground. The W166 that ran to [[2019]] was effectively a renamed ML and trades accordingly; the V167 that followed is a more modern car and sits well clear of it in value. Knowing which you have is the starting point for any sensible conversation about the number.",
-      "Across both, specification does real work — the GLE was ordered with some genuinely expensive options, and the ones that cost most new still register. But there is one version that behaves like a different car altogether.",
+      "Across both, specification does real work: the GLE was ordered with some genuinely expensive options, and the ones that cost most new still register. But there is one version that behaves like a different car altogether.",
     ],
     specialist: {
       heading: "The 350de is not a normal plug-in hybrid",
@@ -1527,7 +1527,7 @@ export const MODELS: ModelEntry[] = [
       ],
     },
     exportNote: [
-      "We buy any GLE. On a younger one there is export demand as well as UK demand — large, well-specified and right-hand drive is a good combination for an exporter — and that is usually where the strongest GLE numbers come from.",
+      "We buy any GLE. On a younger one there is export demand as well as UK demand. Large, well-specified and right-hand drive is a good combination for an exporter, and that is usually where the strongest GLE numbers come from.",
     ],
     generations: {
       "intro": "Two generations, plus the Coupé versions of each. The [[2019]] change is the one that matters most.",
@@ -1640,7 +1640,7 @@ export const MODELS: ModelEntry[] = [
       ]
     },
     lookFor: [
-      "Which generation — the 2019 change matters more than a facelift usually would",
+      "Which generation: the 2019 change matters more than a facelift usually would",
       "Whether it is the 350de, and if so how it has been charged",
       "Airmatic suspension behaviour, particularly after standing overnight",
       "Whether the third row is fitted",

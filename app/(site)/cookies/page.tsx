@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { LegalArticle } from "@/components/ui/LegalArticle";
 import { ManageConsentButton } from "@/components/consent/ManageConsentButton";
+import { WEB_ANALYTICS_ENABLED } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Cookie policy",
   description:
-    "What this site stores in your browser — which is very little — and the choice you have over it.",
+    "What this site stores in your browser, which is very little, and the choice you have over it.",
   alternates: { canonical: "/cookies" },
 };
 
@@ -31,24 +32,26 @@ export default function CookiesPage() {
         This site sets no advertising cookies and no analytics cookies. What
         it does store is listed below, and all of it is needed for the site to
         work.
+        {WEB_ANALYTICS_ENABLED &&
+          " We count page views without cookies, as explained under Analytics."}
       </p>
 
       <h2>What we store</h2>
       <ul>
         <li>
-          <span className="font-mono">tmh-consent</span> — remembers your
+          <span className="font-mono">tmh-consent</span>: remembers your
           cookie choice so we do not ask on every visit. Kept in your
           browser&apos;s local storage, never sent to us, and kept until you
           clear it or change your choice.
         </li>
         <li>
-          <span className="font-mono">tmh_leads</span> — records that this
+          <span className="font-mono">tmh_leads</span>: records that this
           browser started a particular enquiry, so nothing can be added to it
           from anywhere else. A cookie only our server can read, and it
           expires after a day.
         </li>
         <li>
-          <span className="font-mono">tmh-thank-you</span> — set when you send
+          <span className="font-mono">tmh-thank-you</span>: set when you send
           the form, so the confirmation page can tell you how we will be in
           touch. A cookie only our server can read, and it expires after 15
           minutes.
@@ -68,11 +71,24 @@ export default function CookiesPage() {
       </p>
 
       <h2>Analytics</h2>
+      {WEB_ANALYTICS_ENABLED ? (
+        <p>
+          We count page views with Vercel Web Analytics. It sets no cookies and
+          stores nothing on your device. Vercel says visitors are identified by
+          a hash made from the incoming request, which is discarded after 24
+          hours, and that the figures are aggregated and cannot identify you.
+          Because nothing is stored on your device, it runs without asking.
+          We also remove anything after the question mark in a page address
+          before it is counted, so a registration typed into the form never
+          reaches it.
+        </p>
+      ) : (
+        <p>We do not currently run any analytics.</p>
+      )}
       <p>
-        We may add privacy-respecting analytics to understand how the site is
-        used. If we do, it will load only if you have chosen to allow it —
-        nothing non-essential runs before that choice — and this page will
-        name the provider and exactly what it sets.
+        If we ever add analytics that do set cookies, they will load only if
+        you have chosen to allow them, and this page will name the provider
+        and exactly what it sets.
       </p>
 
       <h2>Your choice</h2>

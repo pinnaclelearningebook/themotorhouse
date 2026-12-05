@@ -146,6 +146,7 @@ Both government APIs are applied for separately and neither is instant. Apply be
 - [ ] **Social profiles** — Instagram, Facebook, LinkedIn URLs for `Organization` schema `sameAs`
 - [ ] **Google Search Console** verification
 - [ ] **Analytics choice** — Plausible or GA4. The consent gate is built and empty; the chosen provider drops into `AnalyticsGate` and inherits the blocking.
+- [ ] **Solicitor to read the Web Analytics paragraphs in the cookie and privacy policies** (5 December 2026). Cookieless page-view counts went on with the small-fixes release, outside the consent banner because nothing is stored on the device. `WEB_ANALYTICS_ENABLED` in `config/site.ts` turns the counting and both paragraphs off together.
 
 ---
 

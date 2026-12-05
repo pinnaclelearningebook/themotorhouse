@@ -40,7 +40,7 @@ export function ModelPage({ model }: { model: ModelEntry }) {
   const hasExport = model.exportNote.length > 0;
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <FaqJsonLd
         entries={model.faqs.map((faq) => ({
           question: faq.question,
@@ -363,7 +363,7 @@ function Sources({ sources }: { sources: ModelSource[] }) {
               href={source.url}
               rel="noopener noreferrer"
               target="_blank"
-              className="link-draw text-oxblood"
+              className="link-draw inline-flex min-h-6 items-center text-oxblood"
             >
               {source.label}
             </a>

@@ -69,7 +69,7 @@ export default async function BlogPostPage({
   const models = post.relatedModels.map(getModel);
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <BlogPostingJsonLd post={post} />
 
       <article>
@@ -78,7 +78,7 @@ export default async function BlogPostPage({
           eyebrow={
             <Link
               href={`/blog/category/${post.category}`}
-              className="link-draw text-paper/70"
+              className="link-draw inline-flex min-h-6 items-center text-paper/70"
             >
               {CATEGORY_LABELS[post.category]}
             </Link>

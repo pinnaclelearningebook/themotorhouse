@@ -12,7 +12,7 @@ import { CATEGORY_LABELS, getAllPosts, getUsedCategories } from "@/lib/blog";
 
 const TITLE = "Advice for people selling a car";
 const DESCRIPTION =
-  "Straight guidance on valuations, outstanding finance, write-off categories and what actually adds value — useful whether or not you sell to us.";
+  "Straight guidance on valuations, outstanding finance, write-off categories and what actually adds value, useful whether or not you sell to us.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,7 +25,7 @@ export default function BlogIndexPage() {
   const categories = getUsedCategories();
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <PageHero
         eyebrow="Guides"
         heading="Advice for people selling a car"

@@ -31,7 +31,7 @@ export function LegalArticle({
   path: string;
 }) {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section
         aria-labelledby={labelledBy}
         className="on-ink bg-ink pt-32 pb-14 text-paper md:pt-40 md:pb-20"

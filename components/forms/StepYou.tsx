@@ -194,7 +194,7 @@ export function StepYou({
           />
           <span>
             Send me occasional updates on the market for vehicles like mine. This
-            is separate from your enquiry — we contact you about your offer
+            is separate from your enquiry: we contact you about your offer
             either way.
           </span>
         </label>

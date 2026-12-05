@@ -6,6 +6,7 @@ import {
   CONTACT,
   REGISTERED_OFFICE_LINE,
   SITE,
+  WEB_ANALYTICS_ENABLED,
   hasValue,
   showCompanyIdentity,
 } from "@/config/site";
@@ -71,17 +72,17 @@ export default function PrivacyPage() {
       <p>When you ask us for an offer, we collect:</p>
       <ul>
         <li>
-          <strong>About the car</strong> — the registration, mileage, condition,
+          <strong>About the car</strong>: the registration, mileage, condition,
           service history, number of keepers, any warning lights, faults or
           modifications, and the photos you upload.
         </li>
         <li>
-          <strong>About you</strong> — your name, phone number, email address,
+          <strong>About you</strong>: your name, phone number, email address,
           postcode, how you would like us to contact you (phone, WhatsApp,
           text or email) and when suits you.
         </li>
         <li>
-          <strong>About the sale</strong> — why you are selling, how soon,
+          <strong>About the sale</strong>: why you are selling, how soon,
           whether there is finance outstanding, any price you have in mind if
           you choose to tell us, and whether anyone else has made you an
           offer.
@@ -113,7 +114,7 @@ export default function PrivacyPage() {
           then performing it.
         </li>
         <li>
-          <strong>To check the car and protect both of us from fraud</strong> —
+          <strong>To check the car and protect both of us from fraud</strong>:
           the history check, matching the V5C to your ID, and paying only an
           account in the keeper&apos;s name. This is our legitimate interest
           in not buying a car from someone who does not own it.
@@ -147,12 +148,15 @@ export default function PrivacyPage() {
         <li>your finance company, to settle any outstanding finance;</li>
         <li>the transport companies that collect the car;</li>
         <li>
-          the shipping and logistics partners that move it afterwards — some of
+          the shipping and logistics partners that move it afterwards, as some of
           the cars we buy are sold overseas;
         </li>
         <li>
-          the companies that host and run this site — Vercel (hosting and
-          photo storage), Supabase (the enquiry database) and Resend (email).
+          the companies that host and run this site: Vercel (hosting
+          {WEB_ANALYTICS_ENABLED
+            ? ", photo storage and page-view counts that set no cookies"
+            : " and photo storage"}
+          ), Supabase (the enquiry database) and Resend (email).
         </li>
       </ul>
       <p>
@@ -180,7 +184,7 @@ export default function PrivacyPage() {
           {RETENTION.unsoldMonths} months after the last activity on your
           enquiry. We keep only the
           make, model, derivative, year, mileage and condition of the car, the
-          offer we made, the date and the postcode area — nothing that
+          offer we made, the date and the postcode area, and nothing that
           identifies you.
         </li>
         <li>

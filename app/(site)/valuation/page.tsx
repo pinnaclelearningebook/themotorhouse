@@ -87,7 +87,7 @@ export default async function ValuationPage({
   const { mode } = await agentAccess();
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <div className="bg-paper pt-28 pb-16 md:pt-36 md:pb-24">
         <Container>
           <div className="mb-8 empty:hidden">

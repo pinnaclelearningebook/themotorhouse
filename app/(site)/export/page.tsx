@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function ExportPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <PageHero
         eyebrow="Why we pay more"
         heading="Why we can pay more for some cars than a UK buyer can"
@@ -134,7 +134,7 @@ export default function ExportPage() {
             correctly. If your car is older, we will still buy it and we
             will still collect it free and pay before it leaves. The offer
             will simply be priced against the UK trade, like anyone
-            else&apos;s — we will not dress it up as something it is not.
+            else&apos;s. We will not dress it up as something it is not.
           </p>
         </div>
       </Section>

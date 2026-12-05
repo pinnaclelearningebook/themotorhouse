@@ -107,7 +107,7 @@ export default async function ThankYouPage() {
   ];
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section
         aria-labelledby="thanks-heading"
         className="on-ink bg-ink pt-32 pb-16 text-paper md:pt-40 md:pb-24"
@@ -124,7 +124,7 @@ export default async function ThankYouPage() {
               That is everything we need.
             </h1>
             <p className="rise-in-solid mt-6 text-lg leading-relaxed text-paper/85">
-              You will hear from a person {PROMISES.offerWindow} — one
+              You will hear from a person {PROMISES.offerWindow}: one
               final offer from someone who knows your car, and no obligation
               to accept it. Opening hours are {OPENING_HOURS_LINE}.
             </p>
@@ -169,7 +169,7 @@ export default async function ThankYouPage() {
           id="docs-heading"
           eyebrow="While you wait"
           heading="What to have ready for collection"
-          intro="If something on this list is missing, tell us when we get in touch — before the offer, not on the day."
+          intro="If something on this list is missing, tell us when we get in touch, before the offer, not on the day."
         />
         <ul className="mt-10 grid max-w-3xl gap-x-10 gap-y-4 sm:grid-cols-2">
           {DOCUMENTS.map((doc) => (

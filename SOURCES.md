@@ -157,16 +157,18 @@ No external factual claims. The comparison describes the mechanics and trade-off
 
 | Claim | Source |
 |---|---|
-| The categories are set by the ABI Code of Practice for the Categorisation of Motorised Vehicle Salvage (current version May 2025) | [ABI Code of Practice PDF](https://www.abi.org.uk/globalassets/files/publications/public/motor/2025/codepracticecategorisationmotorisedvehiclesalvagemay2025.pdf) |
-| Category A: scrap only, entire vehicle crushed. Category B: body shell crushed, parts may be reclaimed | [ABI Code of Practice PDF](https://www.abi.org.uk/globalassets/files/publications/public/motor/2025/codepracticecategorisationmotorisedvehiclesalvagemay2025.pdf) |
-| Category S: structurally damaged but repairable. Category N: non-structurally damaged, repairable, potentially roadworthy | [ABI Code of Practice PDF](https://www.abi.org.uk/globalassets/files/publications/public/motor/2025/codepracticecategorisationmotorisedvehiclesalvagemay2025.pdf) |
+| The insurer decides whether a car is written off and its category; there are four categories | [GOV.UK, insurance write-offs](https://www.gov.uk/scrapped-and-written-off-vehicles/insurance-writeoffs) (checked 5 December 2026) |
+| Category A: cannot be repaired, entire vehicle crushed. Category B: cannot be repaired, body shell crushed, other parts can be salvaged | [GOV.UK, insurance write-offs](https://www.gov.uk/scrapped-and-written-off-vehicles/insurance-writeoffs) |
+| Category S: can be repaired following structural damage. Category N: can be repaired following non-structural damage. Both can be used again once repaired to a roadworthy condition | [GOV.UK, insurance write-offs](https://www.gov.uk/scrapped-and-written-off-vehicles/insurance-writeoffs) |
 | Category S: the V5C is destroyed and a replacement must be applied for from DVLA | [VRA](https://www.vrauk.org/content.aspx?id=34) |
 | Category N: the replacement V5C issued by DVLA is NOT annotated | [VRA](https://www.vrauk.org/content.aspx?id=34) |
-| The registered keeper must notify DVLA when a vehicle passes to an insurer following settlement | [ABI Code of Practice PDF](https://www.abi.org.uk/globalassets/files/publications/public/motor/2025/codepracticecategorisationmotorisedvehiclesalvagemay2025.pdf) |
+| The keeper has to tell the DVLA when a car is written off; the insurer will usually deal with the vehicle | [GOV.UK, insurance write-offs](https://www.gov.uk/scrapped-and-written-off-vehicles/insurance-writeoffs) |
 | S and N replaced C and D in October 2017; C and D were cost-based, S and N are based on the extent and location of damage | [Auto Express](https://www.autoexpress.co.uk/car-news/consumer-news/90106/old-cat-c-and-cat-d-insurance-write-off-categories-explained) |
 | Category N can include electrical faults, deployed airbags, mechanical damage, water damage and theft recovery — not only cosmetic damage | [Black Circles](https://www.blackcircles.com/news/car-write-off-categories-2026-guide) |
 
-> Sourcing standard applied here: this post makes procedural claims about a regulated categorisation system, so the categories themselves and the DVLA notification duty are sourced to the ABI Code of Practice and the VRA rather than to car-buying or salvage-trade blogs.
+> Sourcing standard applied here: this post makes procedural claims about a regulated categorisation system, so the categories themselves and the DVLA notification duty are sourced to GOV.UK and the VRA rather than to car-buying or salvage-trade blogs.
+>
+> **The ABI Code of Practice link was removed on 5 December 2026.** The PDF returned 404 in the 31 October audit, and on 5 December the abi.org.uk host answered automated requests only with a bot-check page, so the document could not be verified. The guide no longer names it; every category definition is now GOV.UK's own wording. Do not reinstate the ABI citation without a copy that has actually been read.
 
 > Deliberate gap: no figure is given for what a Category S or N marker does to value. An `<AwaitingInfo>` slot marks where comparative data would go. The impact varies by category, model, age and repair quality, and we have no dataset to support a percentage. Do not add one.
 
@@ -312,7 +314,7 @@ The company, hours, process, documents, collection area, retention periods and w
 |---|---|
 | GB VEHICLE EXPORTS (CYP) LTD, company number 17571894, registered office 128 City Road, London, United Kingdom, EC1V 2NX; status Active; private limited company; incorporated 10 November 2026; SIC 45112 (sale of used cars and light motor vehicles). Checked 12 November 2026 — name, number and office all match the brief | [Companies House register](https://find-and-update.company-information.service.gov.uk/company/17571894) |
 
-The FAQ's one-line definition of Category N and Category S ("non-structural" / "structural" damage) restates the ABI source already logged under *Vehicle salvage categories* above. That PDF link returned 404 in the 31 October audit and still needs re-sourcing (small-fixes session).
+The FAQ's one-line definition of Category N and Category S ("non-structural" / "structural" damage) is GOV.UK's wording: [GOV.UK, insurance write-offs](https://www.gov.uk/scrapped-and-written-off-vehicles/insurance-writeoffs), re-sourced 5 December 2026 when the ABI PDF was dropped.
 
 ## SMS provider choice (12 November 2026)
 
@@ -488,8 +490,8 @@ No external claims. Our own process, from `config/site.ts`, or claims logged els
 
 | Claim | Source |
 |---|---|
-| The system is set by the Association of British Insurers in its Code of Practice for the Categorisation of Motorised Vehicle Salvage. | [abi.org.uk](https://www.abi.org.uk/globalassets/files/publications/public/motor/2025/codepracticecategorisationmotorisedvehiclesalvagemay2025.pdf) |
-| GOV.UK sets out what each category means for the keeper, including that you can keep the logbook of a Category N car, while for Category S you send the logbook to the insurer, apply for a duplicate, and the DVLA records the category in it. | [gov.uk](https://www.gov.uk/scrapped-and-written-off-vehicles/insurance-writeoffs) |
+| GOV.UK lists the four categories and what each one allows. (Replaced the ABI Code of Practice citation, 5 December 2026.) | [gov.uk](https://www.gov.uk/scrapped-and-written-off-vehicles/insurance-writeoffs) |
+| The same GOV.UK page sets out what each means for the keeper, including that you can keep the logbook of a Category N car, while for Category S you send the logbook to the insurer, apply for a duplicate, and the DVLA records the category in it. | [gov.uk](https://www.gov.uk/scrapped-and-written-off-vehicles/insurance-writeoffs) |
 
 #### `/blog/getting-paid-safely-when-you-sell-your-car`
 
@@ -573,3 +575,10 @@ No external claims. Our own process, from `config/site.ts`, or claims logged els
 | The details below are from GOV.UK's page on replacing a logbook as it read in December 2026. | [gov.uk](https://www.gov.uk/vehicle-log-book) |
 | GOV.UK says a postal application usually takes 4 weeks. | [gov.uk](https://www.gov.uk/vehicle-log-book/if-you-cannot-apply-online) |
 
+## Vercel Web Analytics privacy (5 December 2026)
+
+**Pages:** `/cookies`, `/privacy` (text shown only while `WEB_ANALYTICS_ENABLED` is on)
+
+| Claim | Source |
+|---|---|
+| Web Analytics sets no cookies; visitors are identified by a hash of the incoming request that is discarded after 24 hours; data is aggregated and cannot identify a visitor | [Vercel, Web Analytics privacy and compliance](https://vercel.com/docs/analytics/privacy-policy) |

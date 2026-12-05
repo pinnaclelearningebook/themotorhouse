@@ -61,7 +61,7 @@ function promisePage(): KnowledgePage {
     body: [
       `One final offer ${PROMISES.offerWindow}. Opening hours are ${OPENING_HOURS_LINE}.`,
       `The offer stands for ${PROMISES.offerValidDays} days, as long as the mileage and condition stay as described.`,
-      `${PROMISES.collection}. ${PROMISES.collectionAim} — an aim, not a promise. For now, collection does not cover ${PROMISES.collectionExclusions}.`,
+      `${PROMISES.collection}. ${PROMISES.collectionAim}. That is an aim, not a promise. For now, collection does not cover ${PROMISES.collectionExclusions}.`,
       `${KEEPER_AT_COLLECTION.join(". ")}.`,
       "We pay by Faster Payments bank transfer, only into the keeper's bank account, never cash. We take the car only once the money has landed.",
       `${PROMISES.fees}: no admin fee, no collection fee, no transfer fee.`,
@@ -80,7 +80,7 @@ function scopePage(): KnowledgePage {
     id: "what-we-buy",
     title: "What we buy",
     body: [
-      `${SITE.name} buys any make — cars, vans and motorbikes — collected anywhere in ${PROMISES.collectionArea}.`,
+      `${SITE.name} buys any make (cars, vans and motorbikes), collected anywhere in ${PROMISES.collectionArea}.`,
       "There is no age, mileage or value cut-off on the site; the form takes any vehicle.",
       `Category N, yes. Category S, no. Non-runners case by case. ${SPECIAL_CASES.nonRunner}. ${SPECIAL_CASES.companyKeeper}. No part-exchange. We need the V5C.`,
       "",

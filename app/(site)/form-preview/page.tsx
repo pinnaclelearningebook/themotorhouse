@@ -15,11 +15,11 @@ export default async function FormPreviewPage() {
   const { mode } = await agentAccess();
   if (process.env.NODE_ENV === "production") notFound();
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Section ground="paper" labelledBy="preview-heading">
         <div className="mx-auto max-w-2xl">
           <p className="mb-8 rounded border border-dashed border-structure px-4 py-2 font-mono text-caption text-structure">
-            Development preview — not part of the live form
+            Development preview: not part of the live form
           </p>
           <h1 id="preview-heading" className="sr-only">
             Form step preview

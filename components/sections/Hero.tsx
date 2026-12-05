@@ -28,7 +28,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="on-ink relative isolate flex min-h-[78svh] items-center overflow-hidden bg-ink pt-32 pb-16 text-paper md:min-h-[82svh] md:pb-24"
+      className="on-ink relative isolate flex min-h-[78svh] items-center overflow-hidden bg-ink pt-28 pb-16 sm:pt-32 text-paper md:min-h-[82svh] md:pb-24"
     >
       <Photo
         slot={PHOTOGRAPHY.homeHero}
@@ -49,9 +49,9 @@ export function Hero() {
           <HeroHeadline
             id="hero-heading"
             lines={[
-              "Sell your car for",
-              "one firm offer,",
-              "from a person.",
+              "One firm offer",
+              "for your car, from",
+              "a real person.",
             ]}
             className="mt-5 font-display text-[2rem] leading-[1.06] tracking-[-0.02em] sm:text-[2.75rem] lg:text-display-2"
           />

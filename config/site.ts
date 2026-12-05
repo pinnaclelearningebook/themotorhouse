@@ -21,7 +21,7 @@ export const SITE = {
  * by the home page's WebPage schema, so the two cannot disagree.
  */
 export const HOME_META = {
-  title: `${SITE.name} — a firm offer for your car`,
+  title: `${SITE.name}: a firm offer for your car`,
   description:
     "Any make, collected free in mainland Great Britain. One final offer within 2 hours during opening hours, no fees, and paid before we take the car.",
 } as const;
@@ -64,13 +64,15 @@ export function absoluteUrl(path: string): string {
  * The only export market we currently supply. Never widen this without
  * evidence (SOURCES.md).
  *
- * Named in exactly three places, and nowhere else:
+ * Named in exactly four places, and nowhere else:
  *   /export                            the explainer page
  *   the FAQ                            where a seller asks directly
  *   /blog/why-uk-cars-are-exported     the explainer in long form, where
  *                                      naming one checkable market
  *                                      instead of gesturing at a
  *                                      continent IS the argument
+ *   /llms.txt                          the plain summary for AI search,
+ *                                      which restates /export
  *
  * Everywhere else — home, about, model pages, every other post — the
  * story is told as "export demand" or "the exporters we work with". The
@@ -264,6 +266,19 @@ export function dropOffAvailable(): boolean {
  */
 export const AGENT_LAUNCHER_PUBLIC = false;
 
+/**
+ * Vercel Web Analytics: cookieless page-view counts (small fixes,
+ * 5 December 2026). Vercel adds its script route to a deployment only
+ * once Web Analytics is enabled on the project; a deployment without it
+ * answers the script path with a 404 and an error in every page's
+ * console. Checked 5 December 2026: the preview built from this commit
+ * serves the script. If Web Analytics is ever switched off on the
+ * project, set this to false in the same change. The cookie policy and
+ * the privacy policy read the same switch, so they describe the
+ * counting only while it happens.
+ */
+export const WEB_ANALYTICS_ENABLED = true;
+
 export const PROMISES = {
   offerWithinHours: 2,
   offerWindow: "within 2 hours during opening hours",
@@ -301,7 +316,7 @@ export const HOW_WE_BUY = [
   },
   {
     title: `One final offer ${PROMISES.offerWindow}`,
-    body: "A person reviews what you sent and replies with one final offer — not a provisional figure to be revisited later.",
+    body: "A person reviews what you sent and replies with one final offer, not a provisional figure to be revisited later.",
   },
   {
     title: `The offer stands for ${PROMISES.offerValidDays} days`,
@@ -369,7 +384,7 @@ export const DOCUMENTS = [
   { item: "Photo ID", detail: "A driving licence or passport.", phrase: "photo ID that matches it" },
   { item: "Proof of address", detail: null, phrase: "proof of address" },
   { item: "Your bank details", detail: "For an account in the same name as the V5C.", phrase: "bank details for an account in the same name" },
-  { item: "Service history", detail: "Whatever you have — book, invoices or digital records.", phrase: "your service history" },
+  { item: "Service history", detail: "Whatever you have: book, invoices or digital records.", phrase: "your service history" },
   { item: "All the keys", detail: "Including the spare.", phrase: "every key, spare included" },
   { item: "Locking wheel nut", detail: "If the car has them.", phrase: "the locking wheel nut" },
   { item: "MOT certificate", detail: "If the car needs one.", phrase: "the MOT certificate if the car needs one" },

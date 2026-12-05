@@ -20,7 +20,16 @@ import { logoDataUri } from "@/lib/brand-logo";
  * page a reader lands on look like the same place.
  */
 export const ogSize = { width: 1200, height: 630 };
-export const ogContentType = "image/png";
+/**
+ * JPEG, not the PNG that ImageResponse draws. A card with a photograph
+ * behind it came out of Satori as a 540KB PNG, because PNG is lossless
+ * and a photograph does not compress losslessly; re-encoded as JPEG it
+ * is about a sixth of that, with no visible change to the type at 1200
+ * wide (small fixes, 5 December 2026). Every card goes the same way so
+ * the content type is one constant.
+ */
+export const ogContentType = "image/jpeg";
+const OG_JPEG_QUALITY = 82;
 
 /**
  * A static instance of the display face. Deliberately not the variable
@@ -105,7 +114,7 @@ export async function ogImage({
     image ? backgroundDataUri(image) : Promise.resolve(null),
   ]);
 
-  return new ImageResponse(
+  const drawn = new ImageResponse(
     (
       <div
         style={{
@@ -149,7 +158,7 @@ export async function ogImage({
               fontSize: 24,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
-              color: "#6B6F6B",
+              color: "#676B67",
             }}
           >
             {eyebrow}
@@ -193,4 +202,12 @@ export async function ogImage({
         : undefined,
     },
   );
+
+  const sharp = createRequire(import.meta.url)("sharp");
+  const jpeg: Buffer = await sharp(Buffer.from(await drawn.arrayBuffer()))
+    .jpeg({ quality: OG_JPEG_QUALITY, mozjpeg: true })
+    .toBuffer();
+  return new Response(new Uint8Array(jpeg), {
+    headers: { "Content-Type": ogContentType },
+  });
 }

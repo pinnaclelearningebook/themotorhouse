@@ -101,7 +101,7 @@ export const FAQ: FaqEntry[] = [
     question: "How is the offer calculated?",
     group: "The offer",
     answer:
-      "A person who trades your kind of car prices it on model, age, mileage, specification, condition and service history — and on where the car will sell best. For young premium SUVs that often means export demand, which is why our offers on those cars can beat a general buyer's.",
+      "A person who trades your kind of car prices it on model, age, mileage, specification, condition and service history, and on where the car will sell best. For young premium SUVs that often means export demand, which is why our offers on those cars can beat a general buyer's.",
   },
   {
     question: "My car has outstanding finance. Can you still buy it?",
@@ -125,7 +125,7 @@ export const FAQ: FaqEntry[] = [
     question: "When and how do I get paid?",
     group: "Collection and payment",
     answer:
-      "By Faster Payments bank transfer, in full, and only into the bank account of the keeper named on the V5C — never cash. We take the car only once the money has landed in your account.",
+      "By Faster Payments bank transfer, in full, and only into the bank account of the keeper named on the V5C, never cash. We take the car only once the money has landed in your account.",
   },
   {
     question: "My car has damage or warning lights. Will you still buy it?",

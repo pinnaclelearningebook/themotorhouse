@@ -63,7 +63,7 @@ export function StepCar({
       </h2>
       <p className="mt-3 max-w-prose text-structure">
         <span className="data-inline">{formatReg(reg)}</span>. Answer what you
-        can — anything you skip we will simply ask on the phone.
+        can. Anything you skip we will simply ask on the phone.
       </p>
 
       <div className="mt-10 flex flex-col gap-8">
