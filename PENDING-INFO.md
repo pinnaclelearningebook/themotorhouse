@@ -28,7 +28,7 @@ These block a public launch regardless of what gets built afterwards.
 
 ### Legal sign-off
 
-- [ ] **Solicitor review of the privacy policy, the terms of service, and the outstanding-finance blog post** — all three are drafted and all three make procedural claims. CLAUDE.md v2 section 16 adds the blog post to this list.
+- [ ] **Solicitor review of the privacy policy, the terms of service, and the outstanding-finance blog post — after launch, not a launch blocker** (Alex's decision, November 2026: no solicitor at this stage). All three are drafted and all three make procedural claims. CLAUDE.md v2 section 16 adds the blog post to this list.
   - **No solicitor has reviewed the rewritten privacy policy, terms of service or cookie policy** (12 November 2026, Batch B). They were rewritten in plain English from Alex's facts and from what the code actually does. Open legal questions are listed in CONTENT-PLAN.md under [NEEDS ALEX]; the biggest is the transfer safeguard for providers outside the UK, which the privacy page states as a location only.
 - [x] ~~Data retention period~~ — bought cars (status collected, listed, shipped or sold) kept 6 years for HMRC, then deleted; unsold enquiries lose personal details 12 months after their last activity, keeping the postcode area as letters only; every transcript, voice or text, and call recordings 90 days (12 November 2026; rules settled 4 December 2026). Enforced by `app/api/cron/retention`.
 - [ ] **Switch retention enforcement on at launch** — the job runs daily in production as a dry run: it logs what it would delete to `audit_log` and deletes nothing. Owner's instruction (4 December 2026): it stays that way until he says "switch on" at launch. Then: `vercel env add RETENTION_ENFORCE production` with the value `true`, and a redeploy.
@@ -146,7 +146,7 @@ Both government APIs are applied for separately and neither is instant. Apply be
 - [ ] **Social profiles** — Instagram, Facebook, LinkedIn URLs for `Organization` schema `sameAs`
 - [ ] **Google Search Console** verification
 - [ ] **Analytics choice** — Plausible or GA4. The consent gate is built and empty; the chosen provider drops into `AnalyticsGate` and inherits the blocking.
-- [ ] **Solicitor to read the Web Analytics paragraphs in the cookie and privacy policies** (5 December 2026). Cookieless page-view counts went on with the small-fixes release, outside the consent banner because nothing is stored on the device. `WEB_ANALYTICS_ENABLED` in `config/site.ts` turns the counting and both paragraphs off together.
+- [ ] **Solicitor to read the Web Analytics paragraphs in the cookie and privacy policies** (5 December 2026). After launch, with the rest of the solicitor review; not a launch blocker. Cookieless page-view counts went on with the small-fixes release, outside the consent banner because nothing is stored on the device. `WEB_ANALYTICS_ENABLED` in `config/site.ts` turns the counting and both paragraphs off together.
 
 ---
 

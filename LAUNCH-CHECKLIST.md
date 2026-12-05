@@ -33,7 +33,7 @@ Every status below was checked on 5 December 2026: environment variables by name
 | 17 | The four unlabelled production leads | Sid | Done (left as they are) | Nothing; closed |
 | 18 | Launch-day smoke test, including Sid's real enquiry with photos | Claude Code, with Sid on a phone | Waiting on all above | Launch |
 
-The solicitor review is **after launch**, not a blocker (Alex's decision, 5 December 2026; see the end of this file).
+The solicitor review is **after launch**, not a blocker (Alex's decision, November 2026; see the end of this file).
 
 ---
 
@@ -226,7 +226,7 @@ This is the first time "Add photos" is used on production: on 5 December it was 
 
 ## After launch
 
-- **Solicitor review**, not a launch blocker. Alex decided on 5 December 2026 that there is no solicitor at this stage. When it happens it covers the privacy policy, terms, cookie policy, the outstanding-finance guide, the Web Analytics paragraphs, and any processor added since (error tracking, item 14). Owner: Alex. Until then, the policies stay exactly as they are: plain English written from Alex's facts and from what the code actually does.
+- **Solicitor review**, not a launch blocker. Alex decided in November 2026 that there is no solicitor at this stage. When it happens it covers the privacy policy, terms, cookie policy, the outstanding-finance guide, the Web Analytics paragraphs, and any processor added since (error tracking, item 14). Owner: Alex. Until then, the policies stay exactly as they are: plain English written from Alex's facts and from what the code actually does.
 
 ## Open, not blocking launch
 

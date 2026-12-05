@@ -278,7 +278,7 @@ Every external claim is verified before it is written, and logged in `SOURCES.md
 
 ## 16. Legal
 
-UK GDPR: privacy policy, lawful basis, retention, deletion. Explicit unticked marketing consent. Cookie consent blocks all non-essential scripts. Voice: AI disclosure, recording consent, transcript retention. Companies Act footer details. ICO registration. ASA/CAP: every claim substantiable. Solicitor review of privacy, terms, and the finance blog post before public launch.
+UK GDPR: privacy policy, lawful basis, retention, deletion. Explicit unticked marketing consent. Cookie consent blocks all non-essential scripts. Voice: AI disclosure, recording consent, transcript retention. Companies Act footer details. ICO registration. ASA/CAP: every claim substantiable. Solicitor review of privacy, terms, and the finance blog post after launch, not before it: not a launch blocker (Alex's decision, November 2026).
 
 ## 17. Definition of done
 
