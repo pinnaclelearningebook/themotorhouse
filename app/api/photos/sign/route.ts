@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
-import { isBlobConfigured, logBlobUnconfigured } from "@/lib/adapters/blob";
+import { blobToken, isBlobConfigured, logBlobUnconfigured } from "@/lib/adapters/blob";
 import { checkRateLimit } from "@/lib/rate-limit";
 import {
   ACCEPTED_IMAGE_TYPES,
@@ -56,14 +56,12 @@ export async function POST(request: Request): Promise<NextResponse> {
     const result = await handleUpload({
       body,
       request,
+      token: blobToken(),
       onBeforeGenerateToken: async () => ({
         allowedContentTypes: [...ACCEPTED_IMAGE_TYPES],
         maximumSizeInBytes: MAX_PHOTO_BYTES,
         addRandomSuffix: true,
       }),
-      // Fires only on a deployed URL, never locally. The client calling
-      // /api/photos/complete is the path that actually runs.
-      onUploadCompleted: async () => {},
     });
     return NextResponse.json(result);
   } catch (error) {

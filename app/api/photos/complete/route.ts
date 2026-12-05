@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db, isDatabaseConfigured } from "@/lib/db";
-import { isBlobConfigured } from "@/lib/adapters/blob";
+import { isBlobConfigured, isOwnPhotoUrl } from "@/lib/adapters/blob";
+import { ownsLead } from "@/lib/agent/session";
 import {
   ACCEPTED_IMAGE_TYPES,
   MAX_PHOTO_BYTES,
@@ -39,16 +40,6 @@ const bodySchema = z.object({
  * Only accept URLs that live in our own Blob store. Without this the
  * endpoint would happily record any URL a caller supplied.
  */
-function isOwnBlobUrl(url: string): boolean {
-  try {
-    const host = new URL(url).hostname;
-    return host.endsWith(".public.blob.vercel-storage.com") ||
-      host.endsWith(".blob.vercel-storage.com");
-  } catch {
-    return false;
-  }
-}
-
 export async function POST(request: Request): Promise<NextResponse> {
   if (!isBlobConfigured() || !isDatabaseConfigured()) {
     return NextResponse.json(
@@ -64,8 +55,13 @@ export async function POST(request: Request): Promise<NextResponse> {
     return NextResponse.json({ error: "Invalid upload." }, { status: 400 });
   }
 
+  // Only the browser that started this enquiry can add photos to it.
+  if (!(await ownsLead(parsed.leadId))) {
+    return NextResponse.json({ error: "Unknown enquiry." }, { status: 403 });
+  }
+
   for (const photo of parsed.photos) {
-    if (!isOwnBlobUrl(photo.url)) {
+    if (!isOwnPhotoUrl(photo.url)) {
       return NextResponse.json(
         { error: "Unrecognised upload location." },
         { status: 400 },

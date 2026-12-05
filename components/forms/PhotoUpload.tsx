@@ -7,7 +7,10 @@ import {
   ACCEPTED_IMAGE_TYPES,
   MAX_PHOTOS,
   MAX_PHOTO_BYTES,
+  MAX_SOURCE_BYTES,
+  PHOTO_TYPES_LABEL,
   SHOT_TYPES,
+  photoContentType,
 } from "@/config/photos";
 
 /**
@@ -57,21 +60,34 @@ export function PhotoUpload({
         setStatus({ state: "error", message: `That is the ${MAX_PHOTOS} photo limit.` });
         return;
       }
-      if (file.size > MAX_PHOTO_BYTES) {
+      if (!photoContentType(file)) {
         setStatus({
           state: "error",
-          message: "That photo is over 10MB. Try a smaller one.",
+          message: `That file is not a photo we can use. Choose a ${PHOTO_TYPES_LABEL} image.`,
         });
+        return;
+      }
+      if (file.size > MAX_SOURCE_BYTES) {
+        setStatus({ state: "error", message: "That photo is too large. Try a smaller one." });
         return;
       }
 
       setStatus({ state: "working", shot: shotTypeId });
       try {
         const prepared = await stripExif(file);
+        const contentType = photoContentType(prepared.file);
+        if (!contentType) throw new Error("unsupported type");
+        if (prepared.file.size > MAX_PHOTO_BYTES) {
+          setStatus({
+            state: "error",
+            message: "That photo is over 10MB even after we shrank it. Try a smaller one.",
+          });
+          return;
+        }
         const blob = await upload(
           `seller-photos/${shotTypeId}/${prepared.file.name}`,
           prepared.file,
-          { access: "public", handleUploadUrl: "/api/photos/sign" },
+          { access: "private", handleUploadUrl: "/api/photos/sign", contentType },
         );
 
         onChange([
@@ -80,7 +96,7 @@ export function PhotoUpload({
             key: `${shotTypeId}-${Date.now()}`,
             shotType: shotTypeId,
             url: blob.url,
-            contentType: prepared.file.type,
+            contentType,
             bytes: prepared.file.size,
             width: prepared.width,
             height: prepared.height,
@@ -93,7 +109,7 @@ export function PhotoUpload({
         setStatus({
           state: "error",
           message:
-            "That upload did not go through. You can try again, or send photos by email later.",
+            "That upload did not go through. Try again, or carry on without it: you can still send the form, and email photos later.",
         });
       }
     },
@@ -161,7 +177,7 @@ export function PhotoUpload({
                   inputs.current[shot.id] = element;
                 }}
                 type="file"
-                accept={ACCEPTED_IMAGE_TYPES.join(",")}
+                accept={[...ACCEPTED_IMAGE_TYPES, ".heic", ".heif"].join(",")}
                 capture="environment"
                 className="sr-only"
                 onChange={(event) => {

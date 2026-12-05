@@ -20,6 +20,8 @@ import { leadActivity } from "@/lib/admin/activity";
 import { carPnl } from "@/lib/admin/pnl";
 import { todayIso, offerValidUntilIso } from "@/lib/admin/dates";
 import { historyCheckUnavailableReason } from "@/lib/adapters/provenance";
+import { SIGNED_PHOTO_MINUTES, isOwnPhotoUrl, signedPhotoUrl } from "@/lib/adapters/blob";
+import { shotType } from "@/config/photos";
 import { HistoryCheckButton } from "@/components/admin/HistoryCheckButton";
 import { addLeadNote, runHistoryCheck } from "./actions";
 import { valuationUnavailableReason } from "@/lib/adapters/valuation";
@@ -288,6 +290,18 @@ async function VehicleTab({
     .select("blob_url, shot_type")
     .eq("lead_id", leadId);
 
+  // Private files: each one gets a short-lived link scoped to it alone,
+  // minted for this page view. A file outside this environment's store
+  // is never signed or shown.
+  const photoViews = await Promise.all(
+    (photos ?? []).map(async (photo) => {
+      const url = photo.blob_url as string;
+      const id = photo.shot_type as string | null;
+      const src = isOwnPhotoUrl(url) ? await signedPhotoUrl(url).catch(() => null) : null;
+      return { key: url, label: (id && shotType(id)?.label) ?? id ?? "Photo", src };
+    }),
+  );
+
   return (
     <div className="grid gap-5 lg:grid-cols-2">
       <Panel title="From the DVLA record">
@@ -353,29 +367,42 @@ async function VehicleTab({
 
       <div className="lg:col-span-2">
         <Panel title="Photos">
-          {(photos ?? []).length === 0 ? (
+          {photoViews.length === 0 ? (
             <p className="text-sm text-structure">
               None uploaded. Ask on the call &mdash; the outside from each
               corner and the interior.
             </p>
           ) : (
-            <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              {(photos ?? []).map((photo) => (
-                <li key={photo.blob_url as string}>
-                  <a href={photo.blob_url as string} target="_blank" rel="noopener noreferrer">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={photo.blob_url as string}
-                      alt={(photo.shot_type as string) ?? "Seller photo"}
-                      className="aspect-4/3 w-full rounded border border-line object-cover transition-opacity duration-200 hover:opacity-85"
-                    />
-                  </a>
-                  <span className="mt-1 block text-caption text-structure">
-                    {(photo.shot_type as string) ?? "Photo"}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                {photoViews.map((photo) => (
+                  <li key={photo.key}>
+                    {photo.src ? (
+                      <a href={photo.src} target="_blank" rel="noopener noreferrer">
+                        {/* A presigned private URL: next/image would cache it behind our own domain. */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={photo.src}
+                          alt={photo.label}
+                          referrerPolicy="no-referrer"
+                          className="aspect-4/3 w-full rounded border border-line object-cover transition-opacity duration-200 hover:opacity-85"
+                        />
+                      </a>
+                    ) : (
+                      <div className="flex aspect-4/3 w-full items-center justify-center rounded border border-dashed border-line px-2 text-center text-caption text-structure">
+                        Could not load this photo
+                      </div>
+                    )}
+                    <span className="mt-1 block text-caption text-structure">{photo.label}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-caption text-structure">
+                Private files. These links stop working after{" "}
+                <span className="data-inline font-mono">{SIGNED_PHOTO_MINUTES}</span> minutes;
+                reload the page for fresh ones.
+              </p>
+            </>
           )}
         </Panel>
       </div>
