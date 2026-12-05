@@ -2,7 +2,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { QuestionList, type Question } from "@/components/sections/QuestionList";
 import { TextLink } from "@/components/ui/TextLink";
-import { KEEPER_AT_COLLECTION, PROMISES } from "@/config/site";
+import { KEEPER_AT_COLLECTION, PROMISES, SPECIAL_CASES } from "@/config/site";
 
 /**
  * The four questions a seller arrives at the home page with, answered
@@ -23,7 +23,7 @@ const HOME_QUESTIONS: Question[] = [
   },
   {
     question: "Which vehicles do you buy?",
-    answer: `Cars, vans and motorbikes of any make, collected free anywhere in ${PROMISES.collectionArea}. We buy Category N write-offs but not Category S, and we look at non-runners case by case.`,
+    answer: `Cars, vans and motorbikes of any make, collected free anywhere in ${PROMISES.collectionArea}. We buy Category N write-offs but not Category S. Non-runners are case by case: ${SPECIAL_CASES.nonRunner.charAt(0).toLowerCase()}${SPECIAL_CASES.nonRunner.slice(1)}.`,
     link: { href: "/blog/what-is-a-category-n-write-off", label: "What Category N means" },
   },
   {

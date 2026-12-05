@@ -121,7 +121,6 @@ export function salePatch(data: SaleData) {
     timeline: data.timeline,
     finance_outstanding: data.financeOutstanding ?? null,
     settlement_known: data.settlementKnown ?? null,
-    part_exchange_interest: data.partExchangeInterest ?? null,
     fair_price_in_mind: data.fairPrice ?? null,
     others_approached: data.othersApproached ?? null,
   };

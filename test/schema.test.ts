@@ -135,7 +135,8 @@ describe("migrations", () => {
       { key: "sla_hours", value: "2" },
       {
         key: "target_models",
-        value: '["Range Rover", "Range Rover Evoque", "Range Rover Velar", "Defender", "Discovery Sport", "Lexus", "Mercedes GLE"]',
+        // Range Rover Sport added 5 December 2026, owner's decision.
+        value: '["Range Rover", "Range Rover Sport", "Range Rover Evoque", "Range Rover Velar", "Defender", "Discovery Sport", "Lexus", "Mercedes GLE"]',
       },
     ]);
 

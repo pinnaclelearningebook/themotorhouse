@@ -1,6 +1,7 @@
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/motion/Reveal";
 import { MaskReveal } from "@/components/motion/MaskReveal";
+import { PROMISES } from "@/config/site";
 
 /**
  * The commitment, as a statement moment.
@@ -29,10 +30,9 @@ export function OfferPromise() {
         <Reveal delay={0.15}>
           <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-paper/85">
             We send one final offer, not a provisional figure to be talked
-            down later. It changes at collection only if the car is not as
-            you described it — and the reasons are written down, in full, on
-            the how-it-works page. No admin fee, no collection fee, no
-            transfer fee.
+            down later. {PROMISES.offerHolds}, and the five reasons are
+            written down, in full, on the how-it-works page. No admin fee, no
+            collection fee, no transfer fee.
           </p>
         </Reveal>
       </div>

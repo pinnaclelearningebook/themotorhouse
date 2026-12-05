@@ -268,6 +268,14 @@ export const PROMISES = {
   offerWithinHours: 2,
   offerWindow: "within 2 hours during opening hours",
   offerValidDays: 7,
+  /**
+   * The one way the site says whether the offer can move (owner's
+   * decision, 5 December 2026). It names both halves of the five
+   * published reasons, the description and the history check, so it
+   * can never read as "the offer never changes". test/promises.test.ts
+   * fails the build on the older unconditional lines.
+   */
+  offerHolds: "Your offer stands unless the vehicle isn't as described or a history check flags a problem",
   collectionWithinHours: 48,
   /**
    * An aim, never a promise (owner's decision, 4 December 2026). This
@@ -297,7 +305,7 @@ export const HOW_WE_BUY = [
   },
   {
     title: `The offer stands for ${PROMISES.offerValidDays} days`,
-    body: "As long as the mileage and condition stay as you described them.",
+    body: "Unless the vehicle isn't as described or a history check flags a problem.",
   },
   {
     title: "Accept, and we arrange collection",
@@ -332,6 +340,16 @@ export const KEEPER_AT_COLLECTION = [
   "We pay only into the keeper's bank account",
   "Any exception has to be arranged with us before collection",
 ] as const;
+
+/**
+ * Two cases with no published process yet (owner's decision, 5 December
+ * 2026). Until Alex settles them, the site says only this, in these
+ * words, wherever the question comes up. [NEEDS ALEX] in CONTENT-PLAN.md.
+ */
+export const SPECIAL_CASES = {
+  companyKeeper: "If the vehicle is registered to a company, tell us when you submit and we'll explain what we need",
+  nonRunner: "If it doesn't drive, tell us when you submit and we'll confirm how we can collect it",
+} as const;
 
 /**
  * The only reasons the offer can change at collection. Shown in full,
@@ -380,6 +398,7 @@ export const WHAT_WE_BUY = {
 /** The models we actively target for the export pipeline. */
 export const TARGET_MODELS = [
   "Range Rover",
+  "Range Rover Sport",
   "Range Rover Evoque",
   "Range Rover Velar",
   "Discovery Sport",

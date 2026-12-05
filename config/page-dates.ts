@@ -15,21 +15,21 @@
  * are not listed here.
  */
 export const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-12-04",
-  "/valuation": "2026-12-04",
-  "/export": "2026-12-04",
-  "/how-it-works": "2026-12-04",
-  "/faq": "2026-12-04",
-  "/about": "2026-12-04",
-  "/blog": "2026-12-04",
-  "/privacy": "2026-12-04",
-  "/terms": "2026-12-04",
-  "/cookies": "2026-11-12",
-  "/recently-purchased": "2026-10-15",
+  "/": "2026-12-05",
+  "/valuation": "2026-12-05",
+  "/export": "2026-12-05",
+  "/how-it-works": "2026-12-05",
+  "/faq": "2026-12-05",
+  "/about": "2026-12-05",
+  "/blog": "2026-12-05",
+  "/privacy": "2026-12-05",
+  "/terms": "2026-12-05",
+  "/cookies": "2026-12-05",
+  "/recently-purchased": "2026-12-05",
 };
 
 /** Model pages share a template; each carries its own date in config/models.ts. */
-export const CATEGORY_UPDATED = "2026-12-04";
+export const CATEGORY_UPDATED = "2026-12-05";
 
 export function pageUpdated(path: string): string {
   const date = PAGE_UPDATED[path];

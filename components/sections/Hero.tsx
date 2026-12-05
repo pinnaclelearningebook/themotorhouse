@@ -49,9 +49,9 @@ export function Hero() {
           <HeroHeadline
             id="hero-heading"
             lines={[
-              "Sell your car for a",
-              "firm offer that",
-              "doesn't change.",
+              "Sell your car for",
+              "one firm offer,",
+              "from a person.",
             ]}
             className="mt-5 font-display text-[2rem] leading-[1.06] tracking-[-0.02em] sm:text-[2.75rem] lg:text-display-2"
           />
@@ -62,7 +62,7 @@ export function Hero() {
             Tell us the registration. One final offer{" "}
             {PROMISES.offerWindow}, free collection anywhere in{" "}
             {PROMISES.collectionArea}, and paid by bank transfer before we
-            take the car.
+            take the car. {PROMISES.offerHolds}.
           </p>
           <div className="rise-in-solid mt-9" style={{ animationDelay: "340ms" }}>
             <PlateForm id="hero-reg" />

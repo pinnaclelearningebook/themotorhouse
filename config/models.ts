@@ -92,7 +92,7 @@ export interface ModelEntry {
 export const MODELS: ModelEntry[] = [
   {
     slug: "sell-my-range-rover",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-05",
     sought: true,
     name: "Range Rover",
     h1: "Sell your Range Rover",
@@ -272,7 +272,7 @@ export const MODELS: ModelEntry[] = [
 
   {
     slug: "sell-my-range-rover-sport",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-05",
     sought: true,
     name: "Range Rover Sport",
     h1: "Sell your Range Rover Sport",
@@ -451,7 +451,7 @@ export const MODELS: ModelEntry[] = [
 
   {
     slug: "sell-my-range-rover-evoque",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-05",
     sought: true,
     name: "Range Rover Evoque",
     h1: "Sell your Range Rover Evoque",
@@ -614,7 +614,7 @@ export const MODELS: ModelEntry[] = [
 
   {
     slug: "sell-my-range-rover-velar",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-05",
     sought: true,
     name: "Range Rover Velar",
     h1: "Sell your Range Rover Velar",
@@ -774,7 +774,7 @@ export const MODELS: ModelEntry[] = [
 
   {
     slug: "sell-my-discovery",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-05",
     sought: false,
     name: "Land Rover Discovery",
     h1: "Sell your Land Rover Discovery",
@@ -955,7 +955,7 @@ export const MODELS: ModelEntry[] = [
 
   {
     slug: "sell-my-discovery-sport",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-05",
     sought: true,
     name: "Discovery Sport",
     h1: "Sell your Discovery Sport",
@@ -1118,7 +1118,7 @@ export const MODELS: ModelEntry[] = [
 
   {
     slug: "sell-my-land-rover-defender",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-05",
     sought: true,
     name: "Land Rover Defender",
     h1: "Sell your Land Rover Defender",
@@ -1290,7 +1290,7 @@ export const MODELS: ModelEntry[] = [
 
   {
     slug: "sell-my-lexus",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-05",
     sought: true,
     name: "Lexus",
     h1: "Sell your Lexus",
@@ -1501,7 +1501,7 @@ export const MODELS: ModelEntry[] = [
 
   {
     slug: "sell-my-mercedes-gle",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-05",
     sought: true,
     name: "Mercedes GLE",
     h1: "Sell your Mercedes GLE",

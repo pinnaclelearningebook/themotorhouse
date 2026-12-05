@@ -336,3 +336,105 @@ describe("the internal buying guide", () => {
     expect(hits).toEqual([]);
   });
 });
+
+/**
+ * Whether the offer can move, said one way.
+ *
+ * Until 5 December 2026 the home headline said "a firm offer that
+ * doesn't change", the assurance strip "It only changes if the car is
+ * not as described", and the panel beside the form much the same. None
+ * of them was true as written: the fifth published reason, the history
+ * check flagging something, is not about the description at all. The
+ * owner's decision is one sentence, PROMISES.offerHolds, read by every
+ * surface that makes the claim. These are the older lines, and any of
+ * them coming back fails the build.
+ */
+const UNCONDITIONAL = [
+  // "never changes", "doesn't change", "will not change"… said of the offer.
+  /\b(?:offers?|figures?|numbers?)\b[^.!?\n]{0,40}\b(?:doesn['’]t|does not|do not|don['’]t|won['’]t|will not|never|cannot|can['’]t)\s+changes?\b/i,
+  /\bfirm offer that doesn['’]t change\b/i,
+  // Conditional, but on the description alone.
+  /\bonly changes?\b[^.!?\n]{0,30}\bif the (?:car|vehicle) is(?:n['’]t| not) as (?:you )?described\b/i,
+  /\bchanges? at collection only if the (?:car|vehicle) is(?:n['’]t| not) as\b/i,
+];
+
+/** Internal notes about the admin's offer record, not public claims. */
+const INTERNAL = /^(?:app[\\/]admin|components[\\/]admin|lib[\\/]admin)/;
+
+function unconditionalIn(files: string[], stripComments: boolean): string[] {
+  const hits: string[] = [];
+  for (const file of files) {
+    if (INTERNAL.test(file) || file === join("test", "promises.test.ts")) continue;
+    let text: string;
+    try {
+      text = readFileSync(file, "utf8");
+    } catch {
+      continue;
+    }
+    if (stripComments) text = withoutComments(text);
+    for (const pattern of UNCONDITIONAL) {
+      const match = pattern.exec(text);
+      if (match) hits.push(`${file}: …${match[0]}…`);
+    }
+  }
+  return hits;
+}
+
+describe("the offer-holds wording", () => {
+  it("is the owner's sentence, to the word", () => {
+    expect(PROMISES.offerHolds).toBe(
+      "Your offer stands unless the vehicle isn't as described or a history check flags a problem",
+    );
+  });
+
+  it("is read from config by every surface that makes the claim", () => {
+    for (const file of [
+      "components/sections/Hero.tsx",
+      "components/sections/AssuranceStrip.tsx",
+      "components/sections/Comparison.tsx",
+      "components/sections/Promise.tsx",
+      "components/forms/ValuationReassurance.tsx",
+      "app/(site)/valuation/thank-you/page.tsx",
+      "app/(site)/about/page.tsx",
+    ]) {
+      expect(readFileSync(file, "utf8"), file).toMatch(/PROMISES\.offerHolds/);
+    }
+  });
+
+  it("has replaced the unconditional lines in the source", () => {
+    const files = SOURCE_DIRS.flatMap((d) => walk(d, (f) => SOURCE_EXT.has(extname(f))));
+    expect(unconditionalIn(files, true)).toEqual([]);
+  });
+
+  it("has replaced them in the built pages", () => {
+    if (!existsSync(".next")) {
+      expect(existsSync(".next"), "run `npm run build` to check the output too").toBe(false);
+      return;
+    }
+    const files = walk(".next/server/app", (f) => extname(f) === ".html");
+    expect(files.length).toBeGreaterThan(10);
+    expect(unconditionalIn(files, false)).toEqual([]);
+  });
+
+  it("catches the old lines and lets the new one through", () => {
+    const caught = (text: string) => UNCONDITIONAL.some((p) => p.test(text));
+    for (const bad of [
+      "Sell your car for a firm offer that doesn't change.",
+      "It only changes if the car is not as described.",
+      "It only changes if the car isn't as described",
+      "and only changes at collection if the vehicle is not as you described it.",
+      "It changes at collection only if the car is not as you described it.",
+      "Our offers stand for seven days and do not change on collection.",
+      "The offer never changes.",
+    ]) {
+      expect(caught(bad), bad).toBe(true);
+    }
+    for (const fine of [
+      `${PROMISES.offerHolds}.`,
+      "We make one final offer for the car. The finance does not change it.",
+      "What does not change is the paperwork.",
+    ]) {
+      expect(caught(fine), fine).toBe(false);
+    }
+  });
+});

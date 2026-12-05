@@ -15,6 +15,7 @@ import {
   PROMISES,
   REGISTERED_OFFICE_LINE,
   SITE,
+  SPECIAL_CASES,
   showCompanyIdentity,
 } from "@/config/site";
 import { LastUpdated } from "@/components/seo/LastUpdated";
@@ -43,7 +44,7 @@ const principles = [
     icon: ShieldCheck,
     title: "One final offer",
     detail:
-      "Not a provisional figure to be talked down on the day. It changes at collection only if the car is not as you described it, and the reasons are written down.",
+      `Not a provisional figure to be talked down on the day. ${PROMISES.offerHolds}, and the reasons are written down.`,
   },
   {
     icon: MapPin,
@@ -68,7 +69,7 @@ const QUESTIONS: Question[] = [
   {
     question: "What do you buy?",
     answer:
-      "Any make, including vans and motorbikes, on the same terms as a car. Category N write-offs, yes. Category S, no. Non-runners case by case. We do not take part-exchanges: we buy your vehicle outright.",
+      `Any make, including vans and motorbikes, on the same terms as a car. Category N write-offs, yes. Category S, no. Non-runners case by case. ${SPECIAL_CASES.nonRunner}. We do not take part-exchanges: we buy your vehicle outright.`,
     link: { href: "/faq", label: "Every question we get asked" },
   },
   {

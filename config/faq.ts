@@ -21,6 +21,7 @@ import {
   OFFER_CHANGE_REASONS,
   OPENING_HOURS_LINE,
   PROMISES,
+  SPECIAL_CASES,
 } from "@/config/site";
 
 /** The reasons an offer can change, as one clause, from config/site.ts. */
@@ -76,7 +77,7 @@ export const FAQ: FaqEntry[] = [
     question: "How long does my offer stand?",
     group: "The offer",
     answer:
-      `${PROMISES.offerValidDays} days from the date we send it, as long as the mileage and the car\'s condition stay as you described them.`,
+      `${PROMISES.offerValidDays} days from the date we send it. ${PROMISES.offerHolds}.`,
   },
   {
     question: "Is your offer a valuation?",
@@ -142,7 +143,7 @@ export const FAQ: FaqEntry[] = [
     question: "Do you buy non-runners?",
     group: "Your car",
     answer:
-      "Case by case. We price a non-runner to reflect its condition, so tell us as much as you can about what is wrong.",
+      `Case by case. We price a non-runner to reflect its condition, so tell us as much as you can about what is wrong. ${SPECIAL_CASES.nonRunner}.`,
   },
   {
     question: "Do you buy Category N or Category S write-offs?",
@@ -219,6 +220,11 @@ export const FAQ: FaqEntry[] = [
     group: "Collection and payment",
     answer:
       `Only by prior arrangement. ${KEEPER_AT_COLLECTION.join(". ")}.`,
+  },
+  {
+    question: "What if the vehicle is registered to a company?",
+    group: "Collection and payment",
+    answer: `${SPECIAL_CASES.companyKeeper}.`,
   },
   {
     question: "What happens at collection?",

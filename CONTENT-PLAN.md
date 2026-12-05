@@ -90,14 +90,18 @@ Each now answers its question in the first two sentences.
 
 ### Step 4 — [NEEDS ALEX]
 
-1. **"Doesn't change" against the five reasons.** The home headline ("a firm offer that doesn't change"), the assurance strip ("It only changes if the car is not as described") and the panel beside the form ("only changes at collection if the vehicle is not as you described it") were all approved earlier. The fifth published reason, the HPI check flagging something, is not about the description. Guides and new copy now give the five reasons exactly. The three approved lines are unchanged and need your call.
-2. **Range Rover Sport.** It has its own page, marked "actively looking for", with the same export note as the Range Rover, because the Range Rover page used to cover it. Confirm it is a target. If it is, should "Range Rover Sport" go into `TARGET_MODELS` for the decision engine?
-3. **Discovery (the full-size one).** It has a page with no export section and is not on the "actively looking for" list. Confirm, or tell us it is a target.
-4. **The form asks "Would you consider a part-exchange?"** But the FAQ and the comparison guide say we do not offer part-exchange. Should the question be dropped or reworded?
-5. **A keeper that is a company.** The van guide says a company-registered van is an exception to arrange before collection, which is what `KEEPER_AT_COLLECTION` allows. How does it actually work?
-6. **Non-runners.** The guide says "case by case", as briefed. Can collection take a car that does not drive? The guide makes no promise either way.
-7. **Em dashes.** New copy avoids them. The existing site uses them widely, in headings, FAQ answers and older guides. Do you want a sweep?
-8. **Recall references** cite UK motoring publications and send readers to GOV.UK's recall checker. No recall count is stated beyond what a source supports.
+Reviewed by the owner on 5 December 2026. Answered items are struck through with the decision, so the reasoning survives.
+
+1. ~~"Doesn't change" against the five reasons.~~ **Answered 5 December 2026:** one sentence everywhere, `PROMISES.offerHolds`: "Your offer stands unless the vehicle isn't as described or a history check flags a problem." The home headline is now "Sell your car for one firm offer, from a person." `test/promises.test.ts` fails the build if any of the old unconditional lines returns, in the source or the built pages.
+2. ~~Range Rover Sport.~~ **Answered 5 December 2026:** a target model. Added to `target_models` in `supabase/seed.sql`, in staging, and in production, each with an `audit_log` row (`setting.updated:target_models`). Staging also picked up the Evoque and the Velar, which production has had since 4 December, so the two now match.
+3. **Discovery (the full-size one).** Left as it is: a page with no export section, not on the "actively looking for" list. Still pending your decision.
+4. ~~The part-exchange question on the form.~~ **Answered 5 December 2026:** removed from the form, the validation, the lead patch, Maya's writable fields and the lead page in `/admin`. The `part_exchange_interest` column and every value already in it are untouched.
+5. **A keeper that is a company.** Until you decide the process, the FAQ, the documents guide, the van guide and Maya's knowledge say only: "If the vehicle is registered to a company, tell us when you submit and we'll explain what we need." (`SPECIAL_CASES.companyKeeper`). We still need: what do you actually ask for?
+6. **Non-runners.** Same approach: the FAQ, the home questions, `/about`, the non-runner guide and Maya say "If it doesn't drive, tell us when you submit and we'll confirm how we can collect it." (`SPECIAL_CASES.nonRunner`). We still need: can collection take a car that doesn't drive, and how?
+7. ~~Em dashes.~~ **Deferred to Step 7** (owner, 5 December 2026).
+8. **Recall references** cite UK motoring publications and send readers to GOV.UK's recall checker. No recall count is stated beyond what a source supports. No action needed unless you want one.
+
+All "Last updated" dates were set to the merge date, 5 December 2026, on the owner's instruction. That includes guides whose words did not change.
 
 ### Found on the way
 
