@@ -62,6 +62,11 @@ describe("the content security policy", () => {
     expect(directive(voice, "connect-src")).toMatch(/wss:\/\/api\.elevenlabs\.io/);
   });
 
+  it("lets the photo uploader reach the Blob API, which it calls with a trailing slash", () => {
+    // A CSP path without a trailing slash matches only that exact path.
+    expect(directive(contentSecurityPolicy(production), "connect-src")).toMatch(/https:\/\/vercel\.com\/api\/blob\/(?:\s|$)/);
+  });
+
   it("names no wildcard source and no plain http", () => {
     const policy = contentSecurityPolicy({ preview: true, dev: false, voice: true });
     expect(policy).not.toMatch(/(?:^|\s)\*(?:\s|;|$)/);

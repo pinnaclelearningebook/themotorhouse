@@ -29,8 +29,15 @@
  */
 export const VEHICLE_IMAGE_HOSTS: string[] = [];
 
-/** Vercel Blob: client uploads go to the API, photos are served from storage. */
-const BLOB_API = "https://vercel.com/api/blob";
+/**
+ * Vercel Blob: client uploads go to the API, photos are served from storage.
+ *
+ * The trailing slash matters. The client posts to `/api/blob/?pathname=…`,
+ * and a CSP path without a trailing slash matches that one exact path
+ * and nothing under it. The first version left the slash off, and the
+ * full form run on staging showed every photo upload refused.
+ */
+const BLOB_API = "https://vercel.com/api/blob/";
 const BLOB_STORAGE = "https://*.public.blob.vercel-storage.com";
 
 const ELEVENLABS = [
