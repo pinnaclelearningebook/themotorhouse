@@ -102,10 +102,12 @@ Read before writing any page, any form step, or any line of the virtual employee
 --oxblood    #5C1A1F   primary accent — buttons, links, active
 --oxblood-lt #7A2B31   hover
 --plate      #F5D000   number plate yellow — the registration input ONLY
---structure  #6B6F6B   secondary text, labels
+--structure  #676B67   secondary text, labels (was #6B6F6B; darkened 5 Dec 2026 for AA on paper-warm)
 --line       #DEDBD4   hairlines on paper
 --line-dark  #2C302A   hairlines on ink
 ```
+
+`--structure` was darkened from `#6B6F6B` to `#676B67` on 5 December 2026, with the owner's approval: the old value was 4.28:1 on paper-warm, under the WCAG AA 4.5:1 minimum for body text. `#676B67` is the smallest equal step on all three channels that passes (4.54:1 on paper-warm, 4.92:1 on paper). Do not lighten it again.
 
 Plate yellow appears on the registration input and nowhere else, including the admin dashboard and the virtual employee's widget.
 

@@ -28,7 +28,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="on-ink relative isolate flex min-h-[78svh] items-center overflow-hidden bg-ink pt-32 pb-16 text-paper md:min-h-[82svh] md:pb-24"
+      className="on-ink relative isolate flex min-h-[78svh] items-center overflow-hidden bg-ink pt-28 pb-16 sm:pt-32 text-paper md:min-h-[82svh] md:pb-24"
     >
       <Photo
         slot={PHOTOGRAPHY.homeHero}

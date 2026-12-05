@@ -158,7 +158,7 @@ export async function ogImage({
               fontSize: 24,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
-              color: "#6B6F6B",
+              color: "#676B67",
             }}
           >
             {eyebrow}
