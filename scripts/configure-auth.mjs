@@ -13,7 +13,7 @@
  * API, and this script is the record of what it should be. Run it again
  * after any dashboard change to put it back.
  *
- * Run:  node scripts/configure-auth.mjs https://themotorhouse.vercel.app
+ * Run:  node scripts/configure-auth.mjs https://www.selltothemotorhouse.co.uk
  *       node scripts/configure-auth.mjs --target staging https://…
  *
  * Reads the target's URL (for the project ref) and
@@ -132,13 +132,16 @@ const MAGIC_LINK_TEMPLATE = `<h2>Your sign-in link</h2>
 <p>If you did not ask to sign in, ignore this email.</p>`;
 
 /*
- * Production: exactly the two callbacks, production and local dev.
- * Nothing broader — a wildcard there is a redirect any branch
- * deployment can claim, and the session it hands out reaches sellers.
+ * Production: exactly one callback, the live domain. No local dev and
+ * no vercel.app address (owner's decision, 5 December 2026): sign in
+ * to the dashboard locally against staging, never production. A
+ * localhost entry here would let a production session land on any
+ * machine running a dev server; a wildcard would be a redirect any
+ * branch deployment can claim. Either way the session reaches sellers.
  *
- * Staging: the same two, plus every preview deployment of this
- * project. A preview's hostname is generated per build, so without a
- * wildcard no preview can ever complete a sign-in, and a staging
+ * Staging: its own callback and local dev, plus every preview
+ * deployment of this project. A preview's hostname is generated per
+ * build, so without a wildcard no preview can ever complete a sign-in, and a staging
  * database nobody can open the dashboard against is a staging
  * database that does not do its job. What a session there reaches is
  * ten rows with Ofcom drama numbers on them.
@@ -147,8 +150,9 @@ const PREVIEW_WILDCARD =
   "https://themotorhouse-*-pinnaclelearningebook-7934s-projects.vercel.app/admin/auth/callback";
 const REDIRECTS = [
   `${base}/admin/auth/callback`,
-  "http://localhost:3000/admin/auth/callback",
-  ...(targetName === "staging" ? [PREVIEW_WILDCARD] : []),
+  ...(targetName === "staging"
+    ? ["http://localhost:3000/admin/auth/callback", PREVIEW_WILDCARD]
+    : []),
 ];
 
 // Two requests, not one. Supabase refuses the whole PATCH if any field
