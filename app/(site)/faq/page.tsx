@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function FaqPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <FaqJsonLd entries={PUBLISHED_FAQ} />
 
       <PageHero

@@ -106,7 +106,7 @@ export function StepSale({
           inputMode="numeric"
           mono
           optional
-          hint="Only if you have a figure in mind. We will not quote it back at you, and it does not set our number — it just tells us whether we are in the same place."
+          hint="Only if you have a figure in mind. We will not quote it back at you, and it does not set our number. It just tells us whether we are in the same place."
         />
 
         <TextField

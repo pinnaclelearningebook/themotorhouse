@@ -44,7 +44,7 @@ interface Turn {
  */
 const previewLabel = (
   <p className="max-w-56 rounded border border-dashed border-structure bg-paper px-3 py-1.5 font-mono text-caption text-structure sm:max-w-none">
-    Admin preview — {AGENT.name} is off for the public
+    Admin preview: {AGENT.name} is off for the public
   </p>
 );
 

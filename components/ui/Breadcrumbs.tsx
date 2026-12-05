@@ -43,7 +43,7 @@ export function Breadcrumbs({
           <li>
             <Link
               href="/"
-              className={`${muted} transition-colors duration-200 hover:${dark ? "text-paper" : "text-oxblood"}`}
+              className={`${muted} inline-flex min-h-6 items-center transition-colors duration-200 hover:${dark ? "text-paper" : "text-oxblood"}`}
             >
               Home
             </Link>
@@ -65,7 +65,7 @@ export function Breadcrumbs({
                 ) : (
                   <Link
                     href={crumb.path as never}
-                    className={`${muted} transition-colors duration-200 hover:${dark ? "text-paper" : "text-oxblood"}`}
+                    className={`${muted} inline-flex min-h-6 items-center transition-colors duration-200 hover:${dark ? "text-paper" : "text-oxblood"}`}
                   >
                     {crumb.name}
                   </Link>

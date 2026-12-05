@@ -146,6 +146,7 @@ Both government APIs are applied for separately and neither is instant. Apply be
 - [ ] **Social profiles** — Instagram, Facebook, LinkedIn URLs for `Organization` schema `sameAs`
 - [ ] **Google Search Console** verification
 - [ ] **Analytics choice** — Plausible or GA4. The consent gate is built and empty; the chosen provider drops into `AnalyticsGate` and inherits the blocking.
+- [ ] **Enable Vercel Web Analytics on the project, then flip `WEB_ANALYTICS_ENABLED`** (5 December 2026). Cookieless page-view counts are built and switched off in `config/site.ts`: the project's Analytics tab is not enabled, so `/_vercel/insights/script.js` returns 404 and loading it would log an error on every page. Once the owner enables it in the Vercel dashboard (Project → Analytics), set the constant to `true` and redeploy; the cookie and privacy policies switch their wording with it. Those two paragraphs need the solicitor's eye along with the rest.
 
 ---
 

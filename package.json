@@ -22,7 +22,8 @@
     "@elevenlabs/elevenlabs-js": "^2.71.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.117.2",
-    "@vercel/blob": "^2.8.0",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/blob": "^2.9.0",
     "airtable": "^0.12.2",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.55.0",
@@ -33,7 +34,7 @@
     "remark-gfm": "^4.0.1",
     "resend": "^6.25.0",
     "server-only": "^0.0.1",
-    "zod": "^4.5.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.8",
@@ -46,7 +47,11 @@
     "puppeteer-core": "^25.13.0",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vercel": "^62.2.0",
     "vitest": "^5.0.3"
+  },
+  "overrides": {
+    "@vercel/cli-config": {
+      "zod": "^4.6.7"
+    }
   }
 }

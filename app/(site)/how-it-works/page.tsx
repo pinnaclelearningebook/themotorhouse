@@ -116,11 +116,11 @@ const QUESTIONS: Question[] = [
 
 export default function HowItWorksPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <PageHero
         eyebrow="How it works"
         heading="Eight steps, written down before you start."
-        intro="From the registration to the money in your account, this is the whole of it — including the only reasons an offer can change."
+        intro="From the registration to the money in your account, this is the whole of it, including the only reasons an offer can change."
         image={PHOTOGRAPHY.handover}
         crumbs={[{ name: "How it works", path: "/how-it-works" }]}
       >

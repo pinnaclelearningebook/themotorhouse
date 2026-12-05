@@ -24,7 +24,7 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section
           aria-labelledby="notfound-heading"
           className="on-ink bg-ink pt-32 pb-16 text-paper md:pt-40 md:pb-24"

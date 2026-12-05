@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { securityHeaders, VOICE_PATHS } from "./config/security";
 
 /**
  * Everything the site was reachable at before the domain existed.
@@ -19,7 +20,24 @@ const OLD_HOSTS = [
   "themotorhouse-pinnaclelearningebook-7934s-projects.vercel.app",
 ];
 
+const preview = process.env.VERCEL_ENV === "preview";
+const dev = process.env.NODE_ENV === "development";
+
 const nextConfig: NextConfig = {
+  /**
+   * Security headers (config/security.ts). The general rule first; the
+   * voice paths after it, because when two rules set the same header on
+   * one path the later one wins.
+   */
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders({ preview, dev, voice: false }) },
+      ...VOICE_PATHS.map((path) => ({
+        source: path,
+        headers: securityHeaders({ preview, dev, voice: true }),
+      })),
+    ];
+  },
   async redirects() {
     return OLD_HOSTS.map((host) => ({
       source: "/:path*",

@@ -90,8 +90,8 @@ export function WhyOffersDiffer() {
           />
           <Reveal delay={0.1}>
             <p className="mt-7 max-w-prose text-lg leading-relaxed text-paper/85">
-              We buy cars of every kind. On a minority of them — young,
-              well-specified models — we also sell to exporters we work with,
+              We buy cars of every kind. On a minority of them (young,
+              well-specified models), we also sell to exporters we work with,
               supplying a market where right-hand drive is the local standard
               rather than an oddity.
             </p>

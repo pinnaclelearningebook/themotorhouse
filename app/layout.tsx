@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
     default: HOME_META.title,
-    template: `%s — ${SITE.name}`,
+    template: `%s | ${SITE.name}`,
   },
   description: HOME_META.description,
   alternates: { canonical: "/" },
@@ -124,6 +124,16 @@ export default function RootLayout({
             __html: 'document.documentElement.setAttribute("data-js","")',
           }}
         />
+        {/*
+         * First in the tab order on every page, public and admin alike.
+         * Hidden until it has focus; every <main> carries the id.
+         */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded focus:bg-ink focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-paper focus:outline-2 focus:outline-offset-2 focus:outline-oxblood"
+        >
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

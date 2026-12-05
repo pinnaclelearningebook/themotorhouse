@@ -33,7 +33,7 @@ const POINTS = [
   {
     icon: Wallet,
     title: PROMISES.payment,
-    body: "By Faster Payments, to an account in the V5C keeper's name — never cash. Outstanding finance is settled with the lender directly.",
+    body: "By Faster Payments, to an account in the V5C keeper's name, never cash. Outstanding finance is settled with the lender directly.",
   },
 ];
 

@@ -64,6 +64,15 @@ body {
 }
 
 /*
+ * The skip link moves focus to <main>, which takes focus only so that
+ * the next Tab continues from there. A ring around the whole page would
+ * say nothing useful.
+ */
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/*
  * Vehicle data inside running prose. Mono numerals carry full-width
  * separators, so "£20,000" reads as "£20 , 000" at body size. Slight
  * negative tracking closes the gaps without changing the face.

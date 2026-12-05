@@ -34,7 +34,7 @@ import { TrustStrip } from "@/components/sections/TrustStrip";
  */
 export default function HomePage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Hero />
       <AssuranceStrip />
       <TrustStrip />

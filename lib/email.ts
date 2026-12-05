@@ -216,11 +216,11 @@ export async function sendSellerConfirmation(
   await send(resend, {
     from: sellerSender(),
     to: submission.email as string,
-    subject: `Offer request received — ${submission.reg}`,
+    subject: `Offer request received: ${submission.reg}`,
     text: [
       `Got it. You'll hear from a person ${PROMISES.offerWindow} (${OPENING_HOURS_LINE}).`,
       "",
-      `We have your ${submission.reg} down${submission.mileage ? ` at ${submission.mileage.toLocaleString("en-GB")} miles` : ""}. When we get in touch, it will be with one final offer — and there are no fees of any kind.`,
+      `We have your ${submission.reg} down${submission.mileage ? ` at ${submission.mileage.toLocaleString("en-GB")} miles` : ""}. When we get in touch, it will be with one final offer, and there are no fees of any kind.`,
       "",
       "One thing that helps: reply to this email with a few photos of the car. The outside from each corner, the interior, and anything you'd want us to know about. It means the offer we make is one we can stand behind.",
       "",

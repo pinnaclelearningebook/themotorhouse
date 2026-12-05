@@ -46,7 +46,7 @@ export default async function AdminLayout({
             * fixed. Without it the last row of every table sits
             * underneath it and cannot be tapped.
             */}
-          <main className="w-full flex-1 px-4 pt-6 pb-24 lg:px-6 lg:pb-10">
+          <main id="main-content" tabIndex={-1} className="w-full flex-1 px-4 pt-6 pb-24 lg:px-6 lg:pb-10">
             {children}
           </main>
         </div>

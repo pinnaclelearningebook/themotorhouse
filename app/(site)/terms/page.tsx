@@ -56,8 +56,8 @@ export default function TermsPage() {
 
       <h2>The offer</h2>
       <p>
-        We review what you send us — the registration, mileage, a description
-        of the condition and your photos — and reply with one final offer. It
+        We review what you send us (the registration, mileage, a description
+        of the condition and your photos) and reply with one final offer. It
         is not a provisional figure.
       </p>
       <p>
@@ -105,7 +105,7 @@ export default function TermsPage() {
         {DOCUMENTS.map((doc) => (
           <li key={doc.item}>
             {doc.item}
-            {doc.detail ? ` — ${doc.detail.charAt(0).toLowerCase()}${doc.detail.slice(1)}` : ""}
+            {doc.detail ? `: ${doc.detail.charAt(0).toLowerCase()}${doc.detail.slice(1)}` : ""}
           </li>
         ))}
       </ul>

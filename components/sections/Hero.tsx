@@ -49,9 +49,9 @@ export function Hero() {
           <HeroHeadline
             id="hero-heading"
             lines={[
-              "Sell your car for",
-              "one firm offer,",
-              "from a person.",
+              "One firm offer",
+              "for your car, from",
+              "a real person.",
             ]}
             className="mt-5 font-display text-[2rem] leading-[1.06] tracking-[-0.02em] sm:text-[2.75rem] lg:text-display-2"
           />

@@ -52,7 +52,7 @@ export default async function CategoryPage({
   if (posts.length === 0) notFound();
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <PageHero
         eyebrow="Guides"
         heading={CATEGORY_LABELS[category]}

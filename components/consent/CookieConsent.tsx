@@ -45,7 +45,7 @@ export function CookieConsent() {
     >
       <div className="mx-auto flex w-full max-w-300 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
         <p className="text-sm text-paper/85">
-          Analytics only, and nothing loads unless you allow it.{" "}
+          Optional analytics cookies only, and none are set unless you allow them.{" "}
           <Link
             href="/cookies"
             className="inline-flex min-h-11 items-center text-paper sm:min-h-0"

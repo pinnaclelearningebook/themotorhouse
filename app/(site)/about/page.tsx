@@ -96,12 +96,12 @@ const QUESTIONS: Question[] = [
 export default function AboutPage() {
   const identity = showCompanyIdentity();
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
 
       <PageHero
         eyebrow="About us"
         heading={`${SITE.name} buys cars. That is the whole business.`}
-        intro="Not as a marketplace, not as a middleman passing your details to dealers — we buy them ourselves, for one final offer and no fees."
+        intro="Not as a marketplace, not as a middleman passing your details to dealers: we buy them ourselves, for one final offer and no fees."
         image={PHOTOGRAPHY.aboutRoad}
         crumbs={[{ name: "About", path: "/about" }]}
       >
@@ -211,7 +211,7 @@ export default function AboutPage() {
           <p className="max-w-prose leading-relaxed text-ink/80 lg:pt-20">
             Selling privately avoids that but brings strangers, test drives and
             payment risk to your door instead. We think there should be a way
-            to sell a car properly — one final offer from someone who knows the
+            to sell a car properly: one final offer from someone who knows the
             car, free collection, and payment before we take it. So that is
             the entire service.
           </p>

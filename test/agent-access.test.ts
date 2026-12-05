@@ -148,7 +148,7 @@ describe("nothing decides for itself whether Maya is on", () => {
     // prop a seller can set.
     const widget = read("components/agent/AgentWidget.tsx");
     expect(widget).toMatch(/preview\?: boolean/);
-    expect(widget).toMatch(/Admin preview — \{AGENT\.name\} is off for the public/);
+    expect(widget).toMatch(/Admin preview: \{AGENT\.name\} is off for the public/);
     expect(widget).not.toMatch(/admin_test|adminTest/);
     // Rendered in both states — the closed launcher and the open panel —
     // so neither can be mistaken for what a seller is being shown.

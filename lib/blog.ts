@@ -42,11 +42,11 @@ export const CATEGORY_DESCRIPTIONS: Record<Category, string> = {
   "selling-guides":
     "Step-by-step guides to selling a car in the UK: the paperwork, outstanding finance, write-off categories, and the routes worth comparing.",
   "model-guides":
-    "Model-by-model guides from the selling side — what affects resale value on a Range Rover, Defender, Evoque, Velar, Discovery Sport, Lexus or GLE.",
+    "Model-by-model guides from the selling side: what affects resale value on a Range Rover, Defender, Evoque, Velar, Discovery Sport, Lexus or GLE.",
   "market-insight":
     "Why used car values move: export demand, theft and insurance, supply, and what each of them means for what you are offered.",
   ownership:
-    "Running and preparing a car for sale — what spending comes back when you sell it, what does not, and what to have ready.",
+    "Running and preparing a car for sale: what spending comes back when you sell it, what does not, and what to have ready.",
 };
 
 export interface PostFrontmatter {

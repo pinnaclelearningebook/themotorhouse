@@ -14,7 +14,7 @@ export default async function AdminLoginPage({
 }) {
   const { error } = await searchParams;
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-6">
+    <main id="main-content" tabIndex={-1} className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-6">
       <h1 className="font-display text-display-3">Sign in</h1>
       <p className="mt-3 text-sm text-structure">
         A link arrives by email. Only addresses on the allow-list can get in;
