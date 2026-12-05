@@ -268,14 +268,16 @@ export const AGENT_LAUNCHER_PUBLIC = false;
 
 /**
  * Vercel Web Analytics: cookieless page-view counts (small fixes,
- * 5 December 2026). Built and wired, and off until Web Analytics is
- * enabled on the Vercel project: until then Vercel answers its script
- * path with a 404, which would put an error in the console of every
- * page. Flip this once the project's Analytics tab says it is enabled.
- * The cookie policy and the privacy policy read the same switch, so
- * they describe the counting only while it happens.
+ * 5 December 2026). Vercel adds its script route to a deployment only
+ * once Web Analytics is enabled on the project; a deployment without it
+ * answers the script path with a 404 and an error in every page's
+ * console. Checked 5 December 2026: the preview built from this commit
+ * serves the script. If Web Analytics is ever switched off on the
+ * project, set this to false in the same change. The cookie policy and
+ * the privacy policy read the same switch, so they describe the
+ * counting only while it happens.
  */
-export const WEB_ANALYTICS_ENABLED = false;
+export const WEB_ANALYTICS_ENABLED = true;
 
 export const PROMISES = {
   offerWithinHours: 2,
