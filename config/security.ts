@@ -20,6 +20,10 @@
  * the voice test on /admin/review, so those paths get the wider policy
  * and every other page keeps the microphone off and `blob:` out of
  * `script-src`.
+ *
+ * **Seller photos** are private. The uploader talks only to the Blob
+ * API, and only the dashboard may load an image from the store's
+ * private host.
  */
 
 /**
@@ -30,7 +34,7 @@
 export const VEHICLE_IMAGE_HOSTS: string[] = [];
 
 /**
- * Vercel Blob: client uploads go to the API, photos are served from storage.
+ * Vercel Blob: client uploads go to the API.
  *
  * The trailing slash matters. The client posts to `/api/blob/?pathname=…`,
  * and a CSP path without a trailing slash matches that one exact path
@@ -38,7 +42,20 @@ export const VEHICLE_IMAGE_HOSTS: string[] = [];
  * full form run on staging showed every photo upload refused.
  */
 const BLOB_API = "https://vercel.com/api/blob/";
-const BLOB_STORAGE = "https://*.public.blob.vercel-storage.com";
+
+/**
+ * The private host of the store a Blob read-write token belongs to,
+ * e.g. `abc123.private.blob.vercel-storage.com`; null for anything else.
+ * Photos are private (5 December 2026): the dashboard shows them through
+ * presigned URLs on this host, so `/admin` allows exactly this one host
+ * in `img-src`, and no public page allows any Blob host at all. Each
+ * environment has its own store, so the host is read from that
+ * environment's token at build time.
+ */
+export function privateBlobHost(token: string | undefined): string | null {
+  const storeId = token?.match(/^vercel_blob_rw_([A-Za-z0-9]+)_/)?.[1];
+  return storeId ? `${storeId.toLowerCase()}.private.blob.vercel-storage.com` : null;
+}
 
 const ELEVENLABS = [
   "https://api.elevenlabs.io",
@@ -66,20 +83,23 @@ export interface PolicyOptions {
   dev: boolean;
   /** The paths where the voice assistant can run. */
   voice: boolean;
+  /** The dashboard, which shows private seller photos from this host. */
+  photoHost?: string | null;
 }
 
-export function contentSecurityPolicy({ preview, dev, voice }: PolicyOptions): string {
+export function contentSecurityPolicy({ preview, dev, voice, photoHost }: PolicyOptions): string {
   const script = ["'self'", "'unsafe-inline'"];
   if (dev) script.push("'unsafe-eval'");
   if (voice) script.push("blob:");
   if (preview) script.push(...VERCEL_TOOLBAR.script);
 
-  const connect = ["'self'", BLOB_API, "https://*.blob.vercel-storage.com"];
+  const connect = ["'self'", BLOB_API];
   if (voice) connect.push(...ELEVENLABS);
   if (preview) connect.push(...VERCEL_TOOLBAR.connect);
   if (dev) connect.push("ws:");
 
-  const img = ["'self'", "data:", "blob:", BLOB_STORAGE, ...VEHICLE_IMAGE_HOSTS];
+  const img = ["'self'", "data:", "blob:", ...VEHICLE_IMAGE_HOSTS];
+  if (photoHost) img.push(`https://${photoHost}`);
   if (preview) img.push(...VERCEL_TOOLBAR.img);
 
   const font = ["'self'"];
@@ -130,5 +150,20 @@ export function securityHeaders(options: PolicyOptions): { key: string; value: s
   ];
 }
 
-/** The paths where Maya can speak. Everything else gets the narrow policy. */
-export const VOICE_PATHS = ["/valuation", "/admin/review"];
+/**
+ * Which paths get which policy, in order: when two rules set the same
+ * header on one path, Next applies the later one, so the general rule
+ * comes first and each wider one after it. Maya speaks on /valuation
+ * and /admin/review; the dashboard shows private photos.
+ */
+export function headerRules(
+  base: Pick<PolicyOptions, "preview" | "dev">,
+  photoHost: string | null,
+): { source: string; headers: { key: string; value: string }[] }[] {
+  return [
+    { source: "/:path*", headers: securityHeaders({ ...base, voice: false }) },
+    { source: "/admin/:path*", headers: securityHeaders({ ...base, voice: false, photoHost }) },
+    { source: "/valuation", headers: securityHeaders({ ...base, voice: true }) },
+    { source: "/admin/review", headers: securityHeaders({ ...base, voice: true, photoHost }) },
+  ];
+}

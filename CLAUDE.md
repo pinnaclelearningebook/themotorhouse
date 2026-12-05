@@ -37,7 +37,7 @@ Behind the site are two channels the seller never needs to understand:
 - **Tailwind v4**, theme in `globals.css` via `@theme`. Tailwind's default palette is removed. Every colour comes from section 5. No arbitrary hex in components.
 - **Postgres via Supabase** — leads, vehicles, MOT history, photos, scores, conversations, comparables. Replaces Airtable from Phase B. The Airtable adapter stays in `lib/adapters/` unused.
 - **Supabase Auth** (magic link, allow-listed emails) for `/admin`.
-- **Vercel Blob** for seller photos. Client-direct signed uploads.
+- **Vercel Blob** for seller photos. Client-direct signed uploads to a **private** store; the dashboard shows them through 15-minute signed links only, and no seller-facing page displays a stored photo. Preview and Development use a separate staging store (ARCHITECTURE.md section 9).
 - **Resend** for transactional email. **Zod** for all validation, shared client/server.
 - **DVLA Vehicle Enquiry Service + DVSA MOT History** for live vehicle data (free, server-side only).
 - **Paid adapters behind interfaces**, stubbed until keys exist: provenance (HPI / Experian AutoCheck), valuation (UK Vehicle Data or CheckCarDetails first; CAP HPI later).

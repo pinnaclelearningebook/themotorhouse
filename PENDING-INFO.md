@@ -57,7 +57,7 @@ These block a public launch regardless of what gets built afterwards.
 ### Keys and accounts
 
 - [ ] **Supabase project** — URL, anon key, service role key. Postgres, Auth and RLS all come from this one project.
-- [ ] **Vercel Blob store** — `BLOB_READ_WRITE_TOKEN`, for seller photos.
+- [x] ~~**Vercel Blob store** — `BLOB_READ_WRITE_TOKEN`, for seller photos.~~ Set in every environment (5 December 2026): the private production store in Production, a separate private staging store in Preview and Development.
 - [ ] **DVLA Vehicle Enquiry Service API key** — free, via the DVLA developer portal. Takes days. Enables reg → make, model, year, colour, fuel, MOT status.
 - [ ] **DVSA MOT History API credentials** — free, but four values: client id, client secret, API key and scope. OAuth2 client-credentials. Takes days. Enables mileage history and advisory data.
 

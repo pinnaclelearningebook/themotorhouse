@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  VOICE_PATHS,
   contentSecurityPolicy,
+  headerRules,
+  privateBlobHost,
   permissionsPolicy,
   securityHeaders,
 } from "@/config/security";
@@ -90,12 +91,32 @@ describe("the permissions policy", () => {
   });
 });
 
+describe("seller photos", () => {
+  const host = "abc123.private.blob.vercel-storage.com";
+
+  it("reads the private host from a read-write token, and nothing else", () => {
+    expect(privateBlobHost("vercel_blob_rw_ABC123_secretpart")).toBe(host);
+    expect(privateBlobHost(undefined)).toBeNull();
+    expect(privateBlobHost("not-a-token")).toBeNull();
+  });
+
+  it("lets only the dashboard load images from the private store, and no page from any public Blob host", () => {
+    const rules = headerRules({ preview: false, dev: false }, host);
+    const csp = (source: string) =>
+      rules.find((rule) => rule.source === source)!.headers.find(({ key }) => key === "Content-Security-Policy")!.value;
+    expect(directive(csp("/admin/:path*"), "img-src")).toContain(`https://${host}`);
+    expect(directive(csp("/admin/review"), "img-src")).toContain(`https://${host}`);
+    expect(directive(csp("/:path*"), "img-src")).not.toMatch(/blob\.vercel-storage/);
+    expect(directive(csp("/valuation"), "img-src")).not.toMatch(/blob\.vercel-storage/);
+    expect(directive(csp("/valuation"), "connect-src")).not.toMatch(/blob\.vercel-storage/);
+  });
+});
+
 describe("next.config", () => {
-  it("sends the general headers everywhere and the voice set last, so it wins", async () => {
+  it("sends the general headers first and each wider rule after, so it wins", async () => {
     const rules = await nextConfig.headers!();
-    expect(rules[0].source).toBe("/:path*");
-    expect(rules.slice(1).map((rule) => rule.source)).toEqual(VOICE_PATHS);
-    const voice = rules[1].headers.find(({ key }) => key === "Permissions-Policy");
+    expect(rules.map((rule) => rule.source)).toEqual(["/:path*", "/admin/:path*", "/valuation", "/admin/review"]);
+    const voice = rules[2].headers.find(({ key }) => key === "Permissions-Policy");
     expect(voice?.value).toMatch(/microphone=\(self\)/);
   });
 });

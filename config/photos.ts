@@ -15,6 +15,14 @@ export interface ShotType {
 
 export const MAX_PHOTOS = 12;
 export const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+
+/**
+ * The largest original the browser will try to re-encode. Re-encoding
+ * shrinks a phone photo to a megabyte or two, so the 10MB cap is applied
+ * to the file actually uploaded and this one only stops a browser from
+ * choking on something enormous.
+ */
+export const MAX_SOURCE_BYTES = 30 * 1024 * 1024;
 export const ACCEPTED_IMAGE_TYPES = [
   "image/jpeg",
   "image/png",
@@ -73,6 +81,30 @@ export const SHOT_TYPES: ShotType[] = [
     repeatable: true,
   },
 ];
+
+const BY_EXTENSION: Record<string, (typeof ACCEPTED_IMAGE_TYPES)[number]> = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+  heic: "image/heic",
+  heif: "image/heif",
+};
+
+/**
+ * A file's image type, or null if it is not one we take. Desktop Chrome
+ * reports HEIC files with an empty type, so the extension decides when
+ * the browser does not.
+ */
+export function photoContentType(file: { type: string; name: string }): string | null {
+  const declared = file.type.toLowerCase();
+  if ((ACCEPTED_IMAGE_TYPES as readonly string[]).includes(declared)) return declared;
+  if (declared && declared !== "application/octet-stream") return null;
+  const extension = file.name.toLowerCase().split(".").pop() ?? "";
+  return BY_EXTENSION[extension] ?? null;
+}
+
+export const PHOTO_TYPES_LABEL = "JPG, PNG, HEIC or WebP";
 
 export function shotType(id: string): ShotType | undefined {
   return SHOT_TYPES.find((shot) => shot.id === id);

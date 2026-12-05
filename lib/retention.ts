@@ -1,7 +1,7 @@
 import "server-only";
-import { del } from "@vercel/blob";
 import { db } from "@/lib/db";
 import { RETENTION } from "@/config/retention";
+import { deletePhoto } from "@/lib/adapters/blob";
 
 /**
  * The retention job, as the cron route and the tests call it.
@@ -36,6 +36,11 @@ export interface RetentionSummary {
   photos: number;
   photos_deleted?: number;
   photos_failed?: number;
+  /**
+   * On a dry run, the files a real run would delete, as store pathnames
+   * (no host, so nothing here opens a file). Empty on a real run.
+   */
+  photos_would_delete?: string[];
 }
 
 export function enforcing(): boolean {
@@ -58,13 +63,19 @@ export async function runRetention({
   const { photo_urls: urls = [], ...summary } = data as RetentionSummary & {
     photo_urls?: string[];
   };
-  if (dryRun || urls.length === 0) return summary;
+  if (dryRun) {
+    return {
+      ...summary,
+      photos_would_delete: urls.map((url) => decodeURIComponent(new URL(url).pathname.slice(1))),
+    };
+  }
+  if (urls.length === 0) return summary;
 
   let deleted = 0;
   let failed = 0;
   for (const url of urls) {
     try {
-      await del(url);
+      await deletePhoto(url);
       await db().from("photos").delete().eq("blob_url", url);
       deleted += 1;
     } catch (cause) {

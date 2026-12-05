@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { securityHeaders, VOICE_PATHS } from "./config/security";
+import { headerRules, privateBlobHost } from "./config/security";
 
 /**
  * Everything the site was reachable at before the domain existed.
@@ -25,18 +25,11 @@ const dev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
   /**
-   * Security headers (config/security.ts). The general rule first; the
-   * voice paths after it, because when two rules set the same header on
-   * one path the later one wins.
+   * Security headers (config/security.ts). The photo host is this
+   * environment's private Blob store, read from its token at build time.
    */
   async headers() {
-    return [
-      { source: "/:path*", headers: securityHeaders({ preview, dev, voice: false }) },
-      ...VOICE_PATHS.map((path) => ({
-        source: path,
-        headers: securityHeaders({ preview, dev, voice: true }),
-      })),
-    ];
+    return headerRules({ preview, dev }, privateBlobHost(process.env.BLOB_READ_WRITE_TOKEN));
   },
   async redirects() {
     return OLD_HOSTS.map((host) => ({
